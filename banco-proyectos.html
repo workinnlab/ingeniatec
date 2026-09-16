@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banco de Proyectos - INGENIATEC | Portafolio Tecnológico Institucional</title>
+    <meta name="description"
+        content="Banco de proyectos tecnológicos de INGENIATEC. Consulta el estado de las iniciativas, responsables, nivel de madurez tecnológica TRL y documentación disponible.">
+    <meta name="keywords" content="proyectos, tecnología, TRL, semillero, investigación, INGENIATEC, innovación, prototipado, IA, robótica, IoT, XR, energía">
+    <meta name="author" content="INGENIATEC - Semillero de Investigación">
+    <meta name="robots" content="index, follow">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://workinnlab.github.io/ingeniatec/banco-proyectos.html">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://workinnlab.github.io/ingeniatec/banco-proyectos.html">
+    <meta property="og:title" content="Banco de Proyectos - INGENIATEC">
+    <meta property="og:description" content="Portafolio tecnológico institucional. Proyectos con memoria, evidencia y siguiente paso.">
+    <meta property="og:image" content="https://workinnlab.github.io/ingeniatec/assets/logotipos/OG_ingeniatec.jpg">
+    <meta property="og:site_name" content="INGENIATEC">
+    <meta property="og:locale" content="es_CO">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://workinnlab.github.io/ingeniatec/banco-proyectos.html">
+    <meta name="twitter:title" content="Banco de Proyectos - INGENIATEC">
+    <meta name="twitter:description" content="Portafolio tecnológico institucional. Proyectos con memoria, evidencia y siguiente paso.">
+    <meta name="twitter:image" content="https://workinnlab.github.io/ingeniatec/assets/logotipos/OG_ingeniatec.jpg">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/jpeg" href="assets/logotipos/OG_ingeniatec.jpg">
+    <link rel="apple-touch-icon" href="assets/logotipos/OG_ingeniatec.jpg">
+
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "Banco de Proyectos - INGENIATEC",
+      "description": "Portafolio tecnológico institucional con proyectos de investigación del semillero INGENIATEC",
+      "url": "https://workinnlab.github.io/ingeniatec/banco-proyectos.html",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "INGENIATEC",
+        "url": "https://workinnlab.github.io/ingeniatec/"
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "Proyectos de Investigación Tecnológica",
+        "description": "Iniciativas tecnológicas con seguimiento de madurez TRL"
+      }
+    }
+    </script>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Google Fonts - Orbitron para títulos futuristas -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Rajdhani:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <!-- Estilos personalizados -->
+    <link rel="stylesheet" href="css/styles.css?v=3">
+    <style>
+        /* ========================================
+           BANCO DE PROYECTOS — Page-specific styles
+           ======================================== */
+
+        /* Header */
+        .bp-header {
+            background: linear-gradient(180deg, var(--bg-tertiary) 0%, var(--bg-primary) 100%);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(20px);
+        }
+        .bp-header-logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+        .bp-header-logo img {
+            height: 36px;
+            width: auto;
+        }
+        .bp-header-logo:hover { opacity: 0.9; }
+        .bp-header-nav {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            justify-content: flex-end;
+        }
+        .bp-header-nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+        .bp-header-nav a:hover { color: var(--primary); }
+        .bp-header-nav .nav-cta {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--primary));
+            color: #fff !important;
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(34, 211, 238, 0.25);
+            transition: all 0.3s ease;
+        }
+        .bp-header-nav .nav-cta:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(34, 211, 238, 0.4);
+        }
+
+        /* Hero compacto */
+        .bp-hero {
+            padding: 3.5rem 0 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .bp-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(92, 124, 250, 0.08) 0%, transparent 60%);
+            pointer-events: none;
+        }
+        .bp-hero .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(92, 124, 250, 0.1);
+            border: 1px solid rgba(92, 124, 250, 0.2);
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.82rem;
+            color: var(--primary);
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 1.2rem;
+        }
+        .bp-hero h1 {
+            font-size: clamp(2rem, 4.5vw, 3.5rem);
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+        .bp-hero .lead {
+            max-width: 720px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+        }
+
+        /* Stats row */
+        .bp-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        .bp-stat {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 1.25rem 1rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .bp-stat:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(92, 124, 250, 0.1);
+        }
+        .bp-stat strong {
+            display: block;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .bp-stat span {
+            font-size: 0.82rem;
+            color: var(--text-muted) !important;
+            font-weight: 500;
+        }
+
+        /* TRL Distribution Map */
+        .bp-trl-map {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 1.5rem;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+        .bp-trl-map::after {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border: 1px solid rgba(92, 124, 250, 0.08);
+            border-radius: 50%;
+            right: -80px;
+            bottom: -100px;
+            box-shadow: 0 0 0 34px rgba(92, 124, 250, 0.03), 0 0 0 68px rgba(92, 124, 250, 0.015);
+        }
+        .bp-trl-map h3 {
+            font-size: 0.78rem !important;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted) !important;
+            margin-bottom: 1rem;
+        }
+        .trl-row {
+            display: grid;
+            grid-template-columns: 50px 1fr 32px;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 0.75rem;
+            position: relative;
+            z-index: 1;
+        }
+        .trl-row .trl-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .trl-bar {
+            height: 8px;
+            background: var(--bg-tertiary);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .trl-bar-fill {
+            display: block;
+            height: 100%;
+            border-radius: inherit;
+            background: linear-gradient(90deg, var(--primary), var(--accent-cyan));
+            transition: width 1s ease-out;
+        }
+        .trl-row .trl-count {
+            text-align: right;
+            font-size: 0.88rem;
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Workspace / Filter bar */
+        .bp-workspace {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            overflow: hidden;
+            margin-bottom: 3rem;
+        }
+        .bp-toolbar {
+            display: grid;
+            grid-template-columns: minmax(220px, 1.6fr) repeat(2, minmax(140px, 0.55fr));
+            gap: 12px;
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid var(--border-color);
+            background: rgba(26, 26, 37, 0.7);
+        }
+        .bp-field {
+            position: relative;
+        }
+        .bp-field .bi {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1rem;
+            color: var(--text-muted);
+            z-index: 2;
+            pointer-events: none;
+        }
+        .bp-toolbar input,
+        .bp-toolbar select {
+            width: 100%;
+            height: 44px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.92rem;
+            padding: 0 14px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .bp-toolbar input {
+            padding-left: 42px;
+        }
+        .bp-toolbar input:focus,
+        .bp-toolbar select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(92, 124, 250, 0.15);
+        }
+        .bp-toolbar select option {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+        }
+        .bp-results-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.25rem 1.25rem 0.5rem;
+        }
+        .bp-results-head h2 {
+            font-size: 1rem !important;
+            margin: 0 !important;
+        }
+        .bp-results-head .count {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Project grid */
+        .bp-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1rem;
+            padding: 1rem 1.25rem 1.5rem;
+        }
+
+        /* Project cards */
+        .bp-card {
+            background: linear-gradient(160deg, var(--bg-tertiary), var(--bg-secondary));
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.25rem;
+            min-height: 280px;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .bp-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary), var(--accent-cyan), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .bp-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(92, 124, 250, 0.3);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+        }
+        .bp-card:hover::before { opacity: 1; }
+
+        .bp-card-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .bp-code {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--accent-cyan);
+            font-size: 0.76rem;
+            letter-spacing: 0.06em;
+            font-weight: 600;
+        }
+        .bp-trl-badge {
+            border: 1px solid rgba(92, 124, 250, 0.35);
+            color: #a9c8ff;
+            background: rgba(92, 124, 250, 0.1);
+            border-radius: 999px;
+            padding: 3px 10px;
+            font-size: 0.72rem;
+            white-space: nowrap;
+            font-weight: 600;
+        }
+        .bp-card h3 {
+            font-size: 1.15rem !important;
+            line-height: 1.2;
+            margin: 0.9rem 0 0.6rem !important;
+            letter-spacing: -0.02em;
+        }
+        .bp-card .desc {
+            font-size: 0.85rem;
+            color: var(--text-muted) !important;
+            margin: 0;
+            line-height: 1.5;
+        }
+        .bp-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 0.9rem 0;
+        }
+        .bp-tag {
+            font-size: 0.72rem;
+            color: var(--text-secondary);
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-weight: 500;
+        }
+        .bp-people {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-top: auto;
+            padding-top: 0.75rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .bp-people b {
+            display: block;
+            color: var(--text-muted) !important;
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 3px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .bp-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 0.9rem;
+        }
+        .bp-btn {
+            min-height: 36px;
+            border-radius: 9px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            padding: 6px 14px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.8rem;
+            font-family: 'Rajdhani', sans-serif;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+        .bp-btn:hover {
+            border-color: var(--primary);
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+        .bp-btn.primary {
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            border-color: transparent;
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(92, 124, 250, 0.2);
+        }
+        .bp-btn.primary:hover {
+            box-shadow: 0 6px 20px rgba(92, 124, 250, 0.35);
+            transform: translateY(-1px);
+        }
+
+        /* Empty state */
+        .bp-empty {
+            display: none;
+            margin: 2.5rem 1.25rem 3rem;
+            padding: 2rem;
+            border: 1px dashed var(--border-color);
+            border-radius: 14px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Modal */
+        .bp-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 10, 15, 0.8);
+            backdrop-filter: blur(12px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            z-index: 200;
+        }
+        .bp-modal.open { display: flex; }
+
+        .bp-dialog {
+            width: min(740px, 100%);
+            max-height: 90vh;
+            overflow-y: auto;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            box-shadow: 0 30px 100px rgba(0, 0, 0, 0.6);
+            animation: modalIn 0.3s ease-out;
+        }
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.95) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .bp-dialog-head {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+        .bp-dialog-head h2 {
+            margin: 4px 0 0 !important;
+            line-height: 1.15;
+            font-size: 1.4rem !important;
+        }
+        .bp-close {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            cursor: pointer;
+            font-size: 1.3rem;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            transition: all 0.2s;
+        }
+        .bp-close:hover {
+            border-color: var(--primary);
+            background: var(--bg-primary);
+        }
+        .bp-dialog-body {
+            padding: 1.5rem;
+        }
+        .bp-detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.9rem;
+            margin: 1.2rem 0;
+        }
+        .bp-detail {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1rem;
+        }
+        .bp-detail b {
+            display: block;
+            color: var(--text-muted) !important;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.09em;
+            margin-bottom: 5px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .bp-dialog-body h3 {
+            font-size: 0.8rem !important;
+            text-transform: uppercase;
+            letter-spacing: 0.09em;
+            color: var(--text-muted) !important;
+            margin: 1.5rem 0 0.5rem !important;
+        }
+        .bp-dialog-body p {
+            color: var(--text-secondary) !important;
+            margin: 0;
+        }
+        .bp-status-line {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .bp-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #28c840;
+            flex-shrink: 0;
+        }
+        .bp-dot.conditional { background: #febc2e; }
+        .bp-link-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 1.2rem;
+        }
+        .bp-note {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            border-left: 3px solid #febc2e;
+            background: rgba(254, 188, 46, 0.06);
+            color: var(--text-muted) !important;
+            font-size: 0.85rem;
+            border-radius: 0 10px 10px 0;
+        }
+
+        /* Footer */
+        .bp-footer {
+            background: var(--bg-tertiary);
+            border-top: 1px solid var(--border-color);
+            padding: 2rem 0;
+            margin-top: 1rem;
+        }
+        .bp-footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .bp-footer-left {
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+        }
+        .bp-footer-left a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        .bp-footer-left a:hover { text-decoration: underline; }
+        .bp-footer-right {
+            color: var(--text-muted);
+            font-size: 0.82rem;
+        }
+        .bp-legend {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+        .bp-legend .bp-dot {
+            margin-right: 5px;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        /* ========================================
+           RESPONSIVE
+           ======================================== */
+        @media (max-width: 1000px) {
+            .bp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .bp-stats { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 680px) {
+            .bp-hero { padding: 2.5rem 0 1.5rem; }
+            .bp-hero h1 { font-size: 2rem !important; }
+            .bp-stats { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+            .bp-toolbar { grid-template-columns: 1fr; }
+            .bp-grid { grid-template-columns: 1fr; padding: 0.75rem; }
+            .bp-results-head { padding-left: 0.75rem; padding-right: 0.75rem; }
+            .bp-detail-grid { grid-template-columns: 1fr; }
+            .bp-dialog-head, .bp-dialog-body { padding: 1.25rem; }
+            .bp-footer-content { flex-direction: column; align-items: flex-start; }
+            .bp-header-nav { gap: 0.75rem; font-size: 0.85rem; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ========== HEADER ========== -->
+    <header class="bp-header">
+        <div class="container-fluid px-4">
+            <div class="row align-items-center">
+                <div class="col-auto">
+                    <a href="index.html" class="bp-header-logo" title="Volver al inicio">
+                        <img src="assets/logotipos/logo_ingeniatec_hor.svg" alt="INGENIATEC">
+                    </a>
+                </div>
+                <div class="col"></div>
+                <div class="col-auto">
+                    <nav class="bp-header-nav">
+                        <a href="index.html">Inicio</a>
+                        <a href="index.html#nosotros">Nosotros</a>
+                        <a href="rincon-ia.html">Rincón IA</a>
+                        <a href="https://forms.gle/kdggGbmwWnXjXnQM6" target="_blank" class="nav-cta">¡Únete!</a>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========== HERO ========== -->
+    <section class="bp-hero">
+        <div class="container" style="position:relative;z-index:1;">
+            <div class="eyebrow">
+                <i class="bi bi-folder2-open"></i>
+                Portafolio tecnológico institucional
+            </div>
+            <h1 class="section-title">
+                Banco de <span class="gradient-text">Proyectos</span>
+            </h1>
+            <p class="lead">
+                Consulta el estado de las iniciativas, sus responsables, nivel de madurez
+                tecnológica y documentación disponible. Proyectos con memoria, evidencia y siguiente paso.
+            </p>
+        </div>
+    </section>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <div class="container">
+
+        <!-- Stats -->
+        <section class="bp-stats" aria-label="Resumen del banco">
+            <div class="bp-stat">
+                <strong>09</strong>
+                <span>proyectos registrados</span>
+            </div>
+            <div class="bp-stat">
+                <strong>20</strong>
+                <span>estudiantes vinculados</span>
+            </div>
+            <div class="bp-stat">
+                <strong>06</strong>
+                <span>proyectos con repositorio</span>
+            </div>
+            <div class="bp-stat">
+                <strong>01</strong>
+                <span>ruta de patente activa</span>
+            </div>
+        </section>
+
+        <!-- TRL Distribution -->
+        <div class="row g-4 mb-4">
+            <div class="col-lg-4">
+                <div class="bp-trl-map" aria-label="Distribución de proyectos por TRL">
+                    <h3><i class="bi bi-bar-chart-fill me-2"></i>Distribución por madurez</h3>
+                    <div class="trl-row">
+                        <span class="trl-label">TRL 2</span>
+                        <div class="trl-bar"><span class="trl-bar-fill" style="width:75%"></span></div>
+                        <span class="trl-count">3</span>
+                    </div>
+                    <div class="trl-row">
+                        <span class="trl-label">TRL 3</span>
+                        <div class="trl-bar"><span class="trl-bar-fill" style="width:25%"></span></div>
+                        <span class="trl-count">1</span>
+                    </div>
+                    <div class="trl-row">
+                        <span class="trl-label">TRL 4</span>
+                        <div class="trl-bar"><span class="trl-bar-fill" style="width:100%"></span></div>
+                        <span class="trl-count">4</span>
+                    </div>
+                    <div class="trl-row">
+                        <span class="trl-label">TRL 5</span>
+                        <div class="trl-bar"><span class="trl-bar-fill" style="width:25%"></span></div>
+                        <span class="trl-count">1</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-8">
+                <div class="bp-trl-map" style="height:100%;">
+                    <h3><i class="bi bi-info-circle me-2"></i>¿Qué es el TRL?</h3>
+                    <p style="color: var(--text-secondary); font-size:0.9rem; margin-bottom:0.75rem;">
+                        El <strong style="color:var(--accent-cyan)">Technology Readiness Level</strong> (TRL) mide la madurez de una tecnología en una escala de 1 a 9.
+                    </p>
+                    <div class="row g-2">
+                        <div class="col-sm-6">
+                            <div style="padding:0.6rem;background:var(--bg-primary);border-radius:8px;border:1px solid var(--border-color);">
+                                <span style="color:var(--accent-cyan);font-weight:700;font-family:'JetBrains Mono',monospace;font-size:0.82rem;">TRL 1-3</span>
+                                <span style="color:var(--text-muted);font-size:0.82rem;margin-left:6px;">Investigación y formulación</span>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div style="padding:0.6rem;background:var(--bg-primary);border-radius:8px;border:1px solid var(--border-color);">
+                                <span style="color:var(--primary);font-weight:700;font-family:'JetBrains Mono',monospace;font-size:0.82rem;">TRL 4-6</span>
+                                <span style="color:var(--text-muted);font-size:0.82rem;margin-left:6px;">Validación y prototipo</span>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div style="padding:0.6rem;background:var(--bg-primary);border-radius:8px;border:1px solid var(--border-color);">
+                                <span style="color:var(--accent-purple);font-weight:700;font-family:'JetBrains Mono',monospace;font-size:0.82rem;">TRL 7-9</span>
+                                <span style="color:var(--text-muted);font-size:0.82rem;margin-left:6px;">Demostración y despliegue</span>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div style="padding:0.6rem;background:var(--bg-primary);border-radius:8px;border:1px solid var(--border-color);">
+                                <span style="color:var(--accent-pink);font-weight:700;font-family:'JetBrains Mono',monospace;font-size:0.82rem;">Corte</span>
+                                <span style="color:var(--text-muted);font-size:0.82rem;margin-left:6px;">Septiembre de 2026</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Workspace -->
+        <main class="bp-workspace">
+            <!-- Toolbar -->
+            <div class="bp-toolbar" aria-label="Filtros del banco">
+                <label class="bp-field">
+                    <span class="visually-hidden">Buscar proyecto</span>
+                    <i class="bi bi-search"></i>
+                    <input id="bp-search" type="search" placeholder="Buscar por proyecto, responsable o tecnología…">
+                </label>
+                <label>
+                    <span class="visually-hidden">Filtrar por área</span>
+                    <select id="bp-area">
+                        <option value="">Todas las áreas</option>
+                        <option>IA y software</option>
+                        <option>Robótica</option>
+                        <option>XR</option>
+                        <option>Energía</option>
+                        <option>IoT ambiental</option>
+                    </select>
+                </label>
+                <label>
+                    <span class="visually-hidden">Filtrar por TRL</span>
+                    <select id="bp-trl">
+                        <option value="">Todos los TRL</option>
+                        <option value="2">TRL 2</option>
+                        <option value="3">TRL 3</option>
+                        <option value="4">TRL 4</option>
+                        <option value="5">TRL 5</option>
+                    </select>
+                </label>
+            </div>
+
+            <!-- Results -->
+            <div class="bp-results-head">
+                <h2>Inventario activo</h2>
+                <span class="count" id="bp-count">9 resultados</span>
+            </div>
+            <div class="bp-grid" id="bp-grid">
+                <!-- Rendered by JS -->
+            </div>
+            <div class="bp-empty" id="bp-empty">
+                <i class="bi bi-search" style="font-size:2rem;display:block;margin-bottom:0.5rem;"></i>
+                No hay proyectos que coincidan con los filtros seleccionados.
+            </div>
+        </main>
+
+    </div>
+
+    <!-- ========== MODAL ========== -->
+    <div class="bp-modal" id="bp-modal" role="dialog" aria-modal="true" aria-labelledby="bp-modalTitle">
+        <article class="bp-dialog">
+            <header class="bp-dialog-head">
+                <div>
+                    <span class="bp-code" id="bp-modalCode"></span>
+                    <h2 id="bp-modalTitle"></h2>
+                </div>
+                <button class="bp-close" id="bp-close" aria-label="Cerrar ficha">×</button>
+            </header>
+            <div class="bp-dialog-body" id="bp-modalBody"></div>
+        </article>
+    </div>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="bp-footer">
+        <div class="container">
+            <div class="bp-footer-content">
+                <div class="bp-footer-left">
+                    <a href="index.html"><i class="bi bi-arrow-left me-1"></i>Volver a INGENIATEC</a>
+                    <span style="margin:0 0.75rem;color:var(--border-color);">|</span>
+                    Versión preliminar · Septiembre 2026
+                </div>
+                <div class="bp-legend">
+                    <span><i class="bp-dot" style="display:inline-block;vertical-align:middle;"></i> activo</span>
+                    <span><i class="bp-dot conditional" style="display:inline-block;vertical-align:middle;"></i> condicionado</span>
+                </div>
+            </div>
+            <hr style="border-color:var(--border-color);margin:1rem 0;">
+            <div class="bp-footer-content">
+                <div class="bp-footer-right">
+                    © 2025 INGENIATEC - Corporación Universitaria Americana
+                </div>
+                <div class="bp-footer-right">
+                    Diseñado con <i class="bi bi-heart-fill" style="color:#ff5f57;"></i> por el equipo INGENIATEC
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== SCRIPTS ========== -->
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // ========================================
+        // PROJECT DATA
+        // ========================================
+        const projects = [
+            {
+                code: 'ING-004', name: 'SADEV',
+                formal: 'Sistema de apoyo para la detección visual de armas visibles',
+                area: 'IA y software', trl: 4, qualifier: 'preliminar',
+                status: 'En validación', conditional: false,
+                summary: 'Visión artificial y hardware de bajo costo para identificar armas visibles y generar alertas en accesos controlados.',
+                people: 'Luis Camilo Barbosa Lopez · Fredi Ubaldo Díaz Cardona · Daniela Alejandra Meriño Jimenez',
+                tech: ['Visión artificial', 'Alertas', 'Hardware'],
+                next: 'Completar pruebas controladas de precisión, falsos positivos y tiempo de respuesta.',
+                links: [
+                    ['Repositorio GitHub', 'https://github.com/Enryuuh/deteccion-de-armas-i.a'],
+                    ['Ficha RedCOLSI', 'https://docs.google.com/document/d/1u7Ast2wFjNFwVOsi4Zb_hPAkyv4Bi3la/edit']
+                ]
+            },
+            {
+                code: 'ING-005', name: 'TechCamp / AgroCaribe AI',
+                formal: 'Sistema inteligente de recomendación de cultivos para la región Caribe',
+                area: 'IA y software', trl: 4, qualifier: '',
+                status: 'Desarrollo avanzado', conditional: false,
+                summary: 'Integra datos climáticos, satelitales y de suelo para apoyar recomendaciones agrícolas mediante modelos de inteligencia artificial.',
+                people: 'Johan Alexander Borrero Mendez · Gerals Johan Sarmiento Vasquez',
+                tech: ['Agrotech', 'Machine learning', 'Datos geoespaciales'],
+                next: 'Reentrenar y contrastar los modelos con datos agrícolas reales y validar con productores.',
+                links: [
+                    ['Repositorio GitHub', 'https://github.com/jab16jy/TechCamp'],
+                    ['Ficha RedCOLSI', 'https://docs.google.com/document/d/1H7Xd9yFZXL9uk5fpBA-mp6SpWb_0BafF/edit']
+                ]
+            },
+            {
+                code: 'ING-006', name: 'Patentto',
+                formal: 'Plataforma inteligente para evaluación preliminar de novedad',
+                area: 'IA y software', trl: 2, qualifier: '',
+                status: 'Formulación tecnológica', conditional: false,
+                summary: 'Plataforma web para analizar preliminarmente la novedad de ideas mediante IA y consulta de documentos de patentes.',
+                people: 'Jhonatan Montalvo · Maria Guerra',
+                tech: ['IA', 'Patentes', 'Búsqueda'],
+                next: 'Implementar y demostrar el flujo completo de consulta, análisis y trazabilidad de resultados.',
+                links: [['Ficha RedCOLSI', 'https://docs.google.com/document/d/1Pctbe2xoU_nJDgXnyy9A-YUvE_QKFMKZ/edit']]
+            },
+            {
+                code: 'ING-007', name: 'Mallorquín XR',
+                formal: 'Experiencia inmersiva de la Ciénaga de Mallorquín',
+                area: 'XR', trl: 3, qualifier: '',
+                status: 'Prueba de concepto', conditional: false,
+                summary: 'Entorno inmersivo desarrollado con Godot y OpenXR para Meta Quest 3S a partir de panorámicas adaptadas al formato 360°.',
+                people: 'Ronaldo Herrera',
+                tech: ['Godot', 'OpenXR', 'Meta Quest'],
+                next: 'Completar un recorrido funcional en el visor y documentar pruebas de inmersión, desempeño y usabilidad.',
+                links: [['Repositorio GitHub', 'https://github.com/RM0135/Recorrido_inmersivo']]
+            },
+            {
+                code: 'ING-008', name: 'VORAEL',
+                formal: 'Buscador semántico basado en grafos y embeddings',
+                area: 'IA y software', trl: 5, qualifier: 'condicionado',
+                status: 'Validación relevante', conditional: true,
+                summary: 'Representa relaciones mediante grafos y embeddings para recuperar información por cercanía semántica y contexto.',
+                people: 'Roberto Rodríguez',
+                tech: ['Grafos', 'Embeddings', 'Búsqueda semántica'],
+                next: 'Consolidar métricas de relevancia y pruebas con usuarios sobre un conjunto documental representativo.',
+                links: [['Repositorio GitHub', 'https://github.com/epimient/Buscador_grafos']]
+            },
+            {
+                code: 'ING-009', name: 'Dobot Saluda',
+                formal: 'Sistema robótico de identificación y saludo personalizado',
+                area: 'Robótica', trl: 2, qualifier: '',
+                status: 'Formulación', conditional: false,
+                summary: 'Combina reconocimiento de personas e IA con un brazo Dobot Lite que escribe un saludo adaptado a la identidad detectada.',
+                people: 'Sebastián · apellido pendiente',
+                tech: ['Dobot Lite', 'Reconocimiento facial', 'Escritura robótica'],
+                next: 'Crear el repositorio y validar por separado identificación, selección del saludo y trayectoria de escritura.',
+                links: []
+            },
+            {
+                code: 'ING-010', name: 'ThermoHarvest',
+                formal: 'Generador termoeléctrico portátil para fuentes térmicas abiertas',
+                area: 'Energía', trl: 2, qualifier: 'avanzado',
+                status: 'Preprototipo', conditional: false,
+                summary: 'Convierte gradientes térmicos variables en energía eléctrica regulada mediante ocho módulos termoeléctricos, almacenamiento y control.',
+                people: 'Nezareth Gonzalez · Andres Viloria · Esteban Tamayo',
+                tech: ['Efecto Seebeck', 'Electrónica de potencia', 'Patente'],
+                next: 'Construir el banco térmico y obtener curvas repetibles de temperatura, voltaje, corriente y potencia.',
+                links: [
+                    ['Documentación de patente', 'https://drive.google.com/drive/folders/1o7Og0k5vfNWTFprye0x8jF1ThwYXp6dk'],
+                    ['Diseño del prototipo', 'https://drive.google.com/drive/folders/1uTzhNy35vZiHBLsHMsXc0DvC6W7GdSOE']
+                ]
+            },
+            {
+                code: 'ING-011', name: 'VIGÍA-R',
+                formal: 'Vehículo robótico teleoperado para reconocimiento visual',
+                area: 'Robótica', trl: 4, qualifier: 'condicionado',
+                status: 'En recuperación', conditional: true,
+                summary: 'Vehículo compacto con cámara, control Wi-Fi y transmisión de video para inspeccionar zonas de acceso limitado o riesgo.',
+                people: 'Ivan Coronado · Angel Angulo · Gabriel Davila · Nicolas Castillo · Diego Gonzales',
+                tech: ['ESP32-S3', 'Video en vivo', 'Teleoperación'],
+                next: 'Reponer la XIAO ESP32-S3 Sense, determinar la causa del daño y repetir las pruebas integradas.',
+                links: [['Repositorio GitHub', 'https://github.com/azumidbz/Mini-Spy-Car']]
+            },
+            {
+                code: 'ING-012', name: 'Smartrah IoT',
+                formal: 'Monitoreo remoto del nivel de residuos',
+                area: 'IoT ambiental', trl: 4, qualifier: 'preliminar',
+                status: 'En validación', conditional: false,
+                summary: 'Mide el llenado de contenedores con ESP32 y ultrasonido, publica datos por MQTT y presenta alertas en un dashboard web.',
+                people: 'Nicole Payares · Nicoll Blanco',
+                tech: ['ESP32', 'MQTT', 'Gestión de residuos'],
+                next: 'Ejecutar un piloto prolongado con residuos reales, calibración, persistencia de datos y múltiples contenedores.',
+                links: [['Repositorio GitHub', 'https://github.com/nutdayana/Smartrah']]
+            }
+        ];
+
+        // ========================================
+        // DOM REFERENCES
+        // ========================================
+        const grid = document.getElementById('bp-grid');
+        const searchEl = document.getElementById('bp-search');
+        const areaEl = document.getElementById('bp-area');
+        const trlEl = document.getElementById('bp-trl');
+        const countEl = document.getElementById('bp-count');
+        const emptyEl = document.getElementById('bp-empty');
+        const modal = document.getElementById('bp-modal');
+        const modalCode = document.getElementById('bp-modalCode');
+        const modalTitle = document.getElementById('bp-modalTitle');
+        const modalBody = document.getElementById('bp-modalBody');
+        const closeBtn = document.getElementById('bp-close');
+
+        // ========================================
+        // UTILS
+        // ========================================
+        const normalize = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+        // ========================================
+        // RENDER
+        // ========================================
+        function render() {
+            const q = normalize(searchEl.value);
+            const data = projects.filter(p =>
+                (!q || normalize([p.code, p.name, p.formal, p.people, p.tech.join(' ')].join(' ')).includes(q)) &&
+                (!areaEl.value || p.area === areaEl.value) &&
+                (!trlEl.value || String(p.trl) === trlEl.value)
+            );
+
+            countEl.textContent = `${data.length} ${data.length === 1 ? 'resultado' : 'resultados'}`;
+            emptyEl.style.display = data.length ? 'none' : 'block';
+            grid.style.display = data.length ? '' : 'none';
+
+            grid.innerHTML = data.map(p => `
+                <article class="bp-card">
+                    <div class="bp-card-top">
+                        <span class="bp-code">${p.code}</span>
+                        <span class="bp-trl-badge">TRL ${p.trl}${p.qualifier ? ' · ' + p.qualifier : ''}</span>
+                    </div>
+                    <h3>${p.name}</h3>
+                    <p class="desc">${p.summary}</p>
+                    <div class="bp-tags">
+                        <span class="bp-tag">${p.area}</span>
+                        ${p.tech.slice(0, 2).map(t => `<span class="bp-tag">${t}</span>`).join('')}
+                    </div>
+                    <div class="bp-people">
+                        <b>Equipo</b>${p.people}
+                    </div>
+                    <div class="bp-actions">
+                        <button class="bp-btn primary" data-open="${p.code}">
+                            <i class="bi bi-eye"></i> Ver ficha
+                        </button>
+                        ${p.links[0] ? `<a class="bp-btn" href="${p.links[0][1]}" target="_blank" rel="noopener">
+                            <i class="bi bi-box-arrow-up-right"></i> Evidencia
+                        </a>` : ''}
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // ========================================
+        // MODAL
+        // ========================================
+        function openProject(code) {
+            const p = projects.find(x => x.code === code);
+            if (!p) return;
+
+            modalCode.textContent = `${p.code} · TRL ${p.trl}${p.qualifier ? ' ' + p.qualifier : ''}`;
+            modalTitle.textContent = p.name;
+            modalBody.innerHTML = `
+                <p>${p.formal}</p>
+                <div class="bp-detail-grid">
+                    <div class="bp-detail">
+                        <b>Estado actual</b>
+                        <div class="bp-status-line">
+                            <i class="bp-dot ${p.conditional ? 'conditional' : ''}"></i>
+                            ${p.status}
+                        </div>
+                    </div>
+                    <div class="bp-detail">
+                        <b>Área</b>${p.area}
+                    </div>
+                    <div class="bp-detail">
+                        <b>Responsables</b>${p.people}
+                    </div>
+                    <div class="bp-detail">
+                        <b>Tecnologías</b>${p.tech.join(' · ')}
+                    </div>
+                </div>
+                <h3>Descripción</h3>
+                <p>${p.summary}</p>
+                <h3>Siguiente hito verificable</h3>
+                <p>${p.next}</p>
+                ${p.links.length
+                    ? `<div class="bp-link-list">${p.links.map(l =>
+                        `<a class="bp-btn" href="${l[1]}" target="_blank" rel="noopener">
+                            <i class="bi bi-box-arrow-up-right"></i> ${l[0]}
+                        </a>`).join('')}</div>`
+                    : `<div class="bp-note">
+                        <i class="bi bi-info-circle me-2"></i>
+                        Este proyecto todavía no tiene repositorio o expediente digital enlazado.
+                    </div>`
+                }
+            `;
+            modal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+            closeBtn.focus();
+        }
+
+        function closeModal() {
+            modal.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        // ========================================
+        // EVENT LISTENERS
+        // ========================================
+        [searchEl, areaEl, trlEl].forEach(el => el.addEventListener('input', render));
+
+        grid.addEventListener('click', e => {
+            const btn = e.target.closest('[data-open]');
+            if (btn) openProject(btn.dataset.open);
+        });
+
+        closeBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+        // ========================================
+        // INIT
+        // ========================================
+        render();
+
+        // Animate TRL bars on load
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.trl-bar-fill').forEach(bar => {
+                const w = bar.style.width;
+                bar.style.width = '0%';
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(() => { bar.style.width = w; });
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
