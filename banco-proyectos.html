@@ -181,7 +181,7 @@
         .trl-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 0.85rem; }
         .trl-label { width: 48px; font-family: 'JetBrains Mono', monospace; color: var(--accent-cyan); }
         .trl-bar { flex: 1; height: 8px; background: var(--bg-tertiary); border-radius: 4px; overflow: hidden; }
-        .trl-bar-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent-cyan)); transition: width 1s ease-out; }
+        .trl-bar-fill { display: block; height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent-cyan)); transition: width 1s ease-out; }
         .trl-count { width: 24px; text-align: right; color: var(--text-muted); font-size: 0.8rem; }
 
         /* Workspace Toolbar */
@@ -1953,15 +1953,24 @@
         updateChecklistProgress();
 
         // Animate TRL bars on load
-        document.addEventListener('DOMContentLoaded', () => {
+        function animateTrlBars() {
             document.querySelectorAll('.trl-bar-fill').forEach(bar => {
                 const w = bar.style.width;
-                bar.style.width = '0%';
-                requestAnimationFrame(() => {
-                    requestAnimationFrame(() => { bar.style.width = w; });
-                });
+                if (w && w !== '0%') {
+                    bar.setAttribute('data-target-width', w);
+                    bar.style.width = '0%';
+                    setTimeout(() => {
+                        bar.style.width = bar.getAttribute('data-target-width');
+                    }, 50);
+                }
             });
-        });
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', animateTrlBars);
+        } else {
+            animateTrlBars();
+        }
     </script>
 
 </body>
