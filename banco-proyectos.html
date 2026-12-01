@@ -1,0 +1,1977 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banco de Proyectos & Programa De Aula a Prototipo - INGENIATEC</title>
+    <meta name="description" content="Banco institucional de proyectos y marco metodológico De Aula a Prototipo de la Facultad de Ingeniería - Corporación Universitaria Americana.">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Banco de Proyectos - INGENIATEC">
+    <meta property="og:description" content="Portafolio tecnológico institucional y programa De Aula a Prototipo.">
+    <meta property="og:image" content="https://workinnlab.github.io/ingeniatec/assets/logotipos/logo_ingeniatec_hor.svg">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/logotipos/icono_ingeniatec.svg">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@500;600;700;800&family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Site CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+
+    <style>
+        /* Base page layout overrides */
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .bp-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(10, 10, 15, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 0.8rem 0;
+        }
+        .bp-header-logo img { height: 38px; width: auto; }
+        .bp-header-nav { display: flex; align-items: center; gap: 1.5rem; }
+        .bp-header-nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .bp-header-nav a:hover { color: var(--text-primary); }
+        .bp-header-nav a.nav-cta {
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            color: #fff;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        /* Hero */
+        .bp-hero {
+            padding: 3rem 0 2rem;
+            background: radial-gradient(circle at 50% 0%, rgba(92, 124, 250, 0.15) 0%, transparent 70%);
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        .bp-hero .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 4px 14px;
+            background: rgba(92, 124, 250, 0.1);
+            border: 1px solid rgba(92, 124, 250, 0.3);
+            border-radius: 20px;
+            color: var(--accent-cyan);
+            font-size: 0.82rem;
+            font-family: 'JetBrains Mono', monospace;
+            margin-bottom: 1rem;
+        }
+        .bp-hero h1 { font-size: 2.5rem !important; margin-bottom: 0.75rem !important; }
+        .bp-hero .lead {
+            color: var(--text-secondary);
+            max-width: 720px;
+            margin: 0 auto 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        /* View Switcher */
+        .bp-view-switcher {
+            display: inline-flex;
+            background: rgba(15, 18, 32, 0.85);
+            border: 1px solid var(--border-color);
+            padding: 6px;
+            border-radius: 999px;
+            gap: 6px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+        }
+        .bp-tab-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            padding: 9px 24px;
+            border-radius: 999px;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            font-size: 0.98rem;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            display: inline-flex;
+            align-items: center;
+            letter-spacing: 0.02em;
+        }
+        .bp-tab-btn:hover { color: var(--text-primary); }
+        .bp-tab-btn.active {
+            background: linear-gradient(135deg, var(--primary), var(--accent-cyan));
+            color: #ffffff;
+            box-shadow: 0 4px 18px rgba(92, 124, 250, 0.4);
+        }
+        .bp-view-pane { display: none; }
+        .bp-view-pane.active {
+            display: block;
+            animation: paneIn 0.35s ease-out;
+        }
+        @keyframes paneIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Stats */
+        .bp-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .bp-stat {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 1.2rem;
+            text-align: center;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+        .bp-stat:hover {
+            transform: translateY(-2px);
+            border-color: var(--primary);
+        }
+        .bp-stat strong {
+            display: block;
+            font-size: 2.2rem;
+            font-family: 'JetBrains Mono', monospace;
+            background: linear-gradient(135deg, var(--primary), var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+        .bp-stat span {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* TRL Map */
+        .bp-trl-map {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 1.25rem;
+        }
+        .bp-trl-map h3 { font-size: 1.05rem !important; margin-bottom: 1rem !important; }
+        .trl-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 0.85rem; }
+        .trl-label { width: 48px; font-family: 'JetBrains Mono', monospace; color: var(--accent-cyan); }
+        .trl-bar { flex: 1; height: 8px; background: var(--bg-tertiary); border-radius: 4px; overflow: hidden; }
+        .trl-bar-fill { display: block; height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent-cyan)); transition: width 1s ease-out; }
+        .trl-count { width: 24px; text-align: right; color: var(--text-muted); font-size: 0.8rem; }
+
+        /* Workspace Toolbar */
+        .bp-toolbar {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            padding: 1rem;
+            border-radius: 14px;
+        }
+        .bp-toolbar input, .bp-toolbar select {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            border-radius: 8px;
+            padding: 0.55rem 1rem;
+            font-size: 0.9rem;
+            width: 100%;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .bp-toolbar input:focus, .bp-toolbar select:focus { border-color: var(--primary); }
+        .bp-field { position: relative; display: flex; align-items: center; }
+        .bp-field i { position: absolute; left: 12px; color: var(--text-muted); }
+        .bp-field input { padding-left: 36px; }
+
+        /* Results Grid */
+        .bp-results-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.2rem;
+            padding: 0 4px;
+        }
+        .bp-results-head h2 { font-size: 1.25rem !important; margin: 0 !important; }
+        .bp-results-head .count { font-size: 0.85rem; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; }
+
+        .bp-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.25rem;
+            margin-bottom: 3rem;
+        }
+        .bp-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .bp-card::before {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0; height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary), var(--accent-cyan), transparent);
+            opacity: 0; transition: opacity 0.3s;
+        }
+        .bp-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(92, 124, 250, 0.35);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+        }
+        .bp-card:hover::before { opacity: 1; }
+
+        .bp-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+        .bp-code { font-family: 'JetBrains Mono', monospace; color: var(--accent-cyan); font-size: 0.76rem; font-weight: 600; }
+        .bp-trl-badge {
+            border: 1px solid rgba(92, 124, 250, 0.35); color: #a9c8ff;
+            background: rgba(92, 124, 250, 0.1); border-radius: 999px;
+            padding: 3px 10px; font-size: 0.72rem; font-weight: 600;
+        }
+        .bp-card h3 { font-size: 1.15rem !important; line-height: 1.2; margin: 0.9rem 0 0.6rem !important; }
+        .bp-card .desc { font-size: 0.85rem; color: var(--text-muted) !important; margin: 0; line-height: 1.5; }
+        .bp-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0.9rem 0; }
+        .bp-tag { font-size: 0.72rem; color: var(--text-secondary); background: var(--bg-primary); border: 1px solid var(--border-color); padding: 3px 8px; border-radius: 6px; }
+        .bp-people { font-size: 0.8rem; color: var(--text-secondary); margin-top: auto; padding-top: 0.75rem; border-top: 1px solid rgba(255, 255, 255, 0.06); }
+        .bp-people b { display: block; color: var(--text-muted) !important; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 3px; font-family: 'JetBrains Mono', monospace; }
+
+        .bp-actions { display: flex; align-items: center; gap: 8px; margin-top: 0.9rem; }
+        .bp-btn {
+            min-height: 36px; border-radius: 9px; border: 1px solid var(--border-color);
+            background: var(--bg-primary); color: var(--text-primary); padding: 6px 14px;
+            cursor: pointer; font-weight: 600; font-size: 0.8rem; font-family: 'Rajdhani', sans-serif;
+            text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: all 0.2s;
+        }
+        .bp-btn:hover { border-color: var(--primary); background: var(--bg-tertiary); color: var(--text-primary); }
+        .bp-btn.primary { background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end)); border-color: transparent; color: #fff; box-shadow: 0 4px 15px rgba(92, 124, 250, 0.2); }
+        .bp-btn.primary:hover { box-shadow: 0 6px 20px rgba(92, 124, 250, 0.35); transform: translateY(-1px); }
+
+        .bp-empty { display: none; margin: 2.5rem 1.25rem 3rem; padding: 2rem; border: 1px dashed var(--border-color); border-radius: 14px; text-align: center; color: var(--text-muted); font-size: 0.95rem; }
+
+        /* Modal */
+        .bp-modal { position: fixed; inset: 0; background: rgba(10, 10, 15, 0.85); backdrop-filter: blur(12px); display: none; align-items: center; justify-content: center; padding: 1.5rem; z-index: 200; }
+        .bp-modal.open { display: flex; }
+        .bp-dialog { width: min(740px, 100%); max-height: 90vh; overflow-y: auto; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 20px; box-shadow: 0 30px 100px rgba(0, 0, 0, 0.6); animation: modalIn 0.3s ease-out; }
+        @keyframes modalIn { from { opacity: 0; transform: scale(0.95) translateY(10px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+        .bp-dialog-head { padding: 1.5rem; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+        .bp-dialog-head h2 { margin: 4px 0 0 !important; line-height: 1.15; font-size: 1.4rem !important; }
+        .bp-close { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border-color); background: var(--bg-tertiary); color: var(--text-primary); cursor: pointer; font-size: 1.3rem; display: grid; place-items: center; flex-shrink: 0; transition: all 0.2s; }
+        .bp-close:hover { border-color: var(--primary); background: var(--bg-primary); }
+        .bp-dialog-body { padding: 1.5rem; }
+        .bp-detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin: 1.2rem 0; }
+        .bp-detail { background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 1rem; }
+        .bp-detail b { display: block; color: var(--text-muted) !important; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.09em; margin-bottom: 5px; font-family: 'JetBrains Mono', monospace; }
+        .bp-dialog-body h3 { font-size: 0.8rem !important; text-transform: uppercase; letter-spacing: 0.09em; color: var(--text-muted) !important; margin: 1.5rem 0 0.5rem !important; }
+        .bp-dialog-body p { color: var(--text-secondary) !important; margin: 0; }
+        .bp-status-line { display: flex; align-items: center; gap: 8px; }
+        .bp-dot { width: 9px; height: 9px; border-radius: 50%; background: #28c840; flex-shrink: 0; }
+        .bp-dot.conditional { background: #febc2e; }
+        .bp-link-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1.2rem; }
+        .bp-note { margin-top: 1.5rem; padding: 1rem; border-left: 3px solid #febc2e; background: rgba(254, 188, 46, 0.06); color: var(--text-muted) !important; font-size: 0.85rem; border-radius: 0 10px 10px 0; }
+
+        /* Footer */
+        .bp-footer { background: var(--bg-tertiary); border-top: 1px solid var(--border-color); padding: 2rem 0; margin-top: 2rem; }
+        .bp-footer-content { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+        .bp-footer-left { color: var(--text-secondary); font-size: 0.88rem; }
+        .bp-footer-left a { color: var(--primary); text-decoration: none; }
+        .bp-footer-left a:hover { text-decoration: underline; }
+        .bp-footer-right { color: var(--text-muted); font-size: 0.82rem; }
+        .bp-legend { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.82rem; color: var(--text-muted); }
+        .bp-legend .bp-dot { margin-right: 5px; display: inline-block; vertical-align: middle; }
+
+        /* ========================================
+           PROGRAM DOC CUSTOM STYLES
+           ======================================== */
+        .bp-doc-container { max-width: 1040px; margin: 0 auto; padding: 1rem 0 4rem; }
+        
+        .bp-doc-meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1.25rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .bp-doc-meta-item b {
+            display: block;
+            color: var(--text-muted);
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            font-family: 'JetBrains Mono', monospace;
+            letter-spacing: 0.08em;
+            margin-bottom: 2px;
+        }
+        .bp-doc-meta-item span {
+            color: var(--accent-cyan);
+            font-weight: 600;
+            font-size: 0.92rem;
+        }
+
+        .bp-doc-sec {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 1.8rem;
+            margin-bottom: 1.75rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+        .bp-doc-sec-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1.25rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+            padding-bottom: 0.8rem;
+        }
+        .bp-doc-tag {
+            background: rgba(92, 124, 250, 0.15);
+            border: 1px solid rgba(92, 124, 250, 0.35);
+            color: var(--accent-cyan);
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            font-size: 0.8rem;
+            padding: 4px 10px;
+            border-radius: 8px;
+            flex-shrink: 0;
+        }
+        .bp-doc-sec-head h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.25rem !important;
+            margin: 0 !important;
+            color: var(--text-primary) !important;
+        }
+        .bp-doc-sec p {
+            color: var(--text-secondary);
+            font-size: 0.94rem;
+            line-height: 1.65;
+            margin-bottom: 1rem;
+        }
+        .bp-doc-sec p:last-child { margin-bottom: 0; }
+
+        /* Responsive Dark Tables */
+        .bp-tbl-box {
+            width: 100%;
+            overflow-x: auto;
+            margin: 1.2rem 0;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-tertiary);
+        }
+        .bp-tbl {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.87rem;
+            text-align: left;
+        }
+        .bp-tbl th {
+            background: rgba(14, 18, 34, 0.95);
+            color: var(--accent-cyan);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .bp-tbl td {
+            padding: 12px 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-secondary);
+            vertical-align: top;
+            line-height: 1.55;
+        }
+        .bp-tbl tr:last-child td { border-bottom: none; }
+        .bp-tbl tr:hover td { background: rgba(92, 124, 250, 0.04); color: var(--text-primary); }
+
+        /* Grid Cards */
+        .bp-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+            margin: 1.2rem 0;
+        }
+        .bp-box-card {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.2rem;
+        }
+        .bp-box-card h4 {
+            font-size: 0.98rem !important;
+            color: var(--accent-cyan) !important;
+            margin: 0 0 0.5rem !important;
+            display: flex; align-items: center; gap: 8px;
+        }
+
+        /* Pipeline */
+        .bp-flow-pipeline {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 10px;
+            margin: 1.2rem 0;
+        }
+        .bp-flow-step {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1rem 0.6rem;
+            text-align: center;
+        }
+        .bp-flow-step-num {
+            display: inline-block;
+            width: 24px; height: 24px;
+            border-radius: 50%;
+            background: rgba(92, 124, 250, 0.2);
+            color: var(--accent-cyan);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem; font-weight: 700;
+            line-height: 24px; margin-bottom: 6px;
+        }
+        .bp-flow-step-name {
+            font-size: 0.82rem; font-weight: 700; color: var(--text-primary); display: block; margin-bottom: 4px;
+        }
+        .bp-flow-step-desc {
+            font-size: 0.72rem; color: var(--text-muted); line-height: 1.35;
+        }
+
+        /* Interactive Annexes */
+        .bp-annex-sec {
+            background: linear-gradient(145deg, rgba(22, 28, 52, 0.95), rgba(12, 16, 32, 0.98));
+            border: 1px dashed rgba(92, 124, 250, 0.4);
+            border-radius: 18px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        .bp-annex-sec h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem !important;
+            color: var(--accent-cyan) !important;
+            margin-bottom: 1rem !important;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .bp-score-select {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            border-radius: 6px;
+            padding: 4px 8px;
+            font-size: 0.85rem;
+            outline: none;
+        }
+        .bp-score-total {
+            background: linear-gradient(135deg, rgba(92, 124, 250, 0.15), rgba(0, 242, 254, 0.15));
+            border: 1px solid var(--primary);
+            border-radius: 14px;
+            padding: 1.2rem;
+            text-align: center;
+            margin-top: 1.2rem;
+        }
+        .bp-score-total-val {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--accent-cyan);
+        }
+
+        .bp-chk-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 10px 14px;
+            border-radius: 8px;
+            background: var(--bg-tertiary);
+            margin-bottom: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: border-color 0.2s;
+        }
+        .bp-chk-item:hover { border-color: rgba(92, 124, 250, 0.3); }
+        .bp-chk-item input[type="checkbox"] {
+            margin-top: 3px; accent-color: var(--primary); width: 18px; height: 18px; cursor: pointer; flex-shrink: 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 1000px) {
+            .bp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .bp-stats { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 680px) {
+            .bp-hero { padding: 2.5rem 0 1.5rem; }
+            .bp-hero h1 { font-size: 1.8rem !important; }
+            .bp-stats { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+            .bp-toolbar { grid-template-columns: 1fr; }
+            .bp-grid { grid-template-columns: 1fr; }
+            .bp-detail-grid { grid-template-columns: 1fr; }
+            .bp-dialog-head, .bp-dialog-body { padding: 1.25rem; }
+            .bp-footer-content { flex-direction: column; align-items: flex-start; }
+            .bp-tab-btn { padding: 8px 16px; font-size: 0.88rem; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ========== HEADER ========== -->
+    <header class="bp-header">
+        <div class="container-fluid px-4">
+            <div class="row align-items-center">
+                <div class="col-auto">
+                    <a href="index.html" class="bp-header-logo" title="Volver al inicio">
+                        <img src="assets/logotipos/logo_ingeniatec_hor.svg" alt="INGENIATEC">
+                    </a>
+                </div>
+                <div class="col"></div>
+                <div class="col-auto">
+                    <nav class="bp-header-nav">
+                        <a href="index.html">Inicio</a>
+                        <a href="index.html#nosotros">Nosotros</a>
+                        <a href="rincon-ia.html">Rincón IA</a>
+                        <a href="https://forms.gle/kdggGbmwWnXjXnQM6" target="_blank" class="nav-cta">¡Únete!</a>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========== HERO ========== -->
+    <section class="bp-hero">
+        <div class="container" style="position:relative;z-index:1;">
+            <div class="eyebrow">
+                <i class="bi bi-folder2-open"></i>
+                Facultad de Ingeniería · Corporación Universitaria Americana
+            </div>
+            <h1 class="section-title">
+                Banco de Proyectos & <span class="gradient-text">De Aula a Prototipo</span>
+            </h1>
+            <p class="lead">
+                Portafolio tecnológico institucional y ruta estructurada para la identificación, desarrollo, evaluación TRL y continuidad de proyectos de aula.
+            </p>
+
+            <!-- View Switcher Tabs -->
+            <div class="bp-view-switcher" role="tablist" aria-label="Cambiar vista">
+                <button class="bp-tab-btn active" id="tab-inventario" data-target="view-inventario" role="tab" aria-selected="true">
+                    <i class="bi bi-grid-3x3-gap-fill me-2"></i>Inventario de Proyectos (09)
+                </button>
+                <button class="bp-tab-btn" id="tab-programa" data-target="view-programa" role="tab" aria-selected="false">
+                    <i class="bi bi-file-earmark-text-fill me-2"></i>Programa "De Aula a Prototipo"
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== MAIN CONTENT CONTAINER ========== -->
+    <div class="container">
+
+        <!-- ============================================================
+             VIEW 1: INVENTARIO DE PROYECTOS (PORTAFOLIO ACTIVO)
+             ============================================================ -->
+        <div id="view-inventario" class="bp-view-pane active">
+
+            <!-- Stats -->
+            <section class="bp-stats" aria-label="Resumen del banco">
+                <div class="bp-stat">
+                    <strong>09</strong>
+                    <span>proyectos registrados</span>
+                </div>
+                <div class="bp-stat">
+                    <strong>20</strong>
+                    <span>estudiantes vinculados</span>
+                </div>
+                <div class="bp-stat">
+                    <strong>06</strong>
+                    <span>proyectos con repositorio</span>
+                </div>
+                <div class="bp-stat">
+                    <strong>01</strong>
+                    <span>ruta de patente activa</span>
+                </div>
+            </section>
+
+            <!-- TRL Distribution -->
+            <div class="row g-4 mb-4">
+                <div class="col-lg-4">
+                    <div class="bp-trl-map" aria-label="Distribución de proyectos por TRL">
+                        <h3><i class="bi bi-bar-chart-fill me-2"></i>Distribución por madurez</h3>
+                        <div class="trl-row">
+                            <span class="trl-label">TRL 2</span>
+                            <div class="trl-bar"><span class="trl-bar-fill" style="width:75%"></span></div>
+                            <span class="trl-count">3</span>
+                        </div>
+                        <div class="trl-row">
+                            <span class="trl-label">TRL 3</span>
+                            <div class="trl-bar"><span class="trl-bar-fill" style="width:25%"></span></div>
+                            <span class="trl-count">1</span>
+                        </div>
+                        <div class="trl-row">
+                            <span class="trl-label">TRL 4</span>
+                            <div class="trl-bar"><span class="trl-bar-fill" style="width:100%"></span></div>
+                            <span class="trl-count">4</span>
+                        </div>
+                        <div class="trl-row">
+                            <span class="trl-label">TRL 5</span>
+                            <div class="trl-bar"><span class="trl-bar-fill" style="width:25%"></span></div>
+                            <span class="trl-count">1</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-8">
+                    <div class="bp-trl-map" style="height:100%;">
+                        <h3><i class="bi bi-info-circle me-2"></i>¿Qué es el TRL?</h3>
+                        <p style="color: var(--text-secondary); font-size:0.9rem; margin-bottom:0.75rem;">
+                            El <strong style="color:var(--accent-cyan)">Technology Readiness Level</strong> (TRL) mide la madurez de una tecnología en una escala de 1 a 9.
+                        </p>
+                        <div class="row g-2">
+                            <div class="col-sm-6">
+                                <div style="padding:0.6rem;background:var(--bg-primary);border-radius:8px;border:1px solid var(--border-color);">
+                                    <span style="color:var(--accent-cyan);font-weight:700;font-family:'JetBrains Mono',monospace;font-size:0.82rem;">TRL 1-3</span>
+                                    <span style="color:var(--text-muted);font-size:0.82rem;margin-left:6px;">Investigación y formulación</span>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div style="padding:0.6rem;background:var(--bg-primary);border-radius:8px;border:1px solid var(--border-color);">
+                                    <span style="color:var(--primary);font-weight:700;font-family:'JetBrains Mono',monospace;font-size:0.82rem;">TRL 4-6</span>
+                                    <span style="color:var(--text-muted);font-size:0.82rem;margin-left:6px;">Validación y prototipo</span>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div style="padding:0.6rem;background:var(--bg-primary);border-radius:8px;border:1px solid var(--border-color);">
+                                    <span style="color:var(--accent-purple);font-weight:700;font-family:'JetBrains Mono',monospace;font-size:0.82rem;">TRL 7-9</span>
+                                    <span style="color:var(--text-muted);font-size:0.82rem;margin-left:6px;">Demostración y despliegue</span>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div style="padding:0.6rem;background:var(--bg-primary);border-radius:8px;border:1px solid var(--border-color);">
+                                    <span style="color:var(--accent-pink);font-weight:700;font-family:'JetBrains Mono',monospace;font-size:0.82rem;">Corte</span>
+                                    <span style="color:var(--text-muted);font-size:0.82rem;margin-left:6px;">Septiembre de 2026</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Workspace -->
+            <main class="bp-workspace">
+                <!-- Toolbar -->
+                <div class="bp-toolbar" aria-label="Filtros del banco">
+                    <label class="bp-field">
+                        <span class="visually-hidden">Buscar proyecto</span>
+                        <i class="bi bi-search"></i>
+                        <input id="bp-search" type="search" placeholder="Buscar por proyecto, responsable o tecnología…">
+                    </label>
+                    <label>
+                        <span class="visually-hidden">Filtrar por área</span>
+                        <select id="bp-area">
+                            <option value="">Todas las áreas</option>
+                            <option>IA y software</option>
+                            <option>Robótica</option>
+                            <option>XR</option>
+                            <option>Energía</option>
+                            <option>IoT ambiental</option>
+                        </select>
+                    </label>
+                    <label>
+                        <span class="visually-hidden">Filtrar por TRL</span>
+                        <select id="bp-trl">
+                            <option value="">Todos los TRL</option>
+                            <option value="2">TRL 2</option>
+                            <option value="3">TRL 3</option>
+                            <option value="4">TRL 4</option>
+                            <option value="5">TRL 5</option>
+                        </select>
+                    </label>
+                </div>
+
+                <!-- Results -->
+                <div class="bp-results-head">
+                    <h2>Inventario activo</h2>
+                    <span class="count" id="bp-count">9 resultados</span>
+                </div>
+                <div class="bp-grid" id="bp-grid">
+                    <!-- Rendered by JS -->
+                </div>
+                <div class="bp-empty" id="bp-empty">
+                    <i class="bi bi-search" style="font-size:2rem;display:block;margin-bottom:0.5rem;"></i>
+                    No hay proyectos que coincidan con los filtros seleccionados.
+                </div>
+            </main>
+
+        </div>
+
+        <!-- ============================================================
+             VIEW 2: PROGRAMA "DE AULA A PROTOTIPO" (MARCO COMPLETO)
+             ============================================================ -->
+        <div id="view-programa" class="bp-view-pane">
+            <div class="bp-doc-container">
+
+                <!-- Institutional Header Card -->
+                <div class="bp-doc-sec" style="background: linear-gradient(135deg, rgba(20, 26, 50, 0.9), rgba(12, 15, 30, 0.95)); border-color: rgba(92, 124, 250, 0.3);">
+                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+                        <span class="bp-doc-tag"><i class="bi bi-award-fill me-1"></i> Documento Oficial de Propuesta</span>
+                        <span style="font-family:'JetBrains Mono',monospace; font-size:0.8rem; color:var(--text-muted);">Versión 1.0 · Septiembre 2026</span>
+                    </div>
+                    <h1 style="font-family:'Orbitron',sans-serif; font-size:1.8rem !important; margin-bottom:0.6rem !important;">
+                        Propuesta de Implementación del Programa <span class="gradient-text">De Aula a Prototipo</span>
+                    </h1>
+                    <p style="color:var(--accent-cyan); font-size:1.05rem; font-weight:500;">
+                        Ruta para el desarrollo y la continuidad de proyectos de aula en la Facultad de Ingeniería
+                    </p>
+
+                    <div class="bp-doc-meta-grid">
+                        <div class="bp-doc-meta-item">
+                            <b>Institución</b>
+                            <span>Corporación Universitaria Americana</span>
+                        </div>
+                        <div class="bp-doc-meta-item">
+                            <b>Unidad académica</b>
+                            <span>Facultad de Ingeniería</span>
+                        </div>
+                        <div class="bp-doc-meta-item">
+                            <b>Elaborado por</b>
+                            <span>Eduardo Enrique Pimienta León</span>
+                        </div>
+                        <div class="bp-doc-meta-item">
+                            <b>Estado</b>
+                            <span>Para revisión y aprobación</span>
+                        </div>
+                    </div>
+
+                    <!-- Resumen Ejecutivo Callout -->
+                    <div class="bp-note" style="margin-top:1.5rem; background:rgba(92, 124, 250, 0.08); border-left-color:var(--primary);">
+                        <h4 style="font-size:0.95rem !important; color:var(--accent-cyan) !important; margin-bottom:0.5rem !important;">
+                            <i class="bi bi-file-text-fill me-2"></i>Resumen Ejecutivo
+                        </h4>
+                        <p style="font-size:0.9rem; line-height:1.6; margin-bottom:0.75rem;">
+                            Esta propuesta solicita la aprobación de un piloto semestral del Programa De Aula a Prototipo en la Facultad de Ingeniería. El programa organizará la identificación, selección, desarrollo, evaluación y continuidad de proyectos de aula con potencial tecnológico, investigativo, social o emprendedor. Su propósito es evitar que los resultados académicos se pierdan al finalizar una asignatura y convertir los proyectos más sólidos en activos institucionales documentados.
+                        </p>
+                        <p style="font-size:0.9rem; line-height:1.6; margin-bottom:0.75rem;">
+                            El programa articulará a docentes, estudiantes, semilleros, laboratorios, investigación, emprendimiento y aliados externos mediante una ruta común de dieciséis semanas. Cada proyecto deberá demostrar un problema verificable, una solución técnicamente coherente, evidencias de desarrollo y una ruta de continuidad. La evaluación combinará el nivel de madurez tecnológica TRL con un índice institucional de potencial del proyecto. Esta doble valoración evita asumir que todo prototipo debe convertirse en empresa y permite orientar cada iniciativa hacia emprendimiento, investigación, transferencia, innovación social, propiedad intelectual o reformulación.
+                        </p>
+                        <p style="font-size:0.9rem; line-height:1.6; margin:0; color:var(--text-primary);">
+                            <strong style="color:var(--accent-cyan);">Decisión propuesta:</strong> Aprobar un piloto con hasta veinte postulaciones, seleccionar hasta diez proyectos para desarrollo y acompañar al menos tres iniciativas después del Innovation Day De Aula a Prototipo. La Facultad deberá designar un comité coordinador, definir un fondo de prototipado y reconocer la participación docente dentro de los mecanismos institucionales disponibles.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 1 Identificación de la propuesta -->
+                <div class="bp-doc-sec">
+                    <div class="bp-doc-sec-head">
+                        <span class="bp-doc-tag">01</span>
+                        <h2>Identificación de la Propuesta</h2>
+                    </div>
+                    <div class="bp-tbl-box">
+                        <table class="bp-tbl">
+                            <thead>
+                                <tr>
+                                    <th style="width:30%;">Elemento</th>
+                                    <th>Definición propuesta</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><strong>Nombre</strong></td><td>Programa De Aula a Prototipo</td></tr>
+                                <tr><td><strong>Unidad líder</strong></td><td>Facultad de Ingeniería</td></tr>
+                                <tr><td><strong>Alcance inicial</strong></td><td>Piloto semestral</td></tr>
+                                <tr><td><strong>Duración</strong></td><td>Dieciséis semanas por ciclo</td></tr>
+                                <tr><td><strong>Población</strong></td><td>Docentes y estudiantes</td></tr>
+                                <tr><td><strong>Articulación</strong></td><td>Laboratorios, semilleros, investigación, emprendimiento y aliados externos</td></tr>
+                                <tr><td><strong>Resultado principal</strong></td><td>Banco institucional de proyectos con evidencias, TRL y ruta de continuidad</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 2 Situación que atiende -->
+                <div class="bp-doc-sec">
+                    <div class="bp-doc-sec-head">
+                        <span class="bp-doc-tag">02</span>
+                        <h2>Situación que Atiende</h2>
+                    </div>
+                    <p>Las asignaturas de ingeniería producen ejercicios, soluciones y prototipos que pueden responder a necesidades reales. Sin embargo, una parte de estos resultados concluye con la evaluación académica porque no existe un mecanismo común para seleccionarlos, documentarlos, compararlos y acompañarlos después del curso. Esta discontinuidad limita el aprovechamiento de los recursos invertidos por estudiantes, docentes y laboratorios.</p>
+                    <p>También se presentan diferencias en la forma de evaluar la madurez de los proyectos. Un modelo físico, una interfaz o una demostración aislada pueden llamarse prototipo aunque todavía no exista evidencia suficiente sobre su funcionamiento, el usuario o el entorno de aplicación. La ausencia de criterios compartidos dificulta decidir cuáles iniciativas deben recibir tiempo, materiales, mentoría o vinculación con procesos de emprendimiento e investigación.</p>
+                    <p>El programa propone una ruta institucional para que la Facultad conserve la memoria de sus proyectos, concentre recursos en los casos con mejores evidencias y construya una cartera visible de capacidades y soluciones.</p>
+                </div>
+
+                <!-- 3 Justificación -->
+                <div class="bp-doc-sec">
+                    <div class="bp-doc-sec-head">
+                        <span class="bp-doc-tag">03</span>
+                        <h2>Justificación</h2>
+                    </div>
+                    <p>La propuesta fortalece la formación basada en proyectos porque conecta el trabajo de aula con prácticas de diseño, construcción, prueba, documentación y comunicación. Los estudiantes reciben retroalimentación sobre resultados observables y los docentes cuentan con criterios comunes para acompañar desarrollos de distintas asignaturas.</p>
+                    <p>La evaluación mediante niveles TRL permite describir el avance tecnológico con evidencias. El modelo no reemplaza el análisis de usuarios, adopción o viabilidad; por esa razón, el programa añade un Índice de Potencial del Proyecto. La combinación de ambos instrumentos permite tomar decisiones de continuidad con mayor consistencia.</p>
+                    <p>El banco institucional facilitará la trazabilidad entre semestres, reducirá la repetición de ideas ya desarrolladas y permitirá identificar proyectos que puedan nutrir semilleros, opciones de grado, retos empresariales, convocatorias, procesos de propiedad intelectual o iniciativas de emprendimiento.</p>
+                </div>
+
+                <!-- 4 Objetivos -->
+                <div class="bp-doc-sec">
+                    <div class="bp-doc-sec-head">
+                        <span class="bp-doc-tag">04</span>
+                        <h2>Objetivos</h2>
+                    </div>
+                    <div class="bp-box-card mb-3" style="border-left:4px solid var(--accent-cyan);">
+                        <h4><i class="bi bi-bullseye"></i>4.1 Objetivo General</h4>
+                        <p class="m-0">Implementar una estrategia institucional para identificar, desarrollar, evaluar y acompañar proyectos de aula con potencial de convertirse en prototipos tecnológicos, proyectos de investigación, soluciones de transferencia o iniciativas de emprendimiento.</p>
+                    </div>
+
+                    <h4 style="font-size:0.95rem !important; color:var(--text-muted) !important; margin:1.2rem 0 0.8rem !important; text-transform:uppercase; font-family:'JetBrains Mono',monospace;">4.2 Objetivos Específicos</h4>
+                    <div class="bp-cards-grid">
+                        <div class="bp-box-card">
+                            <h4><span class="bp-flow-step-num">1</span> Identificación</h4>
+                            <p class="m-0">Identificar proyectos de aula que respondan a problemas u oportunidades verificables y cuenten con un equipo responsable.</p>
+                        </div>
+                        <div class="bp-box-card">
+                            <h4><span class="bp-flow-step-num">2</span> Ruta Metodológica</h4>
+                            <p class="m-0">Diseñar una ruta metodológica común para transformar los proyectos seleccionados en pruebas de concepto o prototipos documentados.</p>
+                        </div>
+                        <div class="bp-box-card">
+                            <h4><span class="bp-flow-step-num">3</span> Acompañamiento</h4>
+                            <p class="m-0">Desarrollar los prototipos mediante el acompañamiento coordinado de docentes, semilleros, laboratorios y unidades institucionales.</p>
+                        </div>
+                        <div class="bp-box-card">
+                            <h4><span class="bp-flow-step-num">4</span> Valoración & Banco</h4>
+                            <p class="m-0">Evaluar la madurez tecnológica y el potencial de continuidad de cada proyecto para incorporarlo en un banco institucional y asignarle una ruta posterior.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5 Alcance -->
+                <div class="bp-doc-sec">
+                    <div class="bp-doc-sec-head">
+                        <span class="bp-doc-tag">05</span>
+                        <h2>Alcance</h2>
+                    </div>
+                    <p>El piloto se desarrollará durante un periodo académico de dieciséis semanas y estará dirigido inicialmente a las asignaturas de la Facultad de Ingeniería que incluyan proyectos integradores, soluciones de software, automatización, electrónica, diseño, análisis de procesos, investigación aplicada u otras formas de construcción verificable.</p>
+                    <p>El alcance comprende la convocatoria, selección, mentoría, acceso programado a recursos, evaluación, realización del Innovation Day, registro en el banco institucional y definición de rutas posteriores. No comprende la obligación de constituir empresas, financiar indefinidamente todos los proyectos ni garantizar resultados comerciales. Las iniciativas que requieran certificaciones, pruebas de campo, tratamiento de datos personales, intervención con comunidades o validaciones de seguridad deberán cumplir los procedimientos institucionales aplicables antes de ejecutar esas actividades.</p>
+                </div>
+
+                <!-- 6 Modelo de funcionamiento -->
+                <div class="bp-doc-sec">
+                    <div class="bp-doc-sec-head">
+                        <span class="bp-doc-tag">06</span>
+                        <h2>Modelo de Funcionamiento</h2>
+                    </div>
+                    <p>Flujo estructurado del proceso a lo largo del ciclo académico:</p>
+                    <div class="bp-tbl-box">
+                        <table class="bp-tbl">
+                            <thead>
+                                <tr>
+                                    <th style="width:18%;">Etapa</th>
+                                    <th>Actividad central</th>
+                                    <th>Evidencia de salida</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><strong>1 Convocatoria</strong></td><td>Presentación de criterios y vinculación de asignaturas</td><td>Docentes y cursos registrados</td></tr>
+                                <tr><td><strong>2 Postulación</strong></td><td>Selección de uno o dos proyectos destacados por asignatura</td><td>Ficha inicial y equipo responsable</td></tr>
+                                <tr><td><strong>3 Filtro inicial</strong></td><td>Revisión del problema, usuario, solución y viabilidad básica</td><td>Concepto de admisión o reformulación</td></tr>
+                                <tr><td><strong>4 Desarrollo</strong></td><td>Diseño, construcción, integración y documentación</td><td>Prueba de concepto o prototipo</td></tr>
+                                <tr><td><strong>5 Validación</strong></td><td>Pruebas técnicas y retroalimentación de usuarios</td><td>Resultados, incidencias y mejoras</td></tr>
+                                <tr><td><strong>6 Innovation Day</strong></td><td>Demostración en vivo, pitch y revisión por panel</td><td>Evaluación y ruta recomendada</td></tr>
+                                <tr><td><strong>7 Continuidad</strong></td><td>Ingreso al banco y asignación de ruta institucional</td><td>Plan de siguiente etapa</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 7 Metodología de acompañamiento -->
+                <div class="bp-doc-sec">
+                    <div class="bp-doc-sec-head">
+                        <span class="bp-doc-tag">07</span>
+                        <h2>Metodología de Acompañamiento</h2>
+                    </div>
+                    <p>La ruta se organiza en cuatro fases. Cada fase termina con un producto verificable y una decisión de continuidad. Los proyectos podrán regresar a una fase anterior cuando la evidencia muestre que el problema, el diseño o la validación requieren ajustes.</p>
+                    <div class="bp-tbl-box">
+                        <table class="bp-tbl">
+                            <thead>
+                                <tr>
+                                    <th>Fase</th>
+                                    <th>Actividades</th>
+                                    <th>Productos</th>
+                                    <th style="width:18%;">Tiempo</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><strong>Exploración</strong></td><td>Caracterizar el problema, los usuarios, los antecedentes y las restricciones.</td><td>Ficha de caracterización y mapa de evidencias.</td><td>Semanas 1 a 5</td></tr>
+                                <tr><td><strong>Diseño</strong></td><td>Definir requisitos, arquitectura, materiales, costos, pruebas y responsabilidades.</td><td>Documento de diseño y plan de prototipado.</td><td>Semanas 6 y 7</td></tr>
+                                <tr><td><strong>Desarrollo</strong></td><td>Construir, programar, integrar y registrar decisiones e incidencias.</td><td>Prueba de concepto o prototipo documentado.</td><td>Semanas 8 a 11</td></tr>
+                                <tr><td><strong>Evaluación</strong></td><td>Ejecutar pruebas, validar con usuarios, asignar TRL y preparar la presentación.</td><td>Informe de validación, ficha TRL y pitch.</td><td>Semanas 12 a 16</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h4 style="font-size:0.95rem !important; color:var(--accent-cyan) !important; margin:1.5rem 0 0.8rem !important; text-transform:uppercase; font-family:'JetBrains Mono',monospace;">7.1 Puntos de Decisión (Gates de Calidad)</h4>
+                    <div class="bp-tbl-box">
+                        <table class="bp-tbl">
+                            <thead>
+                                <tr>
+                                    <th style="width:15%;">Momento</th>
+                                    <th>Pregunta de decisión</th>
+                                    <th>Resultado</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><strong>Corte 1</strong></td><td>¿El problema, el usuario y la propuesta de solución están suficientemente definidos?</td><td>Admitir, solicitar ajustes o cerrar.</td></tr>
+                                <tr><td><strong>Corte 2</strong></td><td>¿Existe una integración funcional con evidencias de prueba?</td><td>Continuar, rediseñar o reasignar alcance.</td></tr>
+                                <tr><td><strong>Corte 3</strong></td><td>¿Qué ruta institucional corresponde según TRL, potencial y evidencias?</td><td>Emprendimiento, investigación, transferencia, propiedad intelectual, continuidad técnica o cierre.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 8 Evaluación de madurez tecnológica -->
+                <div class="bp-doc-sec">
+                    <div class="bp-doc-sec-head">
+                        <span class="bp-doc-tag">08</span>
+                        <h2>Evaluación de Madurez Tecnológica (Escala TRL)</h2>
+                    </div>
+                    <p>El programa utilizará la escala Technology Readiness Level como referencia para describir la madurez alcanzada. La asignación de un nivel deberá sustentarse con evidencias y no únicamente con la percepción del equipo. Para el piloto académico se espera que la mayoría de los proyectos se ubique entre TRL 1 y TRL 6.</p>
+                    <div class="bp-tbl-box">
+                        <table class="bp-tbl">
+                            <thead>
+                                <tr>
+                                    <th style="width:10%;">TRL</th>
+                                    <th style="width:40%;">Descripción adaptada</th>
+                                    <th>Evidencia mínima</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><strong style="color:var(--accent-cyan);">TRL 1</strong></td><td>Principios básicos identificados.</td><td>Revisión conceptual y formulación inicial del fenómeno o necesidad.</td></tr>
+                                <tr><td><strong style="color:var(--accent-cyan);">TRL 2</strong></td><td>Concepto y posible aplicación formulados.</td><td>Descripción de la solución, usuario previsto y beneficio esperado.</td></tr>
+                                <tr><td><strong style="color:var(--accent-cyan);">TRL 3</strong></td><td>Prueba experimental del concepto.</td><td>Ensayo, simulación o componente crítico que demuestra viabilidad inicial.</td></tr>
+                                <tr><td><strong style="color:var(--primary);">TRL 4</strong></td><td>Componentes integrados y validados en laboratorio.</td><td>Prototipo de baja fidelidad con resultados documentados.</td></tr>
+                                <tr><td><strong style="color:var(--primary);">TRL 5</strong></td><td>Prototipo validado en un entorno pertinente.</td><td>Pruebas con condiciones próximas al uso previsto.</td></tr>
+                                <tr><td><strong style="color:var(--primary);">TRL 6</strong></td><td>Prototipo demostrado en condiciones relevantes.</td><td>Piloto funcional, pruebas integrales y retroalimentación de usuarios.</td></tr>
+                                <tr><td><strong style="color:var(--accent-purple);">TRL 7 a 9</strong></td><td>Demostración en entorno real, sistema final y operación comprobada.</td><td>Se gestionarán como rutas posteriores y requerirán recursos, controles y validaciones adicionales.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 9 Evaluación del potencial del proyecto -->
+                <div class="bp-doc-sec">
+                    <div class="bp-doc-sec-head">
+                        <span class="bp-doc-tag">09</span>
+                        <h2>Evaluación del Potencial del Proyecto</h2>
+                    </div>
+                    <p>El TRL no determina por sí solo si un proyecto tiene potencial de emprendimiento. Se propone un <strong>Índice de Potencial del Proyecto de veinte puntos</strong>, compuesto por cinco criterios calificados de cero a cuatro. El comité deberá registrar una justificación breve para cada puntaje.</p>
+                    <div class="bp-tbl-box">
+                        <table class="bp-tbl">
+                            <thead>
+                                <tr>
+                                    <th style="width:20%;">Criterio</th>
+                                    <th>Pregunta orientadora</th>
+                                    <th style="width:15%;">Puntaje</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><strong>Problema</strong></td><td>¿La necesidad está demostrada con evidencia suficiente?</td><td>0 a 4</td></tr>
+                                <tr><td><strong>Usuario</strong></td><td>¿El beneficiario o usuario está identificado y participó en la validación?</td><td>0 a 4</td></tr>
+                                <tr><td><strong>Diferenciación</strong></td><td>¿La propuesta ofrece una mejora relevante frente a alternativas existentes?</td><td>0 a 4</td></tr>
+                                <tr><td><strong>Viabilidad</strong></td><td>¿El equipo puede construir, operar y mantener la solución con recursos razonables?</td><td>0 a 4</td></tr>
+                                <tr><td><strong>Adopción</strong></td><td>¿Existe una vía plausible de uso, transferencia o comercialización?</td><td>0 a 4</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h4 style="font-size:0.95rem !important; color:var(--accent-cyan) !important; margin:1.5rem 0 0.8rem !important; text-transform:uppercase; font-family:'JetBrains Mono',monospace;">9.1 Reglas para Interpretar los Resultados</h4>
+                    <div class="bp-tbl-box">
+                        <table class="bp-tbl">
+                            <thead>
+                                <tr>
+                                    <th style="width:40%;">Resultado combinado</th>
+                                    <th>Ruta recomendada</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><strong>TRL alto y potencial alto</strong></td><td>Preincubación, emprendimiento o piloto con un aliado.</td></tr>
+                                <tr><td><strong>TRL bajo y potencial alto</strong></td><td>Continuidad técnica prioritaria y nueva validación.</td></tr>
+                                <tr><td><strong>TRL alto y adopción comercial baja</strong></td><td>Uso institucional, transferencia o innovación social.</td></tr>
+                                <tr><td><strong>Evidencia científica relevante</strong></td><td>Semillero, proyecto de investigación, publicación u opción de grado.</td></tr>
+                                <tr><td><strong>Resultado novedoso y protegible</strong></td><td>Revisión de propiedad intelectual antes de divulgar información sensible.</td></tr>
+                                <tr><td><strong>Evidencia insuficiente</strong></td><td>Reformulación, pausa o cierre documentado.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 10 Participación docente -->
+                <div class="bp-doc-sec">
+                    <div class="bp-doc-sec-head">
+                        <span class="bp-doc-tag">10</span>
+                        <h2>Participación Docente</h2>
+                    </div>
+                    <p>La participación docente se organizará mediante funciones diferenciadas. El propósito es distribuir el acompañamiento y permitir que profesores de distintas áreas aporten desde su experiencia sin asumir individualmente todas las tareas del proyecto.</p>
+                    <div class="bp-tbl-box">
+                        <table class="bp-tbl">
+                            <thead>
+                                <tr>
+                                    <th style="width:25%;">Rol</th>
+                                    <th>Responsabilidades</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><strong>Docente proponente</strong></td><td>Presentar la convocatoria, orientar la formulación y postular hasta dos proyectos por asignatura.</td></tr>
+                                <tr><td><strong>Mentor técnico</strong></td><td>Revisar diseño, construcción, pruebas, riesgos y documentación técnica.</td></tr>
+                                <tr><td><strong>Mentor de proyecto</strong></td><td>Acompañar problema, usuarios, propuesta de valor, planificación y presentación.</td></tr>
+                                <tr><td><strong>Evaluador</strong></td><td>Aplicar las rúbricas, verificar evidencias y registrar recomendaciones.</td></tr>
+                                <tr><td><strong>Líder de categoría</strong></td><td>Coordinar proyectos relacionados y facilitar conexiones entre asignaturas.</td></tr>
+                                <tr><td><strong>Integrante del comité</strong></td><td>Aprobar selección, recursos, clasificación y rutas de continuidad.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h4 style="font-size:0.95rem !important; color:var(--text-muted) !important; margin:1.2rem 0 0.8rem !important; text-transform:uppercase; font-family:'JetBrains Mono',monospace;">10.1 Compromiso Mínimo</h4>
+                    <ul style="color:var(--text-secondary); font-size:0.92rem; line-height:1.7;">
+                        <li>Socializar la convocatoria y los criterios de evaluación en sus cursos.</li>
+                        <li>Orientar los proyectos hacia problemas verificables y resultados demostrables.</li>
+                        <li>Seleccionar como máximo uno o dos proyectos por asignatura para postulación.</li>
+                        <li>Participar en al menos dos revisiones de avance del proyecto acompañado.</li>
+                        <li>Verificar la entrega de evidencias antes del Innovation Day y el ingreso al banco.</li>
+                    </ul>
+                </div>
+
+                <!-- 11 Incentivos y reconocimientos -->
+                <div class="bp-doc-sec">
+                    <div class="bp-doc-sec-head">
+                        <span class="bp-doc-tag">11</span>
+                        <h2>Incentivos y Reconocimientos</h2>
+                    </div>
+                    <p>Los incentivos deben promover la continuidad y reconocer el tiempo invertido. Su aprobación dependerá de la normativa y de la disponibilidad institucional. Se recomienda priorizar beneficios que mejoren directamente la capacidad de desarrollo de los equipos.</p>
+                    <div class="bp-tbl-box">
+                        <table class="bp-tbl">
+                            <thead>
+                                <tr>
+                                    <th style="width:25%;">Participante</th>
+                                    <th>Incentivos propuestos</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><strong>Estudiantes</strong></td><td>Materiales o capital semilla; acceso programado a laboratorios; mentoría; vinculación a semilleros; certificación; aval para convocatorias; participación en eventos; acompañamiento en propiedad intelectual; reconocimiento de categorías.</td></tr>
+                                <tr><td><strong>Docentes</strong></td><td>Certificación como mentor; reconocimiento en evaluación o plan de trabajo cuando la normativa lo permita; distinción semestral; aval para productos académicos o de investigación.</td></tr>
+                                <tr><td><strong>Equipos seleccionados</strong></td><td>Plan de continuidad, mentor responsable, acceso a aliados, revisión de propiedad intelectual y seguimiento durante el siguiente semestre.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 12 Innovation Day De Aula a Prototipo -->
+                <div class="bp-doc-sec">
+                    <div class="bp-doc-sec-head">
+                        <span class="bp-doc-tag">12</span>
+                        <h2>Innovation Day De Aula a Prototipo</h2>
+                    </div>
+                    <p>El Innovation Day será una jornada institucional curada para demostrar resultados, tomar decisiones y conectar proyectos con oportunidades de continuidad. No se organizará como una exposición pasiva de puestos abiertos. Los equipos seleccionados participarán en una agenda común con demostraciones en vivo, pitch breve, revisión técnica y encuentros con mentores, aliados y unidades institucionales.</p>
+                    <p>Cada equipo dispondrá de tres minutos para presentar el problema y la propuesta, cinco minutos para demostrar el prototipo y siete minutos para responder preguntas del panel. Cuando una demostración presencial implique riesgos o restricciones técnicas, el comité podrá autorizar una simulación, un video de prueba o una demostración controlada. El resultado del evento será una decisión documentada sobre TRL, potencial, ruta institucional, responsable y siguiente meta.</p>
+
+                    <h4 style="font-size:0.95rem !important; color:var(--accent-cyan) !important; margin:1.2rem 0 0.8rem !important; text-transform:uppercase; font-family:'JetBrains Mono',monospace;">12.1 Líneas de Participación</h4>
+                    <div class="bp-tags mb-3">
+                        <span class="bp-tag">1. Software y soluciones digitales</span>
+                        <span class="bp-tag">2. Automatización, robótica e IoT</span>
+                        <span class="bp-tag">3. Inteligencia Artificial</span>
+                        <span class="bp-tag">4. Innovación de procesos</span>
+                        <span class="bp-tag">5. Sostenibilidad y ambiente</span>
+                        <span class="bp-tag">6. Innovación social y educativa</span>
+                        <span class="bp-tag">7. Investigación aplicada</span>
+                    </div>
+
+                    <h4 style="font-size:0.95rem !important; color:var(--accent-cyan) !important; margin:1.5rem 0 0.8rem !important; text-transform:uppercase; font-family:'JetBrains Mono',monospace;">12.2 Estructura de la Jornada</h4>
+                    <div class="bp-tbl-box">
+                        <table class="bp-tbl">
+                            <thead>
+                                <tr>
+                                    <th style="width:25%;">Momento</th>
+                                    <th>Propósito</th>
+                                    <th>Resultado</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><strong>Demo Stage</strong></td><td>Pitch y demostración funcional ante el panel evaluador.</td><td>Evidencias y preguntas registradas.</td></tr>
+                                <tr><td><strong>Review Rooms</strong></td><td>Revisión técnica de TRL, validación, riesgos y viabilidad.</td><td>Nivel y recomendaciones confirmados.</td></tr>
+                                <tr><td><strong>Connection Sessions</strong></td><td>Encuentros breves con investigación, emprendimiento, aliados y mentores.</td><td>Ruta, responsable y siguiente compromiso.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h4 style="font-size:0.95rem !important; color:var(--accent-cyan) !important; margin:1.5rem 0 0.8rem !important; text-transform:uppercase; font-family:'JetBrains Mono',monospace;">12.3 Criterios de Evaluación del Innovation Day</h4>
+                    <div class="bp-tbl-box">
+                        <table class="bp-tbl">
+                            <thead>
+                                <tr>
+                                    <th>Criterio</th>
+                                    <th style="width:20%;">Peso (%)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Claridad y relevancia del problema</td><td><strong>15 %</strong></td></tr>
+                                <tr><td>Funcionamiento del prototipo</td><td><strong>20 %</strong></td></tr>
+                                <tr><td>Nivel TRL demostrado</td><td><strong>15 %</strong></td></tr>
+                                <tr><td>Innovación o diferenciación</td><td><strong>15 %</strong></td></tr>
+                                <tr><td>Validación con usuarios</td><td><strong>15 %</strong></td></tr>
+                                <tr><td>Viabilidad de continuidad</td><td><strong>10 %</strong></td></tr>
+                                <tr><td>Calidad del pitch y la documentación</td><td><strong>10 %</strong></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 13 Banco institucional de proyectos -->
+                <div class="bp-doc-sec">
+                    <div class="bp-doc-sec-head">
+                        <span class="bp-doc-tag">13</span>
+                        <h2>Banco Institucional de Proyectos</h2>
+                    </div>
+                    <p>El banco será el registro oficial de los proyectos evaluados. Deberá conservar el historial de avances, responsables, evidencias y decisiones. Su administración puede iniciar con una herramienta institucional existente y evolucionar hacia una plataforma específica cuando el volumen de proyectos lo justifique.</p>
+
+                    <h4 style="font-size:0.95rem !important; color:var(--text-muted) !important; margin:1.2rem 0 0.8rem !important; text-transform:uppercase; font-family:'JetBrains Mono',monospace;">13.1 Información Mínima Requerida</h4>
+                    <ul style="color:var(--text-secondary); font-size:0.92rem; line-height:1.7;">
+                        <li>Código, nombre, fecha, programa académico y asignatura de origen.</li>
+                        <li>Integrantes, docente proponente, mentores y unidad responsable.</li>
+                        <li>Problema, usuarios, descripción de la solución y alcance.</li>
+                        <li>Repositorio, fotografías, video, planos, código y resultados de pruebas.</li>
+                        <li>TRL inicial, TRL alcanzado, puntaje de potencial y concepto del comité.</li>
+                        <li>Necesidades técnicas, financieras, éticas, jurídicas o de propiedad intelectual.</li>
+                        <li>Estado, ruta de continuidad, próxima revisión y fecha de actualización.</li>
+                    </ul>
+
+                    <h4 style="font-size:0.95rem !important; color:var(--text-muted) !important; margin:1.2rem 0 0.8rem !important; text-transform:uppercase; font-family:'JetBrains Mono',monospace;">13.2 Estados de Seguimiento</h4>
+                    <div class="bp-tags">
+                        <span class="bp-tag">Postulado</span>
+                        <span class="bp-tag">En evaluación</span>
+                        <span class="bp-tag">En desarrollo</span>
+                        <span class="bp-tag">Prototipo funcional</span>
+                        <span class="bp-tag">En validación</span>
+                        <span class="bp-tag">Seleccionado para emprendimiento</span>
+                        <span class="bp-tag">Vinculado a investigación</span>
+                        <span class="bp-tag">Transferible</span>
+                        <span class="bp-tag">Pausado</span>
+                        <span class="bp-tag">Cerrado</span>
+                    </div>
+                </div>
+
+                <!-- 14 Gobierno del programa -->
+                <div class="bp-doc-sec">
+                    <div class="bp-doc-sec-head">
+                        <span class="bp-doc-tag">14</span>
+                        <h2>Gobierno del Programa</h2>
+                    </div>
+                    <div class="bp-tbl-box">
+                        <table class="bp-tbl">
+                            <thead>
+                                <tr>
+                                    <th style="width:25%;">Actor</th>
+                                    <th>Responsabilidad principal</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><strong>Facultad de Ingeniería</strong></td><td>Aprobar el ciclo, convocar docentes, designar responsables y revisar resultados.</td></tr>
+                                <tr><td><strong>Comité coordinador</strong></td><td>Definir criterios, seleccionar proyectos, asignar recursos y aprobar rutas de continuidad.</td></tr>
+                                <tr><td><strong>Docentes</strong></td><td>Detectar, postular, orientar y evaluar proyectos.</td></tr>
+                                <tr><td><strong>Estudiantes</strong></td><td>Construir, probar, documentar y presentar la solución.</td></tr>
+                                <tr><td><strong>Laboratorios</strong></td><td>Gestionar espacios, equipos, inventario, seguridad y soporte.</td></tr>
+                                <tr><td><strong>Semilleros e investigación</strong></td><td>Recibir iniciativas con preguntas investigativas y acompañar productos académicos.</td></tr>
+                                <tr><td><strong>Emprendimiento</strong></td><td>Acompañar validación, propuesta de valor, adopción y modelos de sostenibilidad.</td></tr>
+                                <tr><td><strong>Aliados externos</strong></td><td>Proponer retos, aportar retroalimentación y facilitar pruebas o pilotos autorizados.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p style="font-size:0.9rem; margin-top:1rem;"><strong>14.1 Integración del Comité Coordinador:</strong> Se recomienda integrar el comité con un representante de la Facultad, un representante de investigación o semilleros, un representante de emprendimiento, el responsable del laboratorio, un representante docente y, cuando sea pertinente, un evaluador externo. El comité deberá dejar acta de las decisiones de selección, asignación de recursos y continuidad.</p>
+                </div>
+
+                <!-- 15 Cronograma del piloto -->
+                <div class="bp-doc-sec">
+                    <div class="bp-doc-sec-head">
+                        <span class="bp-doc-tag">15</span>
+                        <h2>Cronograma del Piloto (16 Semanas)</h2>
+                    </div>
+                    <div class="bp-tbl-box">
+                        <table class="bp-tbl">
+                            <thead>
+                                <tr>
+                                    <th style="width:18%;">Semanas</th>
+                                    <th>Actividad</th>
+                                    <th>Resultado</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><strong>Semana 1</strong></td><td>Lanzamiento y orientación a docentes.</td><td>Cursos y responsables vinculados.</td></tr>
+                                <tr><td><strong>Semanas 2 a 3</strong></td><td>Identificación de problemas y equipos.</td><td>Ideas preseleccionadas.</td></tr>
+                                <tr><td><strong>Semana 4</strong></td><td>Formulación y postulación.</td><td>Fichas recibidas.</td></tr>
+                                <tr><td><strong>Semana 5</strong></td><td>Primer punto de decisión.</td><td>Proyectos admitidos o reformulados.</td></tr>
+                                <tr><td><strong>Semanas 6 a 7</strong></td><td>Diseño técnico y plan de pruebas.</td><td>Diseños aprobados.</td></tr>
+                                <tr><td><strong>Semanas 8 a 10</strong></td><td>Construcción e integración.</td><td>Prototipos en desarrollo.</td></tr>
+                                <tr><td><strong>Semana 11</strong></td><td>Segundo punto de decisión.</td><td>TRL preliminar y ajustes.</td></tr>
+                                <tr><td><strong>Semanas 12 a 13</strong></td><td>Pruebas y validación.</td><td>Resultados documentados.</td></tr>
+                                <tr><td><strong>Semana 14</strong></td><td>Preparación de demostración y pitch.</td><td>Material de presentación.</td></tr>
+                                <tr><td><strong>Semana 15</strong></td><td>Innovation Day De Aula a Prototipo.</td><td>Evaluación final y conexiones.</td></tr>
+                                <tr><td><strong>Semana 16</strong></td><td>Ingreso al banco y asignación de rutas.</td><td>Plan de continuidad.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 16 Recursos requeridos -->
+                <div class="bp-doc-sec">
+                    <div class="bp-doc-sec-head">
+                        <span class="bp-doc-tag">16</span>
+                        <h2>Recursos Requeridos & Escenarios</h2>
+                    </div>
+                    <p>El piloto puede aprovechar infraestructura y herramientas existentes, pero requiere una asignación explícita de responsables y recursos. Antes de publicar la convocatoria, la Facultad deberá definir la disponibilidad real y evitar comprometer materiales, equipos o incentivos que no estén aprobados.</p>
+                    <div class="bp-tbl-box">
+                        <table class="bp-tbl">
+                            <thead>
+                                <tr>
+                                    <th style="width:30%;">Rubro</th>
+                                    <th>Base para presupuestar</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><strong>Materiales de prototipado</strong></td><td>Número de proyectos seleccionados, complejidad y tope autorizado por equipo.</td></tr>
+                                <tr><td><strong>Operación de laboratorios</strong></td><td>Horas de uso, acompañamiento técnico, consumibles y mantenimiento.</td></tr>
+                                <tr><td><strong>Innovation Day</strong></td><td>Auditorio o espacio demostrativo, escenario, conectividad, seguridad, agenda y registro audiovisual.</td></tr>
+                                <tr><td><strong>Reconocimientos</strong></td><td>Certificados, premios por categoría, movilidad o participación en eventos.</td></tr>
+                                <tr><td><strong>Mentorías</strong></td><td>Disponibilidad de docentes, unidades institucionales y expertos externos.</td></tr>
+                                <tr><td><strong>Continuidad</strong></td><td>Fondo reservado para los proyectos priorizados después del Innovation Day.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h4 style="font-size:0.95rem !important; color:var(--accent-cyan) !important; margin:1.5rem 0 0.8rem !important; text-transform:uppercase; font-family:'JetBrains Mono',monospace;">16.1 Escenarios de Implementación</h4>
+                    <div class="bp-cards-grid">
+                        <div class="bp-box-card">
+                            <h4><i class="bi bi-shield-check"></i> Escenario Básico</h4>
+                            <p class="m-0 font-size-0-85">Uso de recursos existentes, hasta diez proyectos, reconocimientos académicos e Innovation Day interno.</p>
+                        </div>
+                        <div class="bp-box-card" style="border-color:var(--primary);">
+                            <h4><i class="bi bi-star-fill"></i> Escenario Estándar</h4>
+                            <p class="m-0 font-size-0-85">Fondo de prototipado, mentorías externas, hasta veinte postulaciones y apoyo de continuidad.</p>
+                        </div>
+                        <div class="bp-box-card" style="border-color:var(--accent-purple);">
+                            <h4><i class="bi bi-rocket-takeoff-fill"></i> Escenario Ampliado</h4>
+                            <p class="m-0 font-size-0-85">Retos empresariales, financiación por etapas, propiedad intelectual, pilotos externos y participación en convocatorias.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 17 Gestión de riesgos -->
+                <div class="bp-doc-sec">
+                    <div class="bp-doc-sec-head">
+                        <span class="bp-doc-tag">17</span>
+                        <h2>Gestión de Riesgos</h2>
+                    </div>
+                    <div class="bp-tbl-box">
+                        <table class="bp-tbl">
+                            <thead>
+                                <tr>
+                                    <th style="width:35%;">Riesgo</th>
+                                    <th>Medida de manejo</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><strong>Baja participación docente</strong></td><td>Reconocer funciones, limitar postulaciones y distribuir mentorías por áreas.</td></tr>
+                                <tr><td><strong>Proyectos demasiado ambiciosos</strong></td><td>Aplicar filtro inicial, reducir alcance y exigir entregables por fase.</td></tr>
+                                <tr><td><strong>Falta de materiales</strong></td><td>Aprobar presupuesto antes de seleccionar y usar topes por proyecto.</td></tr>
+                                <tr><td><strong>Abandono del equipo</strong></td><td>Designar responsables, registrar compromisos y realizar revisiones periódicas.</td></tr>
+                                <tr><td><strong>Evaluación subjetiva</strong></td><td>Usar rúbricas, jurados múltiples y justificación escrita de puntajes.</td></tr>
+                                <tr><td><strong>Pérdida de información</strong></td><td>Centralizar evidencias, controlar versiones y asignar responsable del banco.</td></tr>
+                                <tr><td><strong>Divulgación prematura</strong></td><td>Revisar propiedad intelectual antes de publicar desarrollos potencialmente protegibles.</td></tr>
+                                <tr><td><strong>Riesgos técnicos o éticos</strong></td><td>Exigir protocolos, autorizaciones y controles antes de pruebas con personas o entornos reales.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 18 Indicadores de seguimiento -->
+                <div class="bp-doc-sec">
+                    <div class="bp-doc-sec-head">
+                        <span class="bp-doc-tag">18</span>
+                        <h2>Indicadores de Seguimiento (Metas del Piloto)</h2>
+                    </div>
+                    <div class="bp-tbl-box">
+                        <table class="bp-tbl">
+                            <thead>
+                                <tr>
+                                    <th>Indicador</th>
+                                    <th style="width:35%;">Meta propuesta para el piloto</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Docentes participantes</td><td><strong>Entre 10 y 15</strong></td></tr>
+                                <tr><td>Proyectos postulados</td><td><strong>Hasta 20</strong></td></tr>
+                                <tr><td>Proyectos seleccionados</td><td><strong>Hasta 10</strong></td></tr>
+                                <tr><td>Prototipos con demostración funcional</td><td><strong>Al menos 6</strong></td></tr>
+                                <tr><td>Proyectos validados con usuarios</td><td><strong>Al menos 5</strong></td></tr>
+                                <tr><td>Proyectos con ruta de continuidad</td><td><strong>Al menos 3</strong></td></tr>
+                                <tr><td>Proyectos actualizados en el siguiente semestre</td><td><strong>Al menos 70 % de los priorizados</strong></td></tr>
+                                <tr><td>Participación de aliados</td><td><strong>Al menos 2 evaluadores o mentores externos</strong></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p style="font-size:0.85rem; color:var(--text-muted);">* Las metas son referencias iniciales y deberán ajustarse después de confirmar el número de asignaturas, docentes, recursos y espacios disponibles.</p>
+                </div>
+
+                <!-- 19 Sostenibilidad y continuidad -->
+                <div class="bp-doc-sec">
+                    <div class="bp-doc-sec-head">
+                        <span class="bp-doc-tag">19</span>
+                        <h2>Sostenibilidad y Continuidad</h2>
+                    </div>
+                    <p>Al finalizar cada ciclo, el comité presentará un informe con resultados, uso de recursos, distribución de TRL, proyectos priorizados y recomendaciones. Los proyectos que continúen deberán contar con un responsable, una meta para el siguiente semestre y una fecha de revisión. Un proyecto sin responsable o sin evidencia de avance podrá pasar a estado pausado o cerrado, conservando su documentación.</p>
+                    <p>Después del piloto, la Facultad podrá integrar la ruta en las orientaciones de proyectos de aula, ampliar la participación a otras unidades y vincular retos de empresas o comunidades. La expansión deberá basarse en resultados del ciclo inicial y en la capacidad efectiva de mentoría y financiación.</p>
+                </div>
+
+                <!-- 20 Decisiones requeridas para iniciar -->
+                <div class="bp-doc-sec">
+                    <div class="bp-doc-sec-head">
+                        <span class="bp-doc-tag">20</span>
+                        <h2>Decisiones Requeridas para Iniciar</h2>
+                    </div>
+                    <ol style="color:var(--text-secondary); font-size:0.94rem; line-height:1.75;">
+                        <li>Aprobar el piloto del Programa De Aula a Prototipo y su alcance semestral.</li>
+                        <li>Designar la unidad líder y los integrantes del comité coordinador.</li>
+                        <li>Definir las asignaturas participantes y el mecanismo de postulación.</li>
+                        <li>Confirmar los recursos de laboratorio, mentoría, Innovation Day y continuidad.</li>
+                        <li>Aprobar los criterios de evaluación, tratamiento de evidencias y reconocimiento.</li>
+                        <li>Autorizar el cronograma de convocatoria y la fecha del Innovation Day institucional.</li>
+                    </ol>
+                </div>
+
+                <!-- Referencias -->
+                <div class="bp-doc-sec">
+                    <div class="bp-doc-sec-head">
+                        <span class="bp-doc-tag"><i class="bi bi-book me-1"></i></span>
+                        <h2>Referencias</h2>
+                    </div>
+                    <ul style="color:var(--text-secondary); font-size:0.88rem; line-height:1.7;">
+                        <li>National Aeronautics and Space Administration. <em>Technology Readiness Levels.</em> <a href="https://esto.nasa.gov/trl/" target="_blank" rel="noopener" style="color:var(--accent-cyan);">https://esto.nasa.gov/trl/</a></li>
+                        <li>Ministerio de Ciencia Tecnología e Innovación. <em>Niveles de madurez tecnológica.</em> <a href="https://minciencias.gov.co/sites/default/files/niveles-madurez-tecnologica-conv.pdf" target="_blank" rel="noopener" style="color:var(--accent-cyan);">https://minciencias.gov.co/.../niveles-madurez-tecnologica.pdf</a></li>
+                        <li>International Organization for Standardization. <em>ISO 56002:2019 Innovation management system Guidance.</em> <a href="https://www.iso.org/standard/68221.html" target="_blank" rel="noopener" style="color:var(--accent-cyan);">https://www.iso.org/standard/68221.html</a></li>
+                    </ul>
+                </div>
+
+                <!-- ============================================================
+                     ANEXOS INTERACTIVOS
+                     ============================================================ -->
+                
+                <!-- Anexo A Ficha de postulación -->
+                <div class="bp-annex-sec">
+                    <h3><i class="bi bi-file-earmark-plus-fill"></i> Anexo A · Ficha de Postulación Institucional</h3>
+                    <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:1.2rem;">
+                        La ficha deberá diligenciarse por el equipo y validarse por el docente proponente antes del primer punto de decisión.
+                    </p>
+
+                    <div class="bp-tbl-box">
+                        <table class="bp-tbl">
+                            <thead>
+                                <tr>
+                                    <th style="width:28%;">Campo</th>
+                                    <th>Guía de diligenciamiento</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><strong>1. Nombre del proyecto</strong></td><td>Denominación clara e identificable de la iniciativa.</td></tr>
+                                <tr><td><strong>2. Programa y asignatura</strong></td><td>Programa académico y materia académica en la que se origina.</td></tr>
+                                <tr><td><strong>3. Docente proponente</strong></td><td>Nombre del profesor responsable de la asignatura.</td></tr>
+                                <tr><td><strong>4. Integrantes</strong></td><td>Nombres y correos de los estudiantes del equipo.</td></tr>
+                                <tr><td><strong>5. Problema u oportunidad</strong></td><td>Describa la situación, a quién afecta y qué evidencia demuestra su existencia.</td></tr>
+                                <tr><td><strong>6. Solución propuesta</strong></td><td>Explique qué se construirá y qué parte será demostrable durante el semestre.</td></tr>
+                                <tr><td><strong>7. Usuario o beneficiario</strong></td><td>Identifique quién usaría o recibiría el resultado.</td></tr>
+                                <tr><td><strong>8. Estado actual</strong></td><td>Indique si existe diseño, simulación, código, montaje, prueba de concepto o prototipo.</td></tr>
+                                <tr><td><strong>9. Recursos requeridos</strong></td><td>Liste materiales, equipos, software, espacios, datos y mentorías.</td></tr>
+                                <tr><td><strong>10. Riesgos y restricciones</strong></td><td>Incluya seguridad, ética, datos personales, costos, permisos y propiedad intelectual.</td></tr>
+                                <tr><td><strong>11. Evidencias disponibles</strong></td><td>Adjunte enlaces o referencias a repositorios, fotografías, videos, planos, pruebas o documentos.</td></tr>
+                                <tr><td><strong>12. Resultado esperado</strong></td><td>Defina el producto verificable que estará listo para el Innovation Day.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Anexo B Escala de evaluación del potencial con Calculadora -->
+                <div class="bp-annex-sec">
+                    <h3><i class="bi bi-calculator-fill"></i> Anexo B · Escala de Evaluación del Potencial</h3>
+                    <p style="font-size:0.9rem; color:var(--text-muted);">
+                        Cada criterio se califica de cero a cuatro (0-4). El evaluador debe registrar una evidencia concreta que respalde el puntaje.
+                    </p>
+
+                    <h4 style="font-size:0.9rem !important; color:var(--accent-cyan) !important; margin:1.2rem 0 0.6rem !important; text-transform:uppercase;">Rúbrica General de Interpretación</h4>
+                    <div class="bp-tbl-box mb-4">
+                        <table class="bp-tbl">
+                            <thead>
+                                <tr>
+                                    <th style="width:15%;">Puntaje</th>
+                                    <th>Interpretación general</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><strong style="color:#ff5f57;">0</strong></td><td>No existe información o la evidencia contradice el criterio.</td></tr>
+                                <tr><td><strong style="color:#febc2e;">1</strong></td><td>Existe una afirmación inicial sin validación suficiente.</td></tr>
+                                <tr><td><strong style="color:#febc2e;">2</strong></td><td>Hay evidencia parcial, pero persisten vacíos importantes.</td></tr>
+                                <tr><td><strong style="color:#28c840;">3</strong></td><td>La evidencia es suficiente para continuar con ajustes identificados.</td></tr>
+                                <tr><td><strong style="color:#28c840;">4</strong></td><td>La evidencia es consistente, verificable y adecuada para avanzar.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h4 style="font-size:0.9rem !important; color:var(--accent-cyan) !important; margin:1.2rem 0 0.6rem !important; text-transform:uppercase;">Simulador de Evaluación en Vivo</h4>
+                    <div class="bp-tbl-box">
+                        <table class="bp-tbl">
+                            <thead>
+                                <tr>
+                                    <th>Criterio</th>
+                                    <th style="width:20%;">Calificación (0-4)</th>
+                                    <th>Evidencia u Observaciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Problema</strong></td>
+                                    <td>
+                                        <select id="calc-prob" class="bp-score-select" onchange="calcTotalScore()">
+                                            <option value="0">0 pts</option>
+                                            <option value="1">1 pt</option>
+                                            <option value="2">2 pts</option>
+                                            <option value="3" selected>3 pts</option>
+                                            <option value="4">4 pts</option>
+                                        </select>
+                                    </td>
+                                    <td>Evidencia de consulta con usuarios afectados.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Usuario</strong></td>
+                                    <td>
+                                        <select id="calc-usr" class="bp-score-select" onchange="calcTotalScore()">
+                                            <option value="0">0 pts</option>
+                                            <option value="1">1 pt</option>
+                                            <option value="2">2 pts</option>
+                                            <option value="3" selected>3 pts</option>
+                                            <option value="4">4 pts</option>
+                                        </select>
+                                    </td>
+                                    <td>Beneficiario directo definido e involucrado.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Diferenciación</strong></td>
+                                    <td>
+                                        <select id="calc-dif" class="bp-score-select" onchange="calcTotalScore()">
+                                            <option value="0">0 pts</option>
+                                            <option value="1">1 pt</option>
+                                            <option value="2">2 pts</option>
+                                            <option value="3" selected>3 pts</option>
+                                            <option value="4">4 pts</option>
+                                        </select>
+                                    </td>
+                                    <td>Mejora técnica o metodológica verificable.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Viabilidad</strong></td>
+                                    <td>
+                                        <select id="calc-via" class="bp-score-select" onchange="calcTotalScore()">
+                                            <option value="0">0 pts</option>
+                                            <option value="1">1 pt</option>
+                                            <option value="2">2 pts</option>
+                                            <option value="3">3 pts</option>
+                                            <option value="4" selected>4 pts</option>
+                                        </select>
+                                    </td>
+                                    <td>Capacidad técnica y de prototipado demostrada.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Adopción</strong></td>
+                                    <td>
+                                        <select id="calc-ado" class="bp-score-select" onchange="calcTotalScore()">
+                                            <option value="0">0 pts</option>
+                                            <option value="1">1 pt</option>
+                                            <option value="2">2 pts</option>
+                                            <option value="3" selected>3 pts</option>
+                                            <option value="4">4 pts</option>
+                                        </select>
+                                    </td>
+                                    <td>Vía lógica de transferencia o aplicación.</td>
+                                </tr>
+                                <tr style="background:rgba(92, 124, 250, 0.1);">
+                                    <td><strong style="color:var(--accent-cyan);">TOTAL OBTENIDO</strong></td>
+                                    <td colspan="2">
+                                        <span id="calc-score-display" style="font-family:'JetBrains Mono',monospace; font-weight:800; font-size:1.2rem; color:var(--accent-cyan);">16 / 20 pts</span>
+                                        <span id="calc-score-diag" style="margin-left:12px; font-size:0.85rem; color:var(--text-secondary);">(Potencial Alto - Apto para Continuidad Prioritaria)</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Anexo C Evidencias para el Innovation Day con Checklist -->
+                <div class="bp-annex-sec">
+                    <h3><i class="bi bi-check2-square"></i> Anexo C · Checklist de Evidencias para el Innovation Day</h3>
+                    <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:1rem;">
+                        Lista de verificación obligatoria de entregables antes de la presentación oficial:
+                    </p>
+
+                    <div id="annex-checklist-box">
+                        <label class="bp-chk-item">
+                            <input type="checkbox" checked onchange="updateChecklistProgress()">
+                            <span>Ficha de postulación actualizada.</span>
+                        </label>
+                        <label class="bp-chk-item">
+                            <input type="checkbox" checked onchange="updateChecklistProgress()">
+                            <span>Descripción del problema y evidencia de consulta con usuarios o beneficiarios.</span>
+                        </label>
+                        <label class="bp-chk-item">
+                            <input type="checkbox" checked onchange="updateChecklistProgress()">
+                            <span>Documento de diseño, arquitectura, diagrama, plano o flujo según el tipo de proyecto.</span>
+                        </label>
+                        <label class="bp-chk-item">
+                            <input type="checkbox" checked onchange="updateChecklistProgress()">
+                            <span>Prototipo, prueba de concepto, simulación o demostración controlada.</span>
+                        </label>
+                        <label class="bp-chk-item">
+                            <input type="checkbox" onchange="updateChecklistProgress()">
+                            <span>Registro de pruebas con criterios, resultados, incidencias y correcciones.</span>
+                        </label>
+                        <label class="bp-chk-item">
+                            <input type="checkbox" checked onchange="updateChecklistProgress()">
+                            <span>Repositorio o carpeta institucional organizada y accesible para evaluación.</span>
+                        </label>
+                        <label class="bp-chk-item">
+                            <input type="checkbox" checked onchange="updateChecklistProgress()">
+                            <span>Ficha de autoevaluación TRL con enlaces a evidencias.</span>
+                        </label>
+                        <label class="bp-chk-item">
+                            <input type="checkbox" checked onchange="updateChecklistProgress()">
+                            <span>Pitch de tres minutos y apoyo visual breve.</span>
+                        </label>
+                        <label class="bp-chk-item">
+                            <input type="checkbox" onchange="updateChecklistProgress()">
+                            <span>Declaración de riesgos, permisos y aspectos de propiedad intelectual cuando corresponda.</span>
+                        </label>
+                        <label class="bp-chk-item">
+                            <input type="checkbox" checked onchange="updateChecklistProgress()">
+                            <span>Propuesta de ruta y meta para el siguiente periodo académico.</span>
+                        </label>
+                    </div>
+
+                    <div style="margin-top:1rem; display:flex; align-items:center; gap:12px;">
+                        <div class="trl-bar" style="height:10px;"><span id="chk-progress-bar" class="trl-bar-fill" style="width:80%"></span></div>
+                        <span id="chk-progress-text" style="font-family:'JetBrains Mono',monospace; font-size:0.85rem; color:var(--accent-cyan);">8 / 10 completados (80%)</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ========== MODAL ========== -->
+    <div class="bp-modal" id="bp-modal" role="dialog" aria-modal="true" aria-labelledby="bp-modalTitle">
+        <article class="bp-dialog">
+            <header class="bp-dialog-head">
+                <div>
+                    <span class="bp-code" id="bp-modalCode"></span>
+                    <h2 id="bp-modalTitle"></h2>
+                </div>
+                <button class="bp-close" id="bp-close" aria-label="Cerrar ficha">×</button>
+            </header>
+            <div class="bp-dialog-body" id="bp-modalBody"></div>
+        </article>
+    </div>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="bp-footer">
+        <div class="container">
+            <div class="bp-footer-content">
+                <div class="bp-footer-left">
+                    <a href="index.html"><i class="bi bi-arrow-left me-1"></i>Volver a INGENIATEC</a>
+                    <span style="margin:0 0.75rem;color:var(--border-color);">|</span>
+                    Facultad de Ingeniería · Septiembre 2026
+                </div>
+                <div class="bp-legend">
+                    <span><i class="bp-dot" style="display:inline-block;vertical-align:middle;"></i> activo</span>
+                    <span><i class="bp-dot conditional" style="display:inline-block;vertical-align:middle;"></i> condicionado</span>
+                </div>
+            </div>
+            <hr style="border-color:var(--border-color);margin:1rem 0;">
+            <div class="bp-footer-content">
+                <div class="bp-footer-right">
+                    © 2026 INGENIATEC - Corporación Universitaria Americana
+                </div>
+                <div class="bp-footer-right">
+                    Diseñado con <i class="bi bi-heart-fill" style="color:#ff5f57;"></i> por el equipo INGENIATEC
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== SCRIPTS ========== -->
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // ========================================
+        // PROJECT DATA
+        // ========================================
+        const projects = [
+            {
+                code: 'ING-004', name: 'SADEV',
+                formal: 'Sistema de apoyo para la detección visual de armas visibles',
+                area: 'IA y software', trl: 4, qualifier: '',
+                status: 'En validación', conditional: false,
+                summary: 'Visión artificial y hardware de bajo costo para identificar armas visibles y generar alertas en accesos controlados.',
+                people: 'Luis Camilo Barbosa Lopez · Fredi Ubaldo Díaz Cardona · Daniela Alejandra Meriño Jimenez',
+                tech: ['Visión artificial', 'Alertas', 'Hardware'],
+                next: 'Completar pruebas controladas de precisión, falsos positivos y tiempo de respuesta.',
+                links: [
+                    ['Repositorio GitHub', 'https://github.com/Enryuuh/deteccion-de-armas-i.a'],
+                    ['Ficha RedCOLSI', 'https://docs.google.com/document/d/1u7Ast2wFjNFwVOsi4Zb_hPAkyv4Bi3la/edit']
+                ]
+            },
+            {
+                code: 'ING-005', name: 'TechCamp / AgroCaribe AI',
+                formal: 'Sistema inteligente de recomendación de cultivos para la región Caribe',
+                area: 'IA y software', trl: 4, qualifier: '',
+                status: 'Desarrollo avanzado', conditional: false,
+                summary: 'Integra datos climáticos, satelitales y de suelo para apoyar recomendaciones agrícolas mediante modelos de inteligencia artificial.',
+                people: 'Johan Alexander Borrero Mendez · Gerals Johan Sarmiento Vasquez',
+                tech: ['Agrotech', 'Machine learning', 'Datos geoespaciales'],
+                next: 'Reentrenar y contrastar los modelos con datos agrícolas reales y validar con productores.',
+                links: [
+                    ['Repositorio GitHub', 'https://github.com/jab16jy/TechCamp'],
+                    ['Ficha RedCOLSI', 'https://docs.google.com/document/d/1H7Xd9yFZXL9uk5fpBA-mp6SpWb_0BafF/edit']
+                ]
+            },
+            {
+                code: 'ING-006', name: 'Patentto',
+                formal: 'Plataforma inteligente para evaluación preliminar de novedad',
+                area: 'IA y software', trl: 2, qualifier: '',
+                status: 'Formulación tecnológica', conditional: false,
+                summary: 'Plataforma web para analizar preliminarmente la novedad de ideas mediante IA y consulta de documentos de patentes.',
+                people: 'Jhonatan Montalvo · Maria Guerra',
+                tech: ['IA', 'Patentes', 'Búsqueda'],
+                next: 'Implementar y demostrar el flujo completo de consulta, análisis y trazabilidad de resultados.',
+                links: [['Ficha RedCOLSI', 'https://docs.google.com/document/d/1Pctbe2xoU_nJDgXnyy9A-YUvE_QKFMKZ/edit']]
+            },
+            {
+                code: 'ING-007', name: 'Mallorquín XR',
+                formal: 'Experiencia inmersiva de la Ciénaga de Mallorquín',
+                area: 'XR', trl: 3, qualifier: '',
+                status: 'Prueba de concepto', conditional: false,
+                summary: 'Entorno inmersivo desarrollado con Godot y OpenXR para Meta Quest 3S a partir de panorámicas adaptadas al formato 360°.',
+                people: 'Ronaldo Herrera',
+                tech: ['Godot', 'OpenXR', 'Meta Quest'],
+                next: 'Completar un recorrido funcional en el visor y documentar pruebas de inmersión, desempeño y usabilidad.',
+                links: [['Repositorio GitHub', 'https://github.com/RM0135/Recorrido_inmersivo']]
+            },
+            {
+                code: 'ING-008', name: 'VORAEL',
+                formal: 'Buscador semántico basado en grafos y embeddings',
+                area: 'IA y software', trl: 5, qualifier: '',
+                status: 'Validación relevante', conditional: true,
+                summary: 'Representa relaciones mediante grafos y embeddings para recuperar información por cercanía semántica y contexto.',
+                people: 'Roberto Rodríguez',
+                tech: ['Grafos', 'Embeddings', 'Búsqueda semántica'],
+                next: 'Consolidar métricas de relevancia y pruebas con usuarios sobre un conjunto documental representativo.',
+                links: [['Repositorio GitHub', 'https://github.com/epimient/Buscador_grafos']]
+            },
+            {
+                code: 'ING-009', name: 'Dobot Saluda',
+                formal: 'Sistema robótico de identificación y saludo personalizado',
+                area: 'Robótica', trl: 2, qualifier: '',
+                status: 'Formulación', conditional: false,
+                summary: 'Combina reconocimiento de personas e IA con un brazo Dobot Lite que escribe un saludo adaptado a la identidad detectada.',
+                people: 'Sebastián · apellido pendiente',
+                tech: ['Dobot Lite', 'Reconocimiento facial', 'Escritura robótica'],
+                next: 'Crear el repositorio y validar por separado identificación, selección del saludo y trayectoria de escritura.',
+                links: []
+            },
+            {
+                code: 'ING-010', name: 'ThermoHarvest',
+                formal: 'Generador termoeléctrico portátil para fuentes térmicas abiertas',
+                area: 'Energía', trl: 2, qualifier: '',
+                status: 'Preprototipo', conditional: false,
+                summary: 'Convierte gradientes térmicos variables en energía eléctrica regulada mediante ocho módulos termoeléctricos, almacenamiento y control.',
+                people: 'Nezareth Gonzalez · Andres Viloria · Esteban Tamayo',
+                tech: ['Efecto Seebeck', 'Electrónica de potencia', 'Patente'],
+                next: 'Construir el banco térmico y obtener curvas repetibles de temperatura, voltaje, corriente y potencia.',
+                links: [
+                    ['Documentación de patente', 'https://drive.google.com/drive/folders/1o7Og0k5vfNWTFprye0x8jF1ThwYXp6dk'],
+                    ['Diseño del prototipo', 'https://drive.google.com/drive/folders/1uTzhNy35vZiHBLsHMsXc0DvC6W7GdSOE']
+                ]
+            },
+            {
+                code: 'ING-011', name: 'VIGÍA-R',
+                formal: 'Vehículo robótico teleoperado para reconocimiento visual',
+                area: 'Robótica', trl: 4, qualifier: '',
+                status: 'En recuperación', conditional: true,
+                summary: 'Vehículo compacto con cámara, control Wi-Fi y transmisión de video para inspeccionar zonas de acceso limitado o riesgo.',
+                people: 'Ivan Coronado · Angel Angulo · Gabriel Davila · Nicolas Castillo · Diego Gonzales',
+                tech: ['ESP32-S3', 'Video en vivo', 'Teleoperación'],
+                next: 'Reponer la XIAO ESP32-S3 Sense, determinar la causa del daño y repetir las pruebas integradas.',
+                links: [['Repositorio GitHub', 'https://github.com/azumidbz/Mini-Spy-Car']]
+            },
+            {
+                code: 'ING-012', name: 'Smartrah IoT',
+                formal: 'Monitoreo remoto del nivel de residuos',
+                area: 'IoT ambiental', trl: 4, qualifier: '',
+                status: 'En validación', conditional: false,
+                summary: 'Mide el llenado de contenedores con ESP32 y ultrasonido, publica datos por MQTT y presenta alertas en un dashboard web.',
+                people: 'Nicole Payares · Nicoll Blanco',
+                tech: ['ESP32', 'MQTT', 'Gestión de residuos'],
+                next: 'Ejecutar un piloto prolongado con residuos reales, calibración, persistencia de datos y múltiples contenedores.',
+                links: [['Repositorio GitHub', 'https://github.com/nutdayana/Smartrah']]
+            }
+        ];
+
+        // DOM REFERENCES
+        const grid = document.getElementById('bp-grid');
+        const searchEl = document.getElementById('bp-search');
+        const areaEl = document.getElementById('bp-area');
+        const trlEl = document.getElementById('bp-trl');
+        const countEl = document.getElementById('bp-count');
+        const emptyEl = document.getElementById('bp-empty');
+        const modal = document.getElementById('bp-modal');
+        const modalCode = document.getElementById('bp-modalCode');
+        const modalTitle = document.getElementById('bp-modalTitle');
+        const modalBody = document.getElementById('bp-modalBody');
+        const closeBtn = document.getElementById('bp-close');
+
+        // UTILS
+        const normalize = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+        // RENDER INVENTORY
+        function render() {
+            if (!grid) return;
+            const q = normalize(searchEl.value);
+            const data = projects.filter(p =>
+                (!q || normalize([p.code, p.name, p.formal, p.people, p.tech.join(' ')].join(' ')).includes(q)) &&
+                (!areaEl.value || p.area === areaEl.value) &&
+                (!trlEl.value || String(p.trl) === trlEl.value)
+            );
+
+            countEl.textContent = `${data.length} ${data.length === 1 ? 'resultado' : 'resultados'}`;
+            emptyEl.style.display = data.length ? 'none' : 'block';
+            grid.style.display = data.length ? '' : 'none';
+
+            grid.innerHTML = data.map(p => `
+                <article class="bp-card">
+                    <div class="bp-card-top">
+                        <span class="bp-code">${p.code}</span>
+                        <span class="bp-trl-badge">TRL ${p.trl}${p.qualifier ? ' · ' + p.qualifier : ''}</span>
+                    </div>
+                    <h3>${p.name}</h3>
+                    <p class="desc">${p.summary}</p>
+                    <div class="bp-tags">
+                        <span class="bp-tag">${p.area}</span>
+                        ${p.tech.slice(0, 2).map(t => `<span class="bp-tag">${t}</span>`).join('')}
+                    </div>
+                    <div class="bp-people">
+                        <b>Equipo</b>${p.people}
+                    </div>
+                    <div class="bp-actions">
+                        <button class="bp-btn primary" data-open="${p.code}">
+                            <i class="bi bi-eye"></i> Ver ficha
+                        </button>
+                        ${p.links[0] ? `<a class="bp-btn" href="${p.links[0][1]}" target="_blank" rel="noopener">
+                            <i class="bi bi-box-arrow-up-right"></i> Evidencia
+                        </a>` : ''}
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // MODAL LOGIC
+        function openProject(code) {
+            const p = projects.find(x => x.code === code);
+            if (!p) return;
+
+            modalCode.textContent = `${p.code} · TRL ${p.trl}${p.qualifier ? ' ' + p.qualifier : ''}`;
+            modalTitle.textContent = p.name;
+            modalBody.innerHTML = `
+                <p>${p.formal}</p>
+                <div class="bp-detail-grid">
+                    <div class="bp-detail">
+                        <b>Estado actual</b>
+                        <div class="bp-status-line">
+                            <i class="bp-dot ${p.conditional ? 'conditional' : ''}"></i>
+                            ${p.status}
+                        </div>
+                    </div>
+                    <div class="bp-detail">
+                        <b>Área</b>${p.area}
+                    </div>
+                    <div class="bp-detail">
+                        <b>Responsables</b>${p.people}
+                    </div>
+                    <div class="bp-detail">
+                        <b>Tecnologías</b>${p.tech.join(' · ')}
+                    </div>
+                </div>
+                <h3>Descripción</h3>
+                <p>${p.summary}</p>
+                <h3>Siguiente hito verificable</h3>
+                <p>${p.next}</p>
+                ${p.links.length
+                    ? `<div class="bp-link-list">${p.links.map(l =>
+                        `<a class="bp-btn" href="${l[1]}" target="_blank" rel="noopener">
+                            <i class="bi bi-box-arrow-up-right"></i> ${l[0]}
+                        </a>`).join('')}</div>`
+                    : `<div class="bp-note">
+                        <i class="bi bi-info-circle me-2"></i>
+                        Este proyecto todavía no tiene repositorio o expediente digital enlazado.
+                    </div>`
+                }
+            `;
+            modal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+            closeBtn.focus();
+        }
+
+        function closeModal() {
+            modal.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        // VIEW SWITCHER TABS LOGIC
+        function initTabs() {
+            const tabBtns = document.querySelectorAll('.bp-tab-btn');
+            const viewPanes = document.querySelectorAll('.bp-view-pane');
+
+            function switchTab(targetId) {
+                tabBtns.forEach(btn => {
+                    const isTarget = btn.dataset.target === targetId;
+                    btn.classList.toggle('active', isTarget);
+                    btn.setAttribute('aria-selected', isTarget ? 'true' : 'false');
+                });
+                viewPanes.forEach(pane => {
+                    pane.classList.toggle('active', pane.id === targetId);
+                });
+            }
+
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    switchTab(btn.dataset.target);
+                    if (btn.dataset.target === 'view-programa') {
+                        history.replaceState(null, '', '#programa');
+                    } else {
+                        history.replaceState(null, '', '#inventario');
+                    }
+                });
+            });
+
+            // Hash navigation
+            if (location.hash === '#programa') {
+                switchTab('view-programa');
+            }
+        }
+
+        // ANNEX B SCORE CALCULATOR
+        function calcTotalScore() {
+            const p = parseInt(document.getElementById('calc-prob').value) || 0;
+            const u = parseInt(document.getElementById('calc-usr').value) || 0;
+            const d = parseInt(document.getElementById('calc-dif').value) || 0;
+            const v = parseInt(document.getElementById('calc-via').value) || 0;
+            const a = parseInt(document.getElementById('calc-ado').value) || 0;
+            const total = p + u + d + v + a;
+
+            const display = document.getElementById('calc-score-display');
+            const diag = document.getElementById('calc-score-diag');
+
+            display.textContent = `${total} / 20 pts`;
+
+            if (total >= 16) {
+                diag.textContent = '(Potencial Alto · Prioridad para Emprendimiento o Continuidad)';
+                diag.style.color = 'var(--accent-cyan)';
+            } else if (total >= 11) {
+                diag.textContent = '(Potencial Medio · Requiere Ajuste o Mentoría Adicional)';
+                diag.style.color = '#febc2e';
+            } else {
+                diag.textContent = '(Potencial Inicial · Evidencia Insuficiente para Continuidad Directa)';
+                diag.style.color = '#ff5f57';
+            }
+        }
+
+        // ANNEX C CHECKLIST PROGRESS
+        function updateChecklistProgress() {
+            const box = document.getElementById('annex-checklist-box');
+            if (!box) return;
+            const chks = box.querySelectorAll('input[type="checkbox"]');
+            let count = 0;
+            chks.forEach(c => { if (c.checked) count++; });
+            const total = chks.length;
+            const pct = Math.round((count / total) * 100);
+
+            document.getElementById('chk-progress-bar').style.width = `${pct}%`;
+            document.getElementById('chk-progress-text').textContent = `${count} / ${total} completados (${pct}%)`;
+        }
+
+        // EVENT LISTENERS
+        [searchEl, areaEl, trlEl].forEach(el => el && el.addEventListener('input', render));
+
+        if (grid) {
+            grid.addEventListener('click', e => {
+                const btn = e.target.closest('[data-open]');
+                if (btn) openProject(btn.dataset.open);
+            });
+        }
+
+        if (closeBtn) closeBtn.addEventListener('click', closeModal);
+        if (modal) modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+        // INIT
+        render();
+        initTabs();
+        calcTotalScore();
+        updateChecklistProgress();
+
+        // Animate TRL bars on load
+        function animateTrlBars() {
+            document.querySelectorAll('.trl-bar-fill').forEach(bar => {
+                const w = bar.style.width;
+                if (w && w !== '0%') {
+                    bar.setAttribute('data-target-width', w);
+                    bar.style.width = '0%';
+                    setTimeout(() => {
+                        bar.style.width = bar.getAttribute('data-target-width');
+                    }, 50);
+                }
+            });
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', animateTrlBars);
+        } else {
+            animateTrlBars();
+        }
+    </script>
+
+</body>
+</html>
