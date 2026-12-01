@@ -37,25 +37,21 @@ function initTerminalAnimations() {
 // EFECTOS DE SCROLL
 // ========================================
 let lastScrollY = window.scrollY;
-const navbar = document.querySelector('.navbar');
+const siteNav = document.querySelector('.site-nav');
 const scrollTopBtn = document.getElementById('scrollTop');
 
 function initScrollEffects() {
     window.addEventListener('scroll', () => {
         const currentScrollY = window.scrollY;
 
-        // Efecto navbar al hacer scroll
-        if (currentScrollY > 50) {
-            navbar.classList.add('scrolled');
-        } else {
-            navbar.classList.remove('scrolled');
+        // Efecto de la barra de navegación al hacer scroll
+        if (siteNav) {
+            siteNav.classList.toggle('scrolled', currentScrollY > 50);
         }
 
         // Botón scroll to top
-        if (currentScrollY > 500) {
-            scrollTopBtn.classList.add('visible');
-        } else {
-            scrollTopBtn.classList.remove('visible');
+        if (scrollTopBtn) {
+            scrollTopBtn.classList.toggle('visible', currentScrollY > 500);
         }
 
         lastScrollY = currentScrollY;
@@ -212,7 +208,7 @@ function initSmoothScroll() {
             if (target) {
                 e.preventDefault();
 
-                const offsetTop = target.offsetTop - 80; // Considerar navbar fixed
+                const offsetTop = target.offsetTop - 88; // Considerar navbar fija
 
                 window.scrollTo({
                     top: offsetTop,
@@ -221,7 +217,7 @@ function initSmoothScroll() {
 
                 // Cerrar menú móvil si está abierto
                 const navbarCollapse = document.querySelector('.navbar-collapse');
-                if (navbarCollapse.classList.contains('show')) {
+                if (navbarCollapse && navbarCollapse.classList.contains('show')) {
                     const bsCollapse = new bootstrap.Collapse(navbarCollapse);
                     bsCollapse.hide();
                 }
@@ -237,7 +233,7 @@ function initSmoothScroll() {
  * Actualiza el enlace activo en la navegación
  */
 function updateActiveNavLink(targetHref) {
-    const navLinks = document.querySelectorAll('.nav-link');
+    const navLinks = document.querySelectorAll('.site-nav-link');
 
     navLinks.forEach(link => {
         link.classList.remove('active');
@@ -332,27 +328,49 @@ const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
 const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
 
 if (mobileMenuBtn && mobileMenuOverlay) {
+    const setMenuState = (open) => {
+        mobileMenuBtn.classList.toggle('active', open);
+        mobileMenuOverlay.classList.toggle('active', open);
+        mobileMenuBtn.setAttribute('aria-expanded', String(open));
+        document.body.style.overflow = open ? 'hidden' : '';
+    };
+
     mobileMenuBtn.addEventListener('click', () => {
-        mobileMenuBtn.classList.toggle('active');
-        mobileMenuOverlay.classList.toggle('active');
-        document.body.style.overflow = mobileMenuOverlay.classList.contains('active') ? 'hidden' : '';
+        setMenuState(!mobileMenuOverlay.classList.contains('active'));
     });
 
     // Cerrar menú al hacer click en un enlace
     mobileNavLinks.forEach(link => {
-        link.addEventListener('click', () => {
-            mobileMenuBtn.classList.remove('active');
-            mobileMenuOverlay.classList.remove('active');
-            document.body.style.overflow = '';
-        });
+        link.addEventListener('click', () => setMenuState(false));
     });
 
     // Cerrar menú con tecla Escape
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && mobileMenuOverlay.classList.contains('active')) {
-            mobileMenuBtn.classList.remove('active');
-            mobileMenuOverlay.classList.remove('active');
-            document.body.style.overflow = '';
+            setMenuState(false);
         }
     });
+}
+
+// ========================================
+// SCROLL SPY · ENLACE ACTIVO EN LA NAVEGACIÓN
+// ========================================
+const navSections = document.querySelectorAll('section[id]');
+
+if ('IntersectionObserver' in window && navSections.length) {
+    const navSpy = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+
+            const href = `#${entry.target.id}`;
+            document.querySelectorAll('.site-nav-link').forEach(link => {
+                link.classList.toggle('active', link.getAttribute('href') === href);
+            });
+        });
+    }, {
+        rootMargin: '-45% 0px -50% 0px',
+        threshold: 0
+    });
+
+    navSections.forEach(section => navSpy.observe(section));
 }

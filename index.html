@@ -70,30 +70,101 @@
         href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Rajdhani:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
         rel="stylesheet">
     <!-- Estilos personalizados -->
-    <link rel="stylesheet" href="css/styles.css?v=3">
+    <link rel="stylesheet" href="css/styles.css?v=18">
 </head>
 
 <body>
 
+    <!-- Navegación principal fija -->
+    <nav class="site-nav" id="siteNav" aria-label="Navegación principal">
+        <div class="site-nav-inner">
+            <a href="#inicio" class="site-nav-brand" aria-label="INGENIATEC - Inicio">
+                <img src="assets/logotipos/logo_ingeniatec_hor.svg" alt="INGENIATEC" class="site-nav-logo">
+            </a>
+
+            <div class="site-nav-links">
+                <a href="#inicio" class="site-nav-link active">Inicio</a>
+                <a href="#nosotros" class="site-nav-link">Nosotros</a>
+                <a href="#equipo" class="site-nav-link">Equipo</a>
+                <a href="#lineas" class="site-nav-link">Líneas</a>
+                <a href="#galeria" class="site-nav-link">Galería</a>
+                <a href="#workinnlab" class="site-nav-link">WorkInnLab</a>
+                <a href="#contacto" class="site-nav-link">Contacto</a>
+                <a href="https://forms.gle/kdggGbmwWnXjXnQM6" target="_blank" rel="noopener"
+                    class="site-nav-cta">Únete <i class="bi bi-arrow-up-right"></i></a>
+            </div>
+
+            <button class="mobile-menu-btn site-nav-toggle" id="mobileMenuBtn" aria-label="Abrir menú"
+                aria-expanded="false" aria-controls="mobileMenuOverlay">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay">
+        <nav class="mobile-menu-nav">
+            <a href="#inicio" class="mobile-nav-link">Inicio</a>
+            <a href="#nosotros" class="mobile-nav-link">Nosotros</a>
+            <a href="#equipo" class="mobile-nav-link">Equipo</a>
+            <a href="#lineas" class="mobile-nav-link">Líneas</a>
+            <a href="#galeria" class="mobile-nav-link">Galería</a>
+            <a href="#workinnlab" class="mobile-nav-link">WorkInnLab</a>
+            <a href="#contacto" class="mobile-nav-link">Contacto</a>
+            <a href="https://forms.gle/kdggGbmwWnXjXnQM6" target="_blank" rel="noopener"
+                class="mobile-nav-link mobile-nav-cta">¡Únete!</a>
+        </nav>
+    </div>
+
     <!-- Terminal Inmersiva Full-Screen -->
     <section id="inicio" class="hero-section immersive-terminal-hero">
 
-        <!-- Navegación en la parte SUPERIOR (estilo Ghostty / Moderno) -->
-        <div class="hero-top-nav-container">
-            <nav class="hero-nav-links">
-                <a href="#inicio" class="hero-nav-link">Inicio</a>
-                <a href="#nosotros" class="hero-nav-link">Nosotros</a>
-                <a href="#equipo" class="hero-nav-link">Equipo</a>
-                <a href="#lineas" class="hero-nav-link">Líneas</a>
-                <a href="#galeria" class="hero-nav-link">Galería</a>
-                <a href="#workinnlab" class="hero-nav-link">WorkInnLab</a>
-                <a href="#contacto" class="hero-nav-link">Contacto</a>
-                <a href="https://forms.gle/kdggGbmwWnXjXnQM6" target="_blank"
-                    class="hero-nav-link nav-btn-cta">¡Únete!</a>
-            </nav>
-        </div>
+        <div class="hero-shell">
+            <div class="hero-copy">
+                <span class="hero-eyebrow">
+                    <span class="hero-eyebrow-dot" aria-hidden="true"></span>
+                    Semillero de investigación · WorkInnLab · CUA
+                </span>
 
-        <div class="terminal-container immersive-container">
+                <h1 class="hero-title">
+                    Ideas que se convierten en
+                    <span class="gradient-text">prototipos reales</span>.
+                </h1>
+
+                <p class="hero-subtitle">
+                    Impresión 3D, electrónica, robótica y software. Un espacio para aprender
+                    haciendo, experimentar sin miedo y llevar tus proyectos al siguiente nivel.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="https://forms.gle/kdggGbmwWnXjXnQM6" target="_blank" rel="noopener"
+                        class="hero-btn hero-btn-primary">
+                        Únete al semillero <i class="bi bi-arrow-right"></i>
+                    </a>
+                    <a href="#lineas" class="hero-btn hero-btn-ghost">
+                        Explorar líneas
+                    </a>
+                </div>
+
+                <div class="hero-metrics">
+                    <div class="hero-metric">
+                        <strong>13</strong>
+                        <span>miembros activos</span>
+                    </div>
+                    <div class="hero-metric">
+                        <strong>4</strong>
+                        <span>líneas de trabajo</span>
+                    </div>
+                    <div class="hero-metric">
+                        <strong>5</strong>
+                        <span>proyectos en curso</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="terminal-container immersive-container hero-terminal">
             <div class="terminal-window immersive-window">
                 <!-- Cabecera Terminal con Logo -->
                 <div class="terminal-header immersive-header">
@@ -107,13 +178,6 @@
                         <img src="assets/logotipos/logo_ingeniatec_hor.svg" alt="Semillero Logo"
                             class="terminal-header-logo">
                     </div>
-
-                    <!-- Mobile Menu Button -->
-                    <button class="mobile-menu-btn d-lg-none" id="mobileMenuBtn">
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                    </button>
                 </div>
 
                 <!-- Cuerpo de la Terminal -->
@@ -121,21 +185,6 @@
                     <!-- Robot Logo de fondo animado -->
                     <div class="terminal-bg-logo">
                         <img src="assets/logotipos/path302.svg" alt="" class="terminal-bg-logo-img" aria-hidden="true">
-                    </div>
-
-                    <!-- Mobile Menu Overlay -->
-                    <div class="mobile-menu-overlay" id="mobileMenuOverlay">
-                        <nav class="mobile-menu-nav">
-                            <a href="#inicio" class="mobile-nav-link">Inicio</a>
-                            <a href="#nosotros" class="mobile-nav-link">Nosotros</a>
-                            <a href="#equipo" class="mobile-nav-link">Equipo</a>
-                            <a href="#lineas" class="mobile-nav-link">Líneas</a>
-                            <a href="#galeria" class="mobile-nav-link">Galería</a>
-                            <a href="#workinnlab" class="mobile-nav-link">WorkInnLab</a>
-                            <a href="#contacto" class="mobile-nav-link">Contacto</a>
-                            <a href="https://forms.gle/kdggGbmwWnXjXnQM6" target="_blank"
-                                class="mobile-nav-link mobile-nav-cta">¡Únete!</a>
-                        </nav>
                     </div>
 
                     <div class="terminal-main-content">
@@ -153,9 +202,9 @@
                             </div>
                             <div class="terminal-line terminal-output">
                                 <span class="terminal-text">[</span><span class="text-gradient">Impresión 3D</span><span
-                                    class="terminal-text">,</span><span class="text-gradient">Electrónica</span><span
-                                    class="terminal-text">,</span><span class="text-gradient">Robótica</span><span
-                                    class="terminal-text">,</span><span class="text-gradient">Software</span><span
+                                    class="terminal-text">, </span><span class="text-gradient">Electrónica</span><span
+                                    class="terminal-text">, </span><span class="text-gradient">Robótica</span><span
+                                    class="terminal-text">, </span><span class="text-gradient">Software</span><span
                                     class="terminal-text">]</span>
                             </div>
                             <div class="terminal-line mt-3">
@@ -167,17 +216,29 @@
                             </div>
                             <div class="terminal-line mt-4" id="terminal-input-line">
                                 <span class="terminal-prompt">user@host:~$</span>
-                                <input type="text" id="terminal-input" class="terminal-input" autocomplete="off"
-                                    spellcheck="false">
+                                <span class="terminal-entry">
+                                    <input type="text" id="terminal-input" class="terminal-input" autocomplete="off"
+                                        spellcheck="false" placeholder=" " aria-label="Terminal de comandos de INGENIATEC">
+                                    <span class="terminal-idle-cursor" aria-hidden="true"></span>
+                                </span>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
+
+                <div class="terminal-hints">
+                    <span class="terminal-hints-label">Prueba en la terminal:</span>
+                    <code>help</code>
+                    <code>ls</code>
+                    <code>cd nosotros</code>
+                    <code>join</code>
+                </div>
+            </div>
         </div>
 
         <!-- Scroll Indicator -->
-        <a href="#nosotros" class="scroll-indicator-ghostty">
+        <a href="#nosotros" class="scroll-indicator-ghostty" aria-label="Bajar a la siguiente sección">
             <i class="bi bi-chevron-down"></i>
         </a>
     </section>
@@ -282,271 +343,134 @@
                 </p>
             </div>
             <div class="row g-4 justify-content-center">
-                <!-- Miembro 1 -->
-                <div class="col-lg-3 col-md-4 col-sm-6">
-                    <div class="team-card">
+                <div class="col-lg-3 col-md-4 col-6">
+                    <article class="team-card team-card--lead">
                         <div class="team-image">
-                            <img src="assets/team/emanuel.jpg" alt="Miembro del equipo">
+                            <img src="assets/team/emanuel.jpg" alt="Ing. Emanuel Gutierrez, Coordinador" loading="lazy">
                             <div class="team-overlay">
-                                <div class="team-social">
-                                    <a href="www.linkedin.com/in/emanuel-elias-gutierrez-paez-1b4a411a9"><i
-                                            class="bi bi-linkedin"></i></a>
-                                    <a href="mailto:emanuelgutierrez@americana.edu.co"><i
-                                            class="bi bi-envelope"></i></a>
-                                </div>
+                                <div class="team-social"><a href="https://www.linkedin.com/in/emanuel-elias-gutierrez-paez-1b4a411a9" aria-label="LinkedIn de Ing. Emanuel Gutierrez" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i></a>
+                                <a href="mailto:emanuelgutierrez@americana.edu.co" aria-label="Correo de Ing. Emanuel Gutierrez"><i class="bi bi-envelope"></i></a></div>
                             </div>
+                            <span class="team-badge"><i class="bi bi-star-fill"></i> Coordinador</span>
                         </div>
                         <div class="team-info">
                             <h4 class="team-name">Ing. Emanuel Gutierrez</h4>
                             <p class="team-role">Coordinador</p>
                         </div>
-                    </div>
+                    </article>
                 </div>
-                <!-- Miembro 2 -->
-                <div class="col-lg-3 col-md-4 col-sm-6">
-                    <div class="team-card">
+                <div class="col-lg-3 col-md-4 col-6">
+                    <article class="team-card team-card--lead">
                         <div class="team-image">
-                            <img src="assets/team/eduardo.jpg" alt="Miembro del equipo">
+                            <img src="assets/team/eduardo.jpg" alt="Ing. Eduardo Pimienta, Coordinador" loading="lazy">
                             <div class="team-overlay">
-                                <div class="team-social">
-                                    <a href="https://www.linkedin.com/in/eduardo-pimienta-11494351/"><i
-                                            class="bi bi-linkedin"></i></a>
-                                    <a href="https://github.com/epimient"><i class="bi bi-github"></i> </a>
-                                    <a href="mailto:eduardopimienta@americana.edu.co"><i class="bi bi-envelope"></i></a>
-                                </div>
+                                <div class="team-social"><a href="https://www.linkedin.com/in/eduardo-pimienta-11494351/" aria-label="LinkedIn de Ing. Eduardo Pimienta" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i></a>
+                                <a href="https://github.com/epimient" aria-label="GitHub de Ing. Eduardo Pimienta" target="_blank" rel="noopener"><i class="bi bi-github"></i></a>
+                                <a href="mailto:eduardopimienta@americana.edu.co" aria-label="Correo de Ing. Eduardo Pimienta"><i class="bi bi-envelope"></i></a></div>
                             </div>
+                            <span class="team-badge"><i class="bi bi-star-fill"></i> Coordinador</span>
                         </div>
                         <div class="team-info">
                             <h4 class="team-name">Ing. Eduardo Pimienta</h4>
                             <p class="team-role">Coordinador</p>
                         </div>
-                    </div>
+                    </article>
                 </div>
-                <!-- Miembro 3 -->
-                <div class="col-lg-3 col-md-4 col-sm-6">
-                    <div class="team-card">
+                <div class="col-lg-3 col-md-4 col-6">
+                    <article class="team-card">
                         <div class="team-image">
-                            <img src="assets/team/melissa.jpg" alt="Miembro del equipo">
+                            <img src="assets/team/melissa.jpg" alt="Melissa Iriarte, Líder de Semillero" loading="lazy">
                             <div class="team-overlay">
-                                <div class="team-social">
-                                    <a href="https://www.linkedin.com/in/meliriarte"><i class="bi bi-linkedin"></i></a>
-                                    <a href="https://github.com/Meliriarte"><i class="bi bi-github"></i></a>
-                                    <a href="mailto:melissa_iriarte6037@americana.edu.co"><i
-                                            class="bi bi-envelope"></i></a>
-                                </div>
+                                <div class="team-social"><a href="https://www.linkedin.com/in/meliriarte" aria-label="LinkedIn de Melissa Iriarte" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i></a>
+                                <a href="https://github.com/Meliriarte" aria-label="GitHub de Melissa Iriarte" target="_blank" rel="noopener"><i class="bi bi-github"></i></a>
+                                <a href="mailto:melissa_iriarte6037@americana.edu.co" aria-label="Correo de Melissa Iriarte"><i class="bi bi-envelope"></i></a></div>
                             </div>
                         </div>
                         <div class="team-info">
                             <h4 class="team-name">Melissa Iriarte</h4>
                             <p class="team-role">Líder de Semillero</p>
                         </div>
-                    </div>
+                    </article>
                 </div>
-                <!-- Miembro 4 -->
-                <div class="col-lg-3 col-md-4 col-sm-6">
-                    <div class="team-card">
+                <div class="col-lg-3 col-md-4 col-6">
+                    <article class="team-card">
                         <div class="team-image">
-                            <img src="assets/team/jhonatan.jpg" alt="Miembro del equipo">
+                            <img src="assets/team/gerals.jpg" alt="Gerals Sarmiento, Desarrollador" loading="lazy">
                             <div class="team-overlay">
-                                <div class="team-social">
-                                    <a href="http://linkedin.com/in/jhonatan-montalvo-663086177 "><i
-                                            class="bi bi-linkedin"></i></a>
-                                    <a href="https://github.com/monty0512 "><i class="bi bi-github"></i></a>
-                                    <a href="mailto:jhonatan_montalvo5853@americana.edu.co"><i
-                                            class="bi bi-envelope"></i></a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="team-info">
-                            <h4 class="team-name">Jhonatan Montalvo</h4>
-                            <p class="team-role">Desarrollador</p>
-                        </div>
-                    </div>
-                </div>
-                <!-- Miembro 5 -->
-                <div class="col-lg-3 col-md-4 col-sm-6">
-                    <div class="team-card">
-                        <div class="team-image">
-                            <img src="assets/team/maria.jpg" alt="Miembro del equipo">
-                            <div class="team-overlay">
-                                <div class="team-social">
-                                    <a
-                                        href="https://www.linkedin.com/in/maria-guerra-649001305?utm_source=share_via&utm_content=profile&utm_medium=member_android"><i
-                                            class="bi bi-linkedin"></i></a>
-                                    <a href="https://github.com/mdmguerra"><i class="bi bi-github"></i></a>
-                                    <a href="mailto:maria_guerra8928@americana.edu.co"><i
-                                            class="bi bi-envelope"></i></a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="team-info">
-                            <h4 class="team-name">María Guerra</h4>
-                            <p class="team-role">Desarrolladora</p>
-                        </div>
-                    </div>
-                </div>
-                <!-- Miembro 6 -->
-                <div class="col-lg-3 col-md-4 col-sm-6">
-                    <div class="team-card">
-                        <div class="team-image">
-                            <img src="assets/team/gerals.jpg" alt="Miembro del equipo">
-                            <div class="team-overlay">
-                                <div class="team-social">
-                                    <a
-                                        href="https://www.linkedin.com/in/gerals-sarmiento-930868355?utm_source=share_via&utm_content=profile&utm_medium=member_android"><i
-                                            class="bi bi-linkedin"></i></a>
-                                    <a href="https://github.com/lkennenl"><i class="bi bi-github"></i></a>
-                                    <a href="mailto:geralssarmiento@americana.edu.co"><i class="bi bi-envelope"></i></a>
-                                </div>
+                                <div class="team-social"><a href="https://www.linkedin.com/in/gerals-sarmiento-930868355?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" aria-label="LinkedIn de Gerals Sarmiento" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i></a>
+                                <a href="https://github.com/lkennenl" aria-label="GitHub de Gerals Sarmiento" target="_blank" rel="noopener"><i class="bi bi-github"></i></a>
+                                <a href="mailto:geralssarmiento@americana.edu.co" aria-label="Correo de Gerals Sarmiento"><i class="bi bi-envelope"></i></a></div>
                             </div>
                         </div>
                         <div class="team-info">
                             <h4 class="team-name">Gerals Sarmiento</h4>
                             <p class="team-role">Desarrollador</p>
                         </div>
-                    </div>
+                    </article>
                 </div>
-                <!-- Miembro 7 -->
-                <div class="col-lg-3 col-md-4 col-sm-6">
-                    <div class="team-card">
+                <div class="col-lg-3 col-md-4 col-6">
+                    <article class="team-card">
                         <div class="team-image">
-                            <img src="assets/team/luis.jpg" alt="Miembro del equipo">
+                            <img src="assets/team/luis.jpg" alt="Luis Barbosa, Desarrollador" loading="lazy">
                             <div class="team-overlay">
-                                <div class="team-social">
-                                    <a
-                                        href="https://www.linkedin.com/in/luis-camilo-barbosa-lopez-05123531b?utm_source=share_via&utm_content=profile&utm_medium=member_android"><i
-                                            class="bi bi-linkedin"></i></a>
-                                    <a href="https://github.com/Enryuuh"><i class="bi bi-github"></i></a>
-                                    <a href="mailto:luisbarbosa@americana.edu.co"><i class="bi bi-envelope"></i></a>
-                                </div>
+                                <div class="team-social"><a href="https://www.linkedin.com/in/luis-camilo-barbosa-lopez-05123531b?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" aria-label="LinkedIn de Luis Barbosa" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i></a>
+                                <a href="https://github.com/Enryuuh" aria-label="GitHub de Luis Barbosa" target="_blank" rel="noopener"><i class="bi bi-github"></i></a>
+                                <a href="mailto:luisbarbosa@americana.edu.co" aria-label="Correo de Luis Barbosa"><i class="bi bi-envelope"></i></a></div>
                             </div>
                         </div>
                         <div class="team-info">
                             <h4 class="team-name">Luis Barbosa</h4>
                             <p class="team-role">Desarrollador</p>
                         </div>
-                    </div>
+                    </article>
                 </div>
-                <!-- Miembro 8 -->
-                <div class="col-lg-3 col-md-4 col-sm-6">
-                    <div class="team-card">
+                <div class="col-lg-3 col-md-4 col-6">
+                    <article class="team-card">
                         <div class="team-image">
-                            <img src="assets/team/johan.jpg" alt="Miembro del equipo">
+                            <img src="assets/team/johan.jpg" alt="Johan Borrero, Desarrollador" loading="lazy">
                             <div class="team-overlay">
-                                <div class="team-social">
-                                    <a
-                                        href="https://www.linkedin.com/in/johan-borrero-6342173ba?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"><i
-                                            class="bi bi-linkedin"></i></a>
-                                    <a href="https://github.com/jab16jy"><i class="bi bi-github"></i></a>
-                                    <a href="mailto:johanborrero@americana.edu.co"><i class="bi bi-envelope"></i></a>
-                                </div>
+                                <div class="team-social"><a href="https://www.linkedin.com/in/johan-borrero-6342173ba?utm_source=share&amp;utm_campaign=share_via&amp;utm_content=profile&amp;utm_medium=android_app" aria-label="LinkedIn de Johan Borrero" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i></a>
+                                <a href="https://github.com/jab16jy" aria-label="GitHub de Johan Borrero" target="_blank" rel="noopener"><i class="bi bi-github"></i></a>
+                                <a href="mailto:johanborrero@americana.edu.co" aria-label="Correo de Johan Borrero"><i class="bi bi-envelope"></i></a></div>
                             </div>
                         </div>
                         <div class="team-info">
                             <h4 class="team-name">Johan Borrero</h4>
                             <p class="team-role">Desarrollador</p>
                         </div>
-                    </div>
+                    </article>
                 </div>
-                <!-- Miembro 9 -->
-                <div class="col-lg-3 col-md-4 col-sm-6">
-                    <div class="team-card">
+                <div class="col-lg-3 col-md-4 col-6">
+                    <article class="team-card">
                         <div class="team-image">
-                            <img src="assets/team/aaron.jpg" alt="Miembro del equipo">
+                            <img src="assets/team/fredi.jpg" alt="Fredi Diaz, Desarrollador" loading="lazy">
                             <div class="team-overlay">
-                                <div class="team-social">
-                                    <a href="#"><i class="bi bi-linkedin"></i></a>
-                                    <a href="https://github.com/aaron110906"><i class="bi bi-github"></i></a>
-                                    <a href="mailto:arlevimedina@gmail.com"><i class="bi bi-envelope"></i></a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="team-info">
-                            <h4 class="team-name">Aaron Medina</h4>
-                            <p class="team-role">Electrónica</p>
-                        </div>
-                    </div>
-                </div>
-                <!-- Miembro 10 -->
-                <div class="col-lg-3 col-md-4 col-sm-6">
-                    <div class="team-card">
-                        <div class="team-image">
-                            <img src="assets/team/fredi.jpg" alt="Miembro del equipo">
-                            <div class="team-overlay">
-                                <div class="team-social">
-                                    <a href="https://www.linkedin.com/in/fredi-díaz-cardona-a98177373"><i
-                                            class="bi bi-linkedin"></i></a>
-                                    <a href="https://github.com/fredidiaz17"><i class="bi bi-github"></i></a>
-                                    <a href="mailto:fredidiaz@americana.edu.co"><i class="bi bi-envelope"></i></a>
-                                </div>
+                                <div class="team-social"><a href="https://www.linkedin.com/in/fredi-díaz-cardona-a98177373" aria-label="LinkedIn de Fredi Diaz" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i></a>
+                                <a href="https://github.com/fredidiaz17" aria-label="GitHub de Fredi Diaz" target="_blank" rel="noopener"><i class="bi bi-github"></i></a>
+                                <a href="mailto:fredidiaz@americana.edu.co" aria-label="Correo de Fredi Diaz"><i class="bi bi-envelope"></i></a></div>
                             </div>
                         </div>
                         <div class="team-info">
                             <h4 class="team-name">Fredi Diaz</h4>
                             <p class="team-role">Desarrollador</p>
                         </div>
-                    </div>
+                    </article>
                 </div>
-                <!-- Miembro 11 -->
-                <div class="col-lg-3 col-md-4 col-sm-6">
-                    <div class="team-card">
+                <div class="col-lg-3 col-md-4 col-6">
+                    <article class="team-card">
                         <div class="team-image">
-                            <img src="assets/team/daniela.jpg" alt="Miembro del equipo">
+                            <img src="assets/team/daniela.jpg" alt="Daniela Meriño, Robótica" loading="lazy">
                             <div class="team-overlay">
-                                <div class="team-social">
-                                    <a href="https://www.linkedin.com/in/daniela-undefined-53756a285/"><i
-                                            class="bi bi-linkedin"></i></a>
-                                    <a href="https://github.com/danmei14"><i class="bi bi-github"></i></a>
-                                    <a href="mailto:daniela_merino7979@americana.edu.co"><i
-                                            class="bi bi-envelope"></i></a>
-                                </div>
+                                <div class="team-social"><a href="https://www.linkedin.com/in/daniela-undefined-53756a285/" aria-label="LinkedIn de Daniela Meriño" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i></a>
+                                <a href="https://github.com/danmei14" aria-label="GitHub de Daniela Meriño" target="_blank" rel="noopener"><i class="bi bi-github"></i></a>
+                                <a href="mailto:daniela_merino7979@americana.edu.co" aria-label="Correo de Daniela Meriño"><i class="bi bi-envelope"></i></a></div>
                             </div>
                         </div>
                         <div class="team-info">
                             <h4 class="team-name">Daniela Meriño</h4>
                             <p class="team-role">Robótica</p>
                         </div>
-                    </div>
-                </div>
-                <!-- Miembro 12 -->
-                <div class="col-lg-3 col-md-4 col-sm-6">
-                    <div class="team-card">
-                        <div class="team-image">
-                            <img src="assets/team/diego.jpg" alt="Miembro del equipo">
-                            <div class="team-overlay">
-                                <div class="team-social">
-                                    <a href="#"><i class="bi bi-linkedin"></i></a>
-                                    <a href="#"><i class="bi bi-github"></i></a>
-                                    <a href="mailto:diego_jaraba4948@americana.edu.co"><i
-                                            class="bi bi-envelope"></i></a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="team-info">
-                            <h4 class="team-name">Diego Jaraba</h4>
-                            <p class="team-role">Robótica</p>
-                        </div>
-                    </div>
-                </div>
-                <!-- Miembro 13 -->
-                <div class="col-lg-3 col-md-4 col-sm-6">
-                    <div class="team-card">
-                        <div class="team-image">
-                            <img src="assets/team/alexander.jpg" alt="Miembro del equipo">
-                            <div class="team-overlay">
-                                <div class="team-social">
-                                    <a href="#"><i class="bi bi-linkedin"></i></a>
-                                    <a href="#"><i class="bi bi-github"></i></a>
-                                    <a href="mailto:alexander_borrero2250@americana.edu.co"><i
-                                            class="bi bi-envelope"></i></a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="team-info">
-                            <h4 class="team-name">Alexander Borrero</h4>
-                            <p class="team-role">Robótica</p>
-                        </div>
-                    </div>
+                    </article>
                 </div>
             </div>
         </div>
@@ -568,97 +492,73 @@
                     integrales e innovadoras.
                 </p>
             </div>
-            <div class="row g-4">
-                <!-- Impresión 3D -->
-                <div class="col-lg-3 col-md-6">
-                    <div class="line-card">
-                        <div class="line-icon">
-                            <i class="bi bi-printer"></i>
-                        </div>
-                        <h3 class="line-title">Impresión 3D</h3>
-                        <p class="line-description">
-                            Prototipado rápido y fabricación aditiva para materializar ideas
-                            en objetos tangibles. Desde modelado CAD hasta impresión final.
-                        </p>
-                        <ul class="line-features">
-                            <li><i class="bi bi-check-circle-fill"></i> Modelado 3D</li>
-                            <li><i class="bi bi-check-circle-fill"></i> Prototipado rápido</li>
-                            <li><i class="bi bi-check-circle-fill"></i> Diseño de piezas</li>
-                        </ul>
-                        <a href="#contacto" class="line-link">
-                            Saber más <i class="bi bi-arrow-right"></i>
-                        </a>
+            <div class="lines-bento">
+                <article class="line-card" data-index="01">
+                    <div class="line-icon">
+                        <i class="bi bi-printer"></i>
                     </div>
-                </div>
-                <!-- Electrónica -->
-                <div class="col-lg-3 col-md-6">
-                    <div class="line-card">
-                        <div class="line-icon">
-                            <i class="bi bi-cpu-fill"></i>
-                        </div>
-                        <h3 class="line-title">Electrónica</h3>
-                        <p class="line-description">
-                            Desarrollo de circuitos, sistemas embebidos y dispositivos IoT
-                            para automatización y control de procesos.
-                        </p>
-                        <ul class="line-features">
-                            <li><i class="bi bi-check-circle-fill"></i> Arduino & ESP32</li>
-                            <li><i class="bi bi-check-circle-fill"></i> Domótica</li>
-                            <li><i class="bi bi-check-circle-fill"></i> Sistemas IoT</li>
-                        </ul>
-                        <a href="#contacto" class="line-link">
-                            Saber más <i class="bi bi-arrow-right"></i>
-                        </a>
+                    <h3 class="line-title">Impresión 3D</h3>
+                    <p class="line-description">Prototipado rápido y fabricación aditiva para materializar ideas en objetos tangibles. Desde modelado CAD hasta impresión final.</p>
+                    <ul class="line-features">
+                        <li><i class="bi bi-check-circle-fill"></i> Modelado 3D</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Prototipado rápido</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Diseño de piezas</li>
+                    </ul>
+                    <a href="#contacto" class="line-link">
+                        Saber más <i class="bi bi-arrow-right"></i>
+                    </a>
+                </article>
+                <article class="line-card" data-index="02">
+                    <div class="line-icon">
+                        <i class="bi bi-cpu-fill"></i>
                     </div>
-                </div>
-                <!-- Robótica -->
-                <div class="col-lg-3 col-md-6">
-                    <div class="line-card">
-                        <div class="line-icon">
-                            <i class="bi bi-robot"></i>
-                        </div>
-                        <h3 class="line-title">Robótica</h3>
-                        <p class="line-description">
-                            Creación de robots autónomos y sistemas mecatrónicos
-                            que interactúan con el entorno de manera inteligente.
-                        </p>
-                        <ul class="line-features">
-                            <li><i class="bi bi-check-circle-fill"></i> Robótica móvil</li>
-                            <li><i class="bi bi-check-circle-fill"></i> Automatización</li>
-                            <li><i class="bi bi-check-circle-fill"></i> IA embebida</li>
-                        </ul>
-                        <a href="#contacto" class="line-link">
-                            Saber más <i class="bi bi-arrow-right"></i>
-                        </a>
+                    <h3 class="line-title">Electrónica</h3>
+                    <p class="line-description">Desarrollo de circuitos, sistemas embebidos y dispositivos IoT para automatización y control de procesos.</p>
+                    <ul class="line-features">
+                        <li><i class="bi bi-check-circle-fill"></i> Arduino & ESP32</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Domótica</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Sistemas IoT</li>
+                    </ul>
+                    <a href="#contacto" class="line-link">
+                        Saber más <i class="bi bi-arrow-right"></i>
+                    </a>
+                </article>
+                <article class="line-card" data-index="03">
+                    <div class="line-icon">
+                        <i class="bi bi-robot"></i>
                     </div>
-                </div>
-                <!-- Desarrollo de Software -->
-                <div class="col-lg-3 col-md-6">
-                    <div class="line-card">
-                        <div class="line-icon">
-                            <i class="bi bi-code-slash"></i>
-                        </div>
-                        <h3 class="line-title">Desarrollo de Software</h3>
-                        <p class="line-description">
-                            Creación de aplicaciones web, móviles y de escritorio
-                            con las últimas tecnologías y metodologías ágiles.
-                        </p>
-                        <ul class="line-features">
-                            <li><i class="bi bi-check-circle-fill"></i> Apps Web & Móviles</li>
-                            <li><i class="bi bi-check-circle-fill"></i> Python & JavaScript</li>
-                            <li><i class="bi bi-check-circle-fill"></i> Git & DevOps</li>
-                        </ul>
-                        <a href="#contacto" class="line-link">
-                            Saber más <i class="bi bi-arrow-right"></i>
-                        </a>
+                    <h3 class="line-title">Robótica</h3>
+                    <p class="line-description">Creación de robots autónomos y sistemas mecatrónicos que interactúan con el entorno de manera inteligente.</p>
+                    <ul class="line-features">
+                        <li><i class="bi bi-check-circle-fill"></i> Robótica móvil</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Automatización</li>
+                        <li><i class="bi bi-check-circle-fill"></i> IA embebida</li>
+                    </ul>
+                    <a href="#contacto" class="line-link">
+                        Saber más <i class="bi bi-arrow-right"></i>
+                    </a>
+                </article>
+                <article class="line-card" data-index="04">
+                    <div class="line-icon">
+                        <i class="bi bi-code-slash"></i>
                     </div>
-                </div>
+                    <h3 class="line-title">Desarrollo de Software</h3>
+                    <p class="line-description">Creación de aplicaciones web, móviles y de escritorio con las últimas tecnologías y metodologías ágiles.</p>
+                    <ul class="line-features">
+                        <li><i class="bi bi-check-circle-fill"></i> Apps Web & Móviles</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Python & JavaScript</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Git & DevOps</li>
+                    </ul>
+                    <a href="#contacto" class="line-link">
+                        Saber más <i class="bi bi-arrow-right"></i>
+                    </a>
+                </article>
             </div>
         </div>
     </section>
 
     <!-- Sección Galería  -->
-    <section id="galeria" class="gallery-section py-5">
+    <section id="galeria" class="gallery-section py-5 mode-ring">
         <div class="container">
             <div class="text-center mb-4">
                 <div class="section-badge mx-auto">
@@ -674,50 +574,34 @@
                 </p>
             </div>
             
-            <!-- Carrusel Principal -->
-            <div class="gallery-carousel">
-                <div class="gallery-main-image">
-                    <img id="mainImage" src="assets/galeria/reunion1.jpg" alt="Actividad INGENIATEC">
-                    <div class="gallery-image-info">
-                        <h3 id="mainImageTitle">Sesión de Ideación</h3>
-                        <p id="mainImageDesc">Equipo generando nuevas ideas para proyectos innovadores.</p>
-                    </div>
-                </div>
-                <button class="gallery-arrow prev" onclick="changeSlide(-1)">
-                    <i class="bi bi-chevron-left"></i>
-                </button>
-                <button class="gallery-arrow next" onclick="changeSlide(1)">
-                    <i class="bi bi-chevron-right"></i>
-                </button>
-                
-                <!-- Thumbnails -->
-                <div class="gallery-thumbs" id="thumbsContainer">
-                    <!-- Se generan con JS -->
-                </div>
-                
-                <!-- Dots -->
-                <div class="gallery-dots" id="dotsContainer">
-                    <!-- Se generan con JS -->
-                </div>
+            <div class="gallery-filters" id="galleryFilters" role="group"
+                aria-label="Filtrar imágenes de la galería"></div>
+
+            <div class="ring-stage" id="galleryStage" tabindex="0" role="group"
+                aria-roledescription="galería circular"
+                aria-label="Galería circular de actividades. Usa las flechas para girar y Enter para ampliar.">
+                <div class="ring" id="galleryRing"></div>
             </div>
-            
-            <!-- Categorías -->
-            <div class="gallery-categories">
-                <button class="gallery-category-btn active" onclick="filterGallery('all', this)">
-                    Todas
+
+            <div class="ring-controls" id="galleryControls">
+                <button class="ring-btn" id="ringPrev" type="button" aria-label="Foto anterior">
+                    <i class="bi bi-arrow-left"></i>
                 </button>
-                <button class="gallery-category-btn" onclick="filterGallery('instalaciones', this)">
-                    Instalaciones
+                <button class="ring-btn ring-pause" id="ringPause" type="button" aria-pressed="false"
+                    aria-label="Pausar rotación">
+                    <i class="bi bi-pause-fill"></i>
                 </button>
-                <button class="gallery-category-btn" onclick="filterGallery('equipo', this)">
-                    Equipo
+                <span class="ring-counter" id="ringCounter" aria-hidden="true">01 / 09</span>
+                <button class="ring-btn" id="ringNext" type="button" aria-label="Foto siguiente">
+                    <i class="bi bi-arrow-right"></i>
                 </button>
-                <button class="gallery-category-btn" onclick="filterGallery('proyectos', this)">
-                    Proyectos
-                </button>
-                <button class="gallery-category-btn" onclick="filterGallery('eventos', this)">
-                    Eventos
-                </button>
+            </div>
+
+            <div class="gallery-grid-v2" id="galleryGrid"></div>
+
+            <div class="gallery-empty" id="galleryEmpty" hidden>
+                <i class="bi bi-images"></i>
+                <p>Todavía no hay imágenes en esta categoría.</p>
             </div>
         </div>
     </section>
@@ -974,6 +858,27 @@
         </div>
     </footer>
 
+    <!-- Visor de la galería -->
+    <div class="lightbox" id="galleryLightbox" role="dialog" aria-modal="true"
+        aria-label="Visor de imágenes de la galería" hidden>
+        <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Cerrar visor">
+            <i class="bi bi-x-lg"></i>
+        </button>
+        <button class="lightbox-nav prev" id="lightboxPrev" type="button" aria-label="Imagen anterior">
+            <i class="bi bi-chevron-left"></i>
+        </button>
+        <figure class="lightbox-figure">
+            <img id="lightboxImage" src="" alt="">
+            <figcaption>
+                <h3 id="lightboxTitle"></h3>
+                <p id="lightboxDesc"></p>
+            </figcaption>
+        </figure>
+        <button class="lightbox-nav next" id="lightboxNext" type="button" aria-label="Imagen siguiente">
+            <i class="bi bi-chevron-right"></i>
+        </button>
+    </div>
+
     <!-- Botón scroll to top -->
     <button class="scroll-to-top" id="scrollTop" title="Volver arriba">
         <i class="bi bi-arrow-up"></i>
@@ -993,92 +898,12 @@
     </script>
     <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
     <!-- Script personalizado -->
-    <script src="js/main.js"></script>
+    <script src="js/main.js?v=17"></script>
     <!-- Script Terminal Interactiva -->
     <script src="js/terminal.js"></script>
-    <!-- Script Galería Carrusel -->
-    <script>
-        // Datos de la galería
-        const galleryData = [
-            { src: 'assets/galeria/reunion1.jpg', title: 'Sesión de Ideación', desc: 'Equipo generando nuevas ideas para proyectos innovadores.', category: 'equipo' },
-            { src: 'assets/galeria/robotica.png', title: 'Taller de Robótica', desc: 'Desarrollo de sistemas autónomos con Arduino y ESP32.', category: 'proyectos' },
-            { src: 'assets/galeria/impresion3d.png', title: 'Laboratorio 3D', desc: 'Fabricación aditiva de piezas mecánicas complejas.', category: 'proyectos' },
-            { src: 'assets/galeria/software.png', title: 'Desarrollo de Software', desc: 'Creación de aplicaciones y algoritmos innovadores.', category: 'proyectos' }
-        ];
+    <!-- Galería circular -->
+    <script src="js/gallery.js?v=17"></script>
 
-        let currentSlide = 0;
-        let filteredData = [...galleryData];
-
-        // Inicializar galería
-        document.addEventListener('DOMContentLoaded', function() {
-            renderThumbs();
-            renderDots();
-        });
-
-        // Renderizar thumbnails
-        function renderThumbs() {
-            const container = document.getElementById('thumbsContainer');
-            container.innerHTML = filteredData.map((item, index) => `
-                <div class="gallery-thumb ${index === currentSlide ? 'active' : ''}" onclick="goToSlide(${index})">
-                    <img src="${item.src}" alt="${item.title}">
-                </div>
-            `).join('');
-        }
-
-        // Renderizar dots
-        function renderDots() {
-            const container = document.getElementById('dotsContainer');
-            container.innerHTML = filteredData.map((item, index) => `
-                <div class="gallery-dot ${index === currentSlide ? 'active' : ''}" onclick="goToSlide(${index})"></div>
-            `).join('');
-        }
-
-        // Cambiar slide
-        function changeSlide(direction) {
-            currentSlide += direction;
-            if (currentSlide < 0) currentSlide = filteredData.length - 1;
-            if (currentSlide >= filteredData.length) currentSlide = 0;
-            updateMainImage();
-        }
-
-        // Ir a slide específico
-        function goToSlide(index) {
-            currentSlide = index;
-            updateMainImage();
-        }
-
-        // Actualizar imagen principal
-        function updateMainImage() {
-            if (filteredData.length === 0) return;
-            
-            const item = filteredData[currentSlide];
-            document.getElementById('mainImage').src = item.src;
-            document.getElementById('mainImageTitle').textContent = item.title;
-            document.getElementById('mainImageDesc').textContent = item.desc;
-            
-            // Actualizar thumbs y dots activos
-            renderThumbs();
-            renderDots();
-        }
-
-        // Filtrar por categoría
-        function filterGallery(category, btn) {
-            // Actualizar botones activos
-            document.querySelectorAll('.gallery-category-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            
-            // Filtrar datos
-            if (category === 'all') {
-                filteredData = [...galleryData];
-            } else {
-                filteredData = galleryData.filter(item => item.category === category);
-            }
-            
-            // Resetear índice
-            currentSlide = 0;
-            updateMainImage();
-        }
-    </script>
 </body>
 
 </html>
