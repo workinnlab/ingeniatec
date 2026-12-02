@@ -63,7 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (fileName === 'areas.txt') {
                     output = `<span class="terminal-text">[</span><span class="text-gradient">Impresión 3D</span><span class="terminal-text">,</span><span class="text-gradient">Electrónica</span><span class="terminal-text">,</span><span class="text-gradient">Robótica</span><span class="terminal-text">,</span><span class="text-gradient">Software</span><span class="terminal-text">]</span>`;
                 } else if (cmdParts[1] === 'secreto.txt') {
-                    output = `cat: secreto.txt: <span style="color: #ff5f57;">Permiso denegado. Nivel de seguridad 5 requerido.</span>`;
+                    output = `cat: secreto.txt: <span style="color: #9ba2ad;">Permiso denegado. Nivel de seguridad 5 requerido.</span>`;
                 } else if (!cmdParts[1]) {
                     output = `cat: falta nombre del archivo. Intenta: cat areas.txt`;
                 } else {
@@ -99,7 +99,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 break;
 
             case 'sudo':
-                output = `[sudo] password for guest: <br><span style="color: #ff5f57;">Acceso denegado. Este incidente será reportado al Administrador del Semillero.</span>`;
+                output = `[sudo] password for guest: <br><span style="color: #9ba2ad;">Acceso denegado. Este incidente será reportado al Administrador del Semillero.</span>`;
                 break;
 
             case 'ping':
@@ -121,7 +121,7 @@ Estadísticas de ping:<br>
                 break;
 
             case 'matrix':
-                output = `<span style="color: #28c840;">Wake up, Neo...<br>The Matrix has you...<br>Follow the white rabbit.</span>`;
+                output = `<span style="color: #f2f3f5;">Wake up, Neo...<br>The Matrix has you...<br>Follow the white rabbit.</span>`;
                 break;
 
             case 'neofetch':
@@ -135,7 +135,7 @@ Estadísticas de ping:<br>
 
             case 'rm':
                 if (command.includes('-rf /')) {
-                    output = `<span style="color: #ff5f57;">¡Whoa, detente ahí! Casi borras todo el servidor del WorkInnLab. Menos mal que le pusimos protección contra novatos. 😅</span>`;
+                    output = `<span style="color: #9ba2ad;">¡Whoa, detente ahí! Casi borras todo el servidor del WorkInnLab. Menos mal que le pusimos protección contra novatos. 😅</span>`;
                 } else {
                     output = `rm: falta operando`;
                 }
@@ -151,12 +151,12 @@ Estadísticas de ping:<br>
 
             case 'coffee':
             case 'brew':
-                output = `<span style="color: #febc2e;">Error 418: I'm a teapot (Soy una tetera). Pero te sugiero ir por un buen café a la cafetería para seguir investigando y programando. ☕</span>`;
+                output = `<span style="color: #c2c7cf;">Error 418: I'm a teapot (Soy una tetera). Pero te sugiero ir por un buen café a la cafetería para seguir investigando y programando. ☕</span>`;
                 break;
 
             case 'print':
                 if (cmdParts[1] === '3d') {
-                    output = `Cargando archivo STL...<br>Calentando extrusor a 210°C...<br>Imprimiendo: [=========&gt; ] 90%...<br><span style="color: #ff5f57;">¡Error! Falta filamento PLA. Contacte al equipo del WorkInnLab.</span>`;
+                    output = `Cargando archivo STL...<br>Calentando extrusor a 210°C...<br>Imprimiendo: [=========&gt; ] 90%...<br><span style="color: #9ba2ad;">¡Error! Falta filamento PLA. Contacte al equipo del WorkInnLab.</span>`;
                 } else {
                     output = `Imprimiendo nada. Intenta 'print 3d'.`;
                 }
@@ -168,7 +168,7 @@ Estadísticas de ping:<br>
 
             case 'git':
                 if (command.includes('push --force')) {
-                    output = `<span style="color: #ff5f57;">¿Estás seguro de querer sobrescribir el trabajo de todo el equipo de Software? Esperemos que tengas un buen sistema de backups...</span>`;
+                    output = `<span style="color: #9ba2ad;">¿Estás seguro de querer sobrescribir el trabajo de todo el equipo de Software? Esperemos que tengas un buen sistema de backups...</span>`;
                 } else if (command.includes('commit') || command.includes('push')) {
                     output = `[main xyz123] Cambios subidos existosamente a la nube.`;
                 } else {
@@ -212,7 +212,7 @@ Para unirte a INGENIATEC, completa el formulario de inscripción en el siguiente
 &nbsp;&nbsp;"role": "Root / Mentor Strategist",<br>
 &nbsp;&nbsp;"engineers": ["Software Division - IngeniaTEC"],<br>
 &nbsp;&nbsp;"mission": "Innovación Tecnológica Inmersiva",<br>
-&nbsp;&nbsp;"status": <span style="color: #28c840;">"ONLINE / HACKEANDO EL FUTURO..."</span>,<br>
+&nbsp;&nbsp;"status": <span style="color: #f2f3f5;">"ONLINE / HACKEANDO EL FUTURO..."</span>,<br>
 &nbsp;&nbsp;"fun_fact": "Nuestros robots sueñan en binario y desayunan filamento de impresora 3D."<br>
 } <br>
 <span style="color: var(--accent-pink)">(Si ves esto, estás invitado a hackear el futuro con nosotros en el WorkInnLab)</span>`;
@@ -273,14 +273,14 @@ added 1 package, and audited 2 packages in 3.12s<br>
             case '1337':
                 const isLeet = document.body.classList.toggle('leet-mode');
                 if (isLeet) {
-                    output = `<span style="color: #28c840;">L337 M0D3 4C71V473D... [0x1337]</span>`;
+                    output = `<span style="color: #f2f3f5;">L337 M0D3 4C71V473D... [0x1337]</span>`;
                 } else {
                     output = `Retornando a la normalidad... Sistema estable.`;
                 }
                 break;
 
             case 'vim':
-                output = `<span style="color: #ff5f57;">¿Atrapado en Vim?</span><br>
+                output = `<span style="color: #9ba2ad;">¿Atrapado en Vim?</span><br>
 Escribe <span class="text-gradient-primary">:q</span> para salir... o mejor aún, únete al semillero y te enseñaremos cómo domesticar este editor.`;
                 break;
 

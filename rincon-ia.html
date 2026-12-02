@@ -31,7 +31,7 @@
     <meta name="twitter:image" content="https://workinnlab.github.io/ingeniatec/assets/logotipos/OG_ingeniatec.jpg">
     
     <!-- Favicon -->
-    <link rel="icon" type="image/jpeg" href="assets/logotipos/OG_ingeniatec.jpg">
+    <link rel="icon" type="image/svg+xml" href="assets/logotipos/path302.svg">
     <link rel="apple-touch-icon" href="assets/logotipos/OG_ingeniatec.jpg">
     
     <!-- Schema.org JSON-LD -->
@@ -59,9 +59,9 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Bootstrap Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
-    <!-- Google Fonts - Orbitron para títulos futuristas -->
+    <!-- Google Fonts - Archivo para títulos futuristas -->
     <link
-        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Rajdhani:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Public+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
         rel="stylesheet">
     <!-- Estilos personalizados -->
     <link rel="stylesheet" href="css/styles.css?v=17">
@@ -77,12 +77,12 @@
         .accordion-button:not(.collapsed) {
             background-color: var(--primary-glow) !important;
             color: var(--text-primary) !important;
-            box-shadow: inset 0 -1px 0 rgba(0,0,0,.125);
+            box-shadow: inset 0 -1px 0 rgba(29, 31, 34, .125);
         }
         
         .accordion-button:focus {
             border-color: var(--primary) !important;
-            box-shadow: 0 0 0 0.25rem rgba(92, 124, 250, 0.25) !important;
+            box-shadow: 0 0 0 0.25rem rgba(255, 255, 255, 0.25) !important;
         }
         
         .accordion-button:hover {
@@ -99,7 +99,7 @@
             background-color: var(--bg-tertiary) !important;
             border: 1px solid var(--border-color) !important;
             margin-bottom: 0.5rem !important;
-            border-radius: 8px !important;
+            border-radius: 4px !important;
         }
         
         .accordion-item:last-of-type {
@@ -117,15 +117,15 @@
         
         /* Badge colors to match theme */
         .badge.bg-success {
-            background-color: #28c840 !important;
+            background-color: #f2f3f5 !important;
         }
         
         .badge.bg-info {
-            background-color: #22d3ee !important;
+            background-color: #c2c7cf !important;
         }
         
         .badge.bg-warning {
-            background-color: #febc2e !important;
+            background-color: #c2c7cf !important;
         }
         
         .badge.bg-secondary {
@@ -134,9 +134,9 @@
 
         /* Code blocks styling */
         .code-block {
-            background-color: #1a1a25;
+            background-color: #2e3237;
             border: 1px solid var(--border-color);
-            border-radius: 8px;
+            border-radius: 4px;
             padding: 1rem;
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.85rem;
@@ -145,7 +145,7 @@
         }
 
         .code-block code {
-            color: #22d3ee;
+            color: #c2c7cf;
         }
 
         .doc-link {
@@ -163,15 +163,15 @@
         }
 
         .warning-box {
-            background-color: rgba(254, 188, 46, 0.1);
-            border: 1px solid rgba(254, 188, 46, 0.3);
-            border-radius: 8px;
+            background-color: rgba(194, 199, 207, 0.1);
+            border: 1px solid rgba(194, 199, 207, 0.3);
+            border-radius: 4px;
             padding: 1rem;
             margin-top: 1rem;
         }
 
         .warning-box h6 {
-            color: #febc2e;
+            color: #c2c7cf;
             margin-bottom: 0.5rem;
         }
 
@@ -233,14 +233,14 @@
             color: var(--text-primary);
             padding: 0.5rem 1rem;
             padding-left: 2.5rem;
-            border-radius: 8px;
+            border-radius: 4px;
             width: 100%;
-            font-family: 'Rajdhani', sans-serif;
+            font-family: 'Public Sans', sans-serif;
         }
         .header-search input:focus {
             outline: none;
             border-color: var(--primary);
-            box-shadow: 0 0 0 2px rgba(92, 124, 250, 0.2);
+            box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2);
         }
         .header-search .search-icon {
             position: absolute;
@@ -269,7 +269,7 @@
             padding: 2rem 0;
         }
         .header-hero h1 {
-            font-family: 'Orbitron', sans-serif;
+            font-family: 'Archivo', sans-serif;
             font-size: 2.5rem;
             font-weight: 700;
             margin-bottom: 0.5rem;
@@ -288,7 +288,7 @@
             right: 0;
             background: var(--bg-secondary);
             border: 1px solid var(--border-color);
-            border-radius: 8px;
+            border-radius: 4px;
             margin-top: 0.5rem;
             max-height: 300px;
             overflow-y: auto;
@@ -351,9 +351,11 @@
             text-decoration: underline;
         }
     </style>
+    <link rel="stylesheet" href="css/informe-theme.css?v=6">
 </head>
 
-<body>
+<body class="page-ai">
+    <canvas class="site-particles" id="siteParticles" aria-hidden="true"></canvas>
     <!-- Header -->
     <div class="site-header">
         <div class="container-fluid px-4">
@@ -1378,6 +1380,7 @@ opencode agent create<br><br>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <!-- Script personalizado -->
     <script src="js/main.js?v=17"></script>
+    <script src="js/site-particles.js"></script>
     <!-- Script para navegación por secciones -->
     <script>
         // Función para mostrar una sección específica

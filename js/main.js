@@ -71,37 +71,44 @@ function initScrollEffects() {
 // ========================================
 function initCounter() {
     const counters = document.querySelectorAll('.count');
-    const speed = 200; // Velocidad de animación
+    if (!counters.length) return;
 
-    const observerOptions = {
-        threshold: 0.5,
-        rootMargin: '0px'
-    };
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion || !('IntersectionObserver' in window)) return;
 
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 const counter = entry.target;
-                const target = +counter.getAttribute('data-target');
-                const increment = target / speed;
+                const target = Number(counter.dataset.target);
+                if (!Number.isFinite(target) || target < 0) return;
+                const duration = 1500;
+                let startTime;
 
-                const updateCount = () => {
-                    const count = +counter.innerText;
-                    if (count < target) {
-                        counter.innerText = Math.ceil(count + increment);
-                        setTimeout(updateCount, 10);
+                const updateCount = (now) => {
+                    if (startTime === undefined) startTime = now;
+                    const progress = Math.min((now - startTime) / duration, 1);
+                    const eased = 1 - Math.pow(1 - progress, 3);
+                    counter.textContent = String(Math.floor(target * eased));
+                    if (progress < 1) {
+                        requestAnimationFrame(updateCount);
                     } else {
-                        counter.innerText = target;
+                        counter.textContent = String(target);
                     }
                 };
 
-                updateCount();
+                requestAnimationFrame(updateCount);
                 observer.unobserve(counter);
             }
         });
-    }, observerOptions);
+    }, { threshold: 0.25 });
 
-    counters.forEach(counter => observer.observe(counter));
+    counters.forEach(counter => {
+        if (Number.isFinite(Number(counter.dataset.target))) {
+            counter.textContent = '0';
+            observer.observe(counter);
+        }
+    });
 }
 
 // ========================================
@@ -139,19 +146,18 @@ function showNotification(message, type = 'info') {
         top: '100px',
         right: '20px',
         padding: '1rem 1.5rem',
-        background: type === 'success' ? 'linear-gradient(135deg, #198754, #20c997)' :
-            type === 'error' ? 'linear-gradient(135deg, #dc3545, #ff6b6b)' :
-                'linear-gradient(135deg, #0d6efd, #0dcaf0)',
-        color: 'white',
-        borderRadius: '12px',
-        boxShadow: '0 10px 30px rgba(0, 0, 0, 0.3)',
+        background: '#2e3237',
+        color: '#f2f3f5',
+        border: '1px solid #5b626c',
+        borderRadius: '4px',
+        boxShadow: '0 10px 30px rgba(29, 31, 34, 0.3)',
         display: 'flex',
         alignItems: 'center',
         gap: '0.75rem',
         zIndex: '9999',
         animation: 'slideInRight 0.3s ease',
         maxWidth: '400px',
-        fontFamily: "'Rajdhani', sans-serif",
+        fontFamily: "'Public Sans', sans-serif",
         fontWeight: '600'
     });
 
@@ -315,9 +321,9 @@ console.log(`
 Visita: workinnlab.americana.edu.co
 
 `,
-    'font-size: 20px; font-weight: bold; color: #0d6efd;',
+    'font-size: 20px; font-weight: bold; color: #ffffff;',
     'font-size: 12px; color: #6c757d;',
-    'font-size: 14px; color: #00d4ff;'
+    'font-size: 14px; color: #c2c7cf;'
 );
 
 // ========================================

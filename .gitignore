@@ -1,6 +1,9 @@
-# Archivos temporales
+# Archivos temporales y copias de respaldo
 *.tmp
 *.log
+*.bak
+*.backup
+*.orig
 
 # Editor
 .vscode/
@@ -13,19 +16,33 @@
 .DS_Store
 Thumbs.db
 
-# Node modules (si se usa npm en el futuro)
-node_modules/
+# Herramientas locales del entorno
+.freebuff/
+.agents/
+.codex/
+.aws/
 
-# Python
+# Node y artefactos de compilación
+node_modules/
+dist/
+build/
+.vite/
+coverage/
+
+# Python y cachés de análisis
 __pycache__/
-*.pyc
-*.pyo
-*.pyd
+*.py[cod]
 .Python
 env/
 venv/
-.env
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 
-# Backup files
-*.bak
-*.backup
+# Variables locales; conservar plantillas compartibles
+.env
+.env.*
+!.env.example

@@ -45,34 +45,19 @@ INGENIATEC está adscrito a **WorkinnLab**, el laboratorio de innovación de la 
 
 ## 📋 Líneas de Trabajo
 
-Nuestro semillero se desarrolla en cuatro líneas principales de investigación y desarrollo:
+La sección del sitio muestra las **siete áreas que tienen proyectos en el portafolio ejecutado de 2026**. Se tomaron de `fieldLabels` y `initiatives` del informe de emprendimiento 2026–2027:
 
-### 🧊 Impresión 3D
-Prototipado rápido y fabricación aditiva para materializar ideas en objetos tangibles.
-- Modelado 3D CAD
-- Prototipado rápido
-- Diseño de piezas personalizadas
-- Fabricación aditiva FDM
+| Área | Proyectos 2026 |
+| --- | --- |
+| Agrotecnología e IoT | TechCamp; Invernadero inteligente |
+| IA y visión artificial | Patentto; Lengua de señas; SADEV |
+| Software y grafos | VORAEL |
+| XR y patrimonio | Mallorquín |
+| Robótica y fabricación | Mini Spy Car; AVANTE |
+| Movilidad inteligente | Backtrack; Parqueadero inteligente |
+| Sostenibilidad y economía circular | Smartrah (SmartTrash) |
 
-### 🔌 Electrónica
-Desarrollo de circuitos, sistemas embebidos y dispositivos IoT para automatización.
-- Arduino & ESP32
-- Sistemas IoT
-- Sensores y actuadores
-
-### 🤖 Robótica
-Creación de robots autónomos y sistemas mecatrónicos inteligentes.
-- Robótica móvil
-- Automatización industrial
-- IA embebida
-- Sistemas de control
-
-### 💻 Desarrollo de Software
-Creación de aplicaciones con las últimas tecnologías y metodologías ágiles.
-- Aplicaciones Web & Móviles
-- Python
-- desarrollo con IA
-- Metodologías ágiles
+Estas áreas del portafolio 2026 se distinguen de las seis líneas tecnológicas **propuestas** en el plan 2027.
 
 ---
 
@@ -148,9 +133,9 @@ web_semilleros/
 
 1. **Hero Terminal** - Portada inmersiva con terminal de comandos
 2. **Nosotros** - Información del semillero y estadísticas
-3. **Equipo** - Galería de los 13 miembros
-4. **Líneas de Trabajo** - Las 4 áreas de enfoque
-5. **Galería** - Espacio para contenido futuro
+3. **Equipo** - Galería del semillero
+4. **Líneas de Trabajo** - Siete áreas con proyectos del portafolio 2026
+5. **Galería** - Nueve fotografías locales con filtros, recorrido 3D en escritorio, cuadrícula móvil y visor ampliado
 6. **WorkInnLab** - Información del laboratorio
 7. **Contacto** - Formulario y redes sociales
 
