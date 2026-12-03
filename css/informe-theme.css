@@ -49,7 +49,7 @@ body.page-home, body.page-projects, body.page-ai {
     height: 100%;
     pointer-events: none;
 }
-body :is(h1,h2,h3,h4,h5,h6,.section-title,.hero-title,.brand-text,.navbar-brand,.bp-hero h1,.bp-doc-sec-head h2) {
+body :is(h1,h2,h3,h4,h5,h6,.section-title,.hero-title,.brand-text,.navbar-brand,.bp-hero h1) {
     font-family: var(--font-display) !important;
     letter-spacing: -.02em;
     line-height: 1.12;
@@ -61,7 +61,7 @@ body :is(.gradient-text,.text-gradient,.text-gradient-primary,.text-gradient-sec
     -webkit-text-fill-color: currentColor !important;
     text-shadow: none !important;
 }
-body :is(.section-badge,.hero-eyebrow,.gallery-filter,.gallery-card-tag,.ring-card-tag,.team-badge,.bp-code,.bp-tag,.bp-doc-tag,.bp-hero .eyebrow,.terminal-hints,.ring-counter) {
+body :is(.section-badge,.hero-eyebrow,.gallery-filter,.gallery-card-tag,.ring-card-tag,.team-badge,.bp-code,.bp-tag,.bp-hero .eyebrow,.terminal-hints,.ring-counter) {
     font-family: var(--font-mono) !important;
     font-variant-numeric: tabular-nums;
     letter-spacing: .08em;
@@ -340,38 +340,37 @@ body :is(.alert-danger,.alert-success) {
 .page-home .form-floating > label { color: var(--ink-muted) !important; }
 .page-home .form-floating > .form-control:focus { border-color: var(--ink-pure) !important; }
 
-/* Banco: paneles, filtros, documentación y herramientas. */
+/* Banco: paneles y filtros. */
 .page-projects :is(.bp-header,.bp-footer) { background: rgba(29,31,34,.8) !important; border-color: var(--border-hairline) !important; }
 .page-projects .bp-header-nav a { font: 500 .75rem var(--font-mono); letter-spacing: .06em; }
 .page-projects .bp-hero { background: transparent !important; border-bottom: 1px solid var(--border-hairline); }
 .page-projects .bp-hero h1 { font-size: clamp(2.25rem,4.4vw,4.25rem) !important; line-height: 1.04; }
-.page-projects :is(.bp-header-nav .nav-cta,.bp-btn.primary,.bp-tab-btn.active) {
+.page-projects :is(.bp-header-nav .nav-cta,.bp-btn.primary) {
     background: var(--ink-pure) !important;
     color: var(--canvas-graphite) !important;
     border: 1px solid var(--ink-pure) !important;
     border-radius: 2px !important;
     box-shadow: none !important;
 }
-.page-projects :is(.bp-btn,.bp-tab-btn,.bp-close,.bp-toolbar input,.bp-toolbar select,.bp-score-select) {
+.page-projects :is(.bp-btn,.bp-close,.bp-toolbar input,.bp-toolbar select) {
     border-radius: 2px !important;
     box-shadow: none !important;
 }
-.page-projects :is(.bp-btn,.bp-tab-btn,.bp-close) { font-family: var(--font-mono) !important; }
-.page-projects :is(.bp-view-switcher,.bp-tab-btn,.bp-toolbar input,.bp-toolbar select,.bp-score-select) {
+.page-projects :is(.bp-btn,.bp-close) { font-family: var(--font-mono) !important; }
+.page-projects :is(.bp-toolbar input,.bp-toolbar select) {
     background: var(--surface-slate) !important;
     border-color: var(--border-hairline) !important;
     color: var(--ink-secondary) !important;
 }
-.page-projects .bp-tab-btn.active { background: var(--ink-pure) !important; color: var(--canvas-graphite) !important; }
-.page-projects :is(.bp-stat,.bp-trl-map,.bp-card,.bp-doc-sec,.bp-doc-meta-item,.bp-box-card,.bp-flow-step,.bp-annex-sec,.bp-score-total,.bp-chk-item,.bp-detail,.bp-dialog,.bp-empty) {
+.page-projects :is(.bp-stat,.bp-trl-map,.bp-card,.bp-detail,.bp-dialog,.bp-empty) {
     background: var(--surface-slate) !important;
     border: 1px solid var(--border-hairline) !important;
     border-radius: 4px !important;
     box-shadow: none !important;
 }
-.page-projects :is(.bp-card,.bp-stat,.bp-chk-item):hover { border-color: var(--border-strong) !important; }
+.page-projects :is(.bp-card,.bp-stat):hover { border-color: var(--border-strong) !important; }
 .page-projects :is(.bp-card::before,.bp-hero::before) { background: none !important; }
-.page-projects :is(.bp-code,.bp-doc-tag,.bp-flow-step-num,.bp-score-total-val,.bp-stat strong,.bp-doc-sec-head h2,.bp-box-card h4,.bp-annex-sec h3,.bp-tbl th) {
+.page-projects :is(.bp-code,.bp-stat strong) {
     color: var(--ink-pure) !important;
 }
 .page-projects :is(.bp-tag,.bp-trl-badge,.bp-hero .eyebrow) {
@@ -432,7 +431,7 @@ body :is(.alert-danger,.alert-success) {
 /* Marco de evidencia para todas las tarjetas. El overlay de las esquinas
    evita tocar la estructura y los eventos de tarjetas generadas por JS. */
 .page-home :is(.floating-card,.stat-item,.about-visual,.team-card,.feature-item,.contact-item,.contact-form-wrapper,.cta-card,.workinnlab-image,.ring-card,.gallery-card,.gallery-placeholder,.gallery-depth-stage),
-.page-projects :is(.bp-stat,.bp-trl-map,.bp-card,.bp-doc-sec,.bp-doc-meta-item,.bp-box-card,.bp-flow-step,.bp-annex-sec,.bp-score-total,.bp-chk-item,.bp-detail,.bp-empty,.bp-note,.bp-toolbar),
+.page-projects :is(.bp-stat,.bp-trl-map,.bp-card,.bp-detail,.bp-empty,.bp-note,.bp-toolbar),
 .page-ai :is(.card,.accordion-item,.code-block,.warning-box) {
     position: relative;
     border: 1px dashed var(--border-strong) !important;
@@ -440,7 +439,7 @@ body :is(.alert-danger,.alert-success) {
 }
 .page-ai .card.border-0 { border: 1px dashed var(--border-strong) !important; }
 .page-home :is(.floating-card,.stat-item,.about-visual,.team-card,.feature-item,.contact-item,.contact-form-wrapper,.cta-card,.workinnlab-image,.ring-card,.gallery-card,.gallery-placeholder,.gallery-depth-stage)::after,
-.page-projects :is(.bp-stat,.bp-trl-map,.bp-card,.bp-doc-sec,.bp-doc-meta-item,.bp-box-card,.bp-flow-step,.bp-annex-sec,.bp-score-total,.bp-chk-item,.bp-detail,.bp-empty,.bp-note,.bp-toolbar)::after,
+.page-projects :is(.bp-stat,.bp-trl-map,.bp-card,.bp-detail,.bp-empty,.bp-note,.bp-toolbar)::after,
 .page-ai :is(.card,.accordion-item,.code-block,.warning-box)::after {
     content: '';
     position: absolute;
@@ -462,7 +461,7 @@ body :is(.alert-danger,.alert-success) {
     opacity: .75;
 }
 .page-home :is(.team-card,.feature-item,.contact-item,.ring-card,.gallery-card):hover,
-.page-projects :is(.bp-card,.bp-stat,.bp-chk-item):hover,
+.page-projects :is(.bp-card,.bp-stat):hover,
 .page-ai :is(.card,.accordion-item):hover {
     border-color: var(--ink-secondary) !important;
 }
