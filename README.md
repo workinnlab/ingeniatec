@@ -50,7 +50,7 @@ La sección del sitio muestra las **siete áreas que tienen proyectos en el port
 | Área | Proyectos 2026 |
 | --- | --- |
 | Agrotecnología e IoT | TechCamp; Invernadero inteligente |
-| IA y visión artificial | Patentto; Lengua de señas; SADEV |
+| IA y visión artificial | Lengua de señas; SADEV |
 | Software y grafos | VORAEL |
 | XR y patrimonio | Mallorquín |
 | Robótica y fabricación | Mini Spy Car; AVANTE |

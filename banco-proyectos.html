@@ -603,15 +603,15 @@
             <!-- Stats -->
             <section class="bp-stats" aria-label="Resumen del banco">
                 <div class="bp-stat">
-                    <strong>09</strong>
+                    <strong>14</strong>
                     <span>proyectos registrados</span>
                 </div>
                 <div class="bp-stat">
-                    <strong>20</strong>
-                    <span>estudiantes vinculados</span>
+                    <strong>06</strong>
+                    <span>proyectos sin TRL evaluado</span>
                 </div>
                 <div class="bp-stat">
-                    <strong>06</strong>
+                    <strong>10</strong>
                     <span>proyectos con repositorio</span>
                 </div>
                 <div class="bp-stat">
@@ -627,8 +627,8 @@
                         <h3><i class="bi bi-bar-chart-fill me-2"></i>Distribución por madurez</h3>
                         <div class="trl-row">
                             <span class="trl-label">TRL 2</span>
-                            <div class="trl-bar"><span class="trl-bar-fill" style="width:75%"></span></div>
-                            <span class="trl-count">3</span>
+                            <div class="trl-bar"><span class="trl-bar-fill" style="width:50%"></span></div>
+                            <span class="trl-count">2</span>
                         </div>
                         <div class="trl-row">
                             <span class="trl-label">TRL 3</span>
@@ -644,6 +644,11 @@
                             <span class="trl-label">TRL 5</span>
                             <div class="trl-bar"><span class="trl-bar-fill" style="width:25%"></span></div>
                             <span class="trl-count">1</span>
+                        </div>
+                        <div class="trl-row">
+                            <span class="trl-label">Pendiente</span>
+                            <div class="trl-bar"><span class="trl-bar-fill" style="width:100%"></span></div>
+                            <span class="trl-count">6</span>
                         </div>
                     </div>
                 </div>
@@ -674,8 +679,8 @@
                             </div>
                             <div class="col-sm-6">
                                 <div style="padding:0.6rem;background:var(--bg-primary);border-radius:4px;border:1px solid var(--border-color);">
-                                    <span style="color:var(--accent-pink);font-weight:700;font-family:'JetBrains Mono',monospace;font-size:0.82rem;">Corte</span>
-                                    <span style="color:var(--text-muted);font-size:0.82rem;margin-left:6px;">Septiembre de 2026</span>
+                                    <span style="color:var(--accent-pink);font-weight:700;font-family:'JetBrains Mono',monospace;font-size:0.82rem;">Actualización</span>
+                                    <span style="color:var(--text-muted);font-size:0.82rem;margin-left:6px;">Diciembre de 2026</span>
                                 </div>
                             </div>
                         </div>
@@ -701,6 +706,7 @@
                             <option>XR</option>
                             <option>Energía</option>
                             <option>IoT ambiental</option>
+                            <option>Movilidad inteligente</option>
                         </select>
                     </label>
                     <label>
@@ -718,7 +724,7 @@
                 <!-- Results -->
                 <div class="bp-results-head">
                     <h2>Inventario activo</h2>
-                    <span class="count" id="bp-count">9 resultados</span>
+                    <span class="count" id="bp-count">14 resultados</span>
                 </div>
                 <div class="bp-grid" id="bp-grid">
                     <!-- Rendered by JS -->
@@ -1660,27 +1666,17 @@
             {
                 code: 'ING-005', name: 'TechCamp / AgroCaribe AI',
                 formal: 'Sistema inteligente de recomendación de cultivos para la región Caribe',
-                area: 'IA y software', trl: 4, qualifier: '',
+                area: 'IA y software', trl: 4, qualifier: 'v1',
                 status: 'Desarrollo avanzado', conditional: false,
-                summary: 'Integra datos climáticos, satelitales y de suelo para apoyar recomendaciones agrícolas mediante modelos de inteligencia artificial.',
+                summary: 'La versión inicial recomienda cultivos a partir de datos climáticos y de suelo. TechCamp v2 amplía la propuesta con sensores IoT, bitácora sin conexión y decisiones diarias de riego; su TRL aún debe evaluarse.',
                 people: 'Johan Alexander Borrero Mendez · Gerals Johan Sarmiento Vasquez',
                 tech: ['Agrotech', 'Machine learning', 'Datos geoespaciales'],
-                next: 'Reentrenar y contrastar los modelos con datos agrícolas reales y validar con productores.',
+                next: 'Evaluar por separado el TRL de la versión 2 y validar sus recomendaciones de riego con datos de campo.',
                 links: [
                     ['Repositorio GitHub', 'https://github.com/jab16jy/TechCamp'],
+                    ['TechCamp v2', 'https://github.com/jab16jy/techcamp-v2'],
                     ['Ficha RedCOLSI', 'https://docs.google.com/document/d/1H7Xd9yFZXL9uk5fpBA-mp6SpWb_0BafF/edit']
                 ]
-            },
-            {
-                code: 'ING-006', name: 'Patentto',
-                formal: 'Plataforma inteligente para evaluación preliminar de novedad',
-                area: 'IA y software', trl: 2, qualifier: '',
-                status: 'Formulación tecnológica', conditional: false,
-                summary: 'Plataforma web para analizar preliminarmente la novedad de ideas mediante IA y consulta de documentos de patentes.',
-                people: 'Jhonatan Montalvo · Maria Guerra',
-                tech: ['IA', 'Patentes', 'Búsqueda'],
-                next: 'Implementar y demostrar el flujo completo de consulta, análisis y trazabilidad de resultados.',
-                links: [['Ficha RedCOLSI', 'https://docs.google.com/document/d/1Pctbe2xoU_nJDgXnyy9A-YUvE_QKFMKZ/edit']]
             },
             {
                 code: 'ING-007', name: 'Mallorquín XR',
@@ -1688,10 +1684,10 @@
                 area: 'XR', trl: 3, qualifier: '',
                 status: 'Prueba de concepto', conditional: false,
                 summary: 'Entorno inmersivo desarrollado con Godot y OpenXR para Meta Quest 3S a partir de panorámicas adaptadas al formato 360°.',
-                people: 'Ronaldo Herrera',
+                people: 'Luis Barbosa · Steven Maldonado',
                 tech: ['Godot', 'OpenXR', 'Meta Quest'],
-                next: 'Completar un recorrido funcional en el visor y documentar pruebas de inmersión, desempeño y usabilidad.',
-                links: [['Repositorio GitHub', 'https://github.com/RM0135/Recorrido_inmersivo']]
+                next: 'Completar un recorrido funcional en el visor, documentar pruebas de inmersión y confirmar la evidencia de la etapa 2.',
+                links: [['Repositorio etapa 1', 'https://github.com/RM0135/Recorrido_inmersivo']]
             },
             {
                 code: 'ING-008', name: 'VORAEL',
@@ -1750,6 +1746,72 @@
                 tech: ['ESP32', 'MQTT', 'Gestión de residuos'],
                 next: 'Ejecutar un piloto prolongado con residuos reales, calibración, persistencia de datos y múltiples contenedores.',
                 links: [['Repositorio GitHub', 'https://github.com/nutdayana/Smartrah']]
+            },
+            {
+                code: 'ING-013', name: 'Backtrack',
+                formal: 'Propuesta de semáforos inteligentes y cruces accesibles para Barranquilla',
+                area: 'Movilidad inteligente', trl: null, qualifier: '',
+                status: 'TRL pendiente de evaluación', conditional: true,
+                summary: 'Propone ajustar los tiempos semafóricos según el flujo vehicular y priorizar emergencias, transporte masivo y cruces accesibles. El repositorio presenta una landing y una simulación.',
+                people: 'Luis Barbosa · Juan Gómez · Luis Núñez · José Nieto · Melissa Benítez',
+                tech: ['Semáforos inteligentes', 'MQTT', 'Simulación'],
+                next: 'Evaluar la madurez del prototipo y documentar pruebas de la lógica de control.',
+                links: [['Repositorio GitHub', 'https://github.com/epimient/backtrack']]
+            },
+            {
+                code: 'ING-014', name: 'AVANTE',
+                formal: 'Robot seguidor de línea autónomo',
+                area: 'Robótica', trl: null, qualifier: '',
+                status: 'TRL pendiente de evaluación', conditional: true,
+                summary: 'Robot de chasis impreso en 3D que usa un Arduino Nano, ocho sensores y control PD para seguir una trayectoria. El repositorio documenta pruebas cronometradas.',
+                people: 'Melissa Lucia Iriarte Montero · Ivan Andres Coronado Hamburger · Jhonier De Jesus Mariano Escorcia · Juan Jose Barrera Hurtado',
+                tech: ['Arduino Nano', 'Control PD', 'Impresión 3D'],
+                next: 'Evaluar el TRL con las pruebas y evidencias del repositorio.',
+                links: [['Repositorio GitHub', 'https://github.com/MaresJho/SeguidorDeLinea']]
+            },
+            {
+                code: 'ING-015', name: 'Parqueadero inteligente',
+                formal: 'Sistema de parqueadero inteligente con ESP32',
+                area: 'Movilidad inteligente', trl: null, qualifier: '',
+                status: 'TRL pendiente de evaluación', conditional: true,
+                summary: 'Prototipo de estacionamiento con sensores ultrasónicos, barrera accionada por ESP32, comunicación MQTT, simulador y panel web de ocupación.',
+                people: 'Yeimer Ortiz · Sebastian De Luque · Camilo Martinez · Sebastian Martinez · Martin Castro',
+                tech: ['ESP32', 'MQTT', 'Panel web'],
+                next: 'Evaluar el TRL y contrastar las pruebas del simulador con la maqueta física.',
+                links: [['Repositorio GitHub', 'https://github.com/yeimerxx/parqueadero-inteligente-esp32-poo']]
+            },
+            {
+                code: 'ING-016', name: 'Invernadero inteligente',
+                formal: 'VERDE.LAB: telemetría y riego de un mini invernadero',
+                area: 'IoT ambiental', trl: null, qualifier: '',
+                status: 'TRL pendiente de evaluación', conditional: true,
+                summary: 'Mini invernadero con ESP32, sensores de humedad y temperatura, riego por relé, telemetría MQTT y panel web con modo de simulación.',
+                people: 'Juan Esteban Giraldo Suárez · Wainer Alberto Ascencio Torres · Jhonn Andrés Colina Ricardo · Braynner David Rodríguez Obredor · Samuel David Rodríguez Sánchez · Aldimar Andrés Saltarín Arteta · Jorge Isaac Santiago Gutiérrez',
+                tech: ['ESP32', 'MQTT', 'Riego'],
+                next: 'Evaluar el TRL y documentar pruebas integradas de sensores, control y riego.',
+                links: [['Repositorio GitHub', 'https://github.com/jgiraldo08/Invernadero-Inteligente']]
+            },
+            {
+                code: 'ING-017', name: 'Lengua de señas',
+                formal: 'Proyecto de reconocimiento o apoyo para lengua de señas',
+                area: 'IA y software', trl: null, qualifier: '',
+                status: 'Información pendiente', conditional: true,
+                summary: 'Iniciativa de Luis relacionada con lengua de señas. Falta confirmar alcance y repositorio: el enlace aportado no está disponible.',
+                people: 'Luis · apellido pendiente',
+                tech: ['Lengua de señas'],
+                next: 'Confirmar el alcance del proyecto y compartir un enlace de repositorio accesible.',
+                links: []
+            },
+            {
+                code: 'ING-018', name: 'Identificador de rostro',
+                formal: 'Sistema de identificación de rostros',
+                area: 'IA y software', trl: null, qualifier: '',
+                status: 'Información pendiente', conditional: true,
+                summary: 'Proyecto de Luis para identificar rostros. Falta confirmar el alcance técnico y su evidencia digital.',
+                people: 'Luis · apellido pendiente',
+                tech: ['Reconocimiento facial'],
+                next: 'Confirmar el equipo, compartir la evidencia y evaluar la madurez del proyecto.',
+                links: []
             }
         ];
 
@@ -1787,7 +1849,7 @@
                 <article class="bp-card">
                     <div class="bp-card-top">
                         <span class="bp-code">${p.code}</span>
-                        <span class="bp-trl-badge">TRL ${p.trl}${p.qualifier ? ' · ' + p.qualifier : ''}</span>
+                        <span class="bp-trl-badge">${p.trl == null ? 'TRL pendiente' : `TRL ${p.trl}${p.qualifier ? ' · ' + p.qualifier : ''}`}</span>
                     </div>
                     <h3>${p.name}</h3>
                     <p class="desc">${p.summary}</p>
@@ -1815,7 +1877,7 @@
             const p = projects.find(x => x.code === code);
             if (!p) return;
 
-            modalCode.textContent = `${p.code} · TRL ${p.trl}${p.qualifier ? ' ' + p.qualifier : ''}`;
+            modalCode.textContent = `${p.code} · ${p.trl == null ? 'TRL pendiente' : `TRL ${p.trl}${p.qualifier ? ' ' + p.qualifier : ''}`}`;
             modalTitle.textContent = p.name;
             modalBody.innerHTML = `
                 <p>${p.formal}</p>
@@ -1848,7 +1910,7 @@
                         </a>`).join('')}</div>`
                     : `<div class="bp-note">
                         <i class="bi bi-info-circle me-2"></i>
-                        Este proyecto todavía no tiene repositorio o expediente digital enlazado.
+                        Este proyecto todavía no tiene un repositorio o expediente digital verificable enlazado.
                     </div>`
                 }
             `;
