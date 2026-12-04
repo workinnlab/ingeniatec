@@ -70,8 +70,8 @@
         href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Public+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
         rel="stylesheet">
     <!-- Estilos personalizados -->
-    <link rel="stylesheet" href="css/styles.css?v=19">
-    <link rel="stylesheet" href="css/informe-theme.css?v=6">
+    <link rel="stylesheet" href="css/styles.css?v=21">
+    <link rel="stylesheet" href="css/informe-theme.css?v=7">
 </head>
 
 <body class="page-home">
@@ -140,7 +140,7 @@
     </div>
 
     <!-- Terminal Inmersiva Full-Screen -->
-    <section id="inicio" class="hero-section immersive-terminal-hero">
+    <section id="inicio" class="hero-section immersive-terminal-hero" data-terminal-state="normal">
 
         <canvas class="hero-orbital" id="heroOrbital" role="img"
             aria-label="Sistema orbital de IngeniaTEC con capacidades de impresión 3D, electrónica, robótica y software"></canvas>
@@ -189,15 +189,23 @@
                 </div>
             </div>
 
+            <div class="terminal-max-backdrop" data-terminal-backdrop aria-hidden="true"></div>
+
             <div class="terminal-container immersive-container hero-terminal">
-            <div class="terminal-window immersive-window">
+            <div class="terminal-window immersive-window" id="hero-terminal-window" tabindex="-1">
                 <!-- Cabecera Terminal con Logo -->
-                <div class="terminal-header immersive-header">
-                    <div class="terminal-buttons">
-                        <span class="terminal-btn terminal-btn-close"></span>
-                        <span class="terminal-btn terminal-btn-minimize"></span>
-                        <span class="terminal-btn terminal-btn-maximize"></span>
+                <div class="terminal-header immersive-header" data-terminal-drag-handle>
+                    <div class="terminal-buttons" role="group" aria-label="Controles de la terminal">
+                        <button type="button" class="terminal-btn terminal-btn-close" data-terminal-action="hide"
+                            aria-label="Ocultar terminal" title="Ocultar terminal"></button>
+                        <button type="button" class="terminal-btn terminal-btn-minimize" data-terminal-action="minimize"
+                            aria-label="Minimizar terminal" aria-controls="hero-terminal-window"
+                            aria-expanded="true" title="Minimizar terminal"></button>
+                        <button type="button" class="terminal-btn terminal-btn-maximize" data-terminal-action="maximize"
+                            aria-label="Maximizar terminal" title="Maximizar terminal"></button>
                     </div>
+
+                    <span class="terminal-mini-hint" aria-hidden="true">Arrastra · abre</span>
 
                     <div class="terminal-header-right">
                         <img src="assets/logotipos/logo_ingeniatec_hor.svg" alt="Semillero Logo"
@@ -261,6 +269,14 @@
                 </div>
             </div>
         </div>
+
+        <button type="button" class="terminal-restore-chip" data-terminal-action="restore"
+            aria-controls="hero-terminal-window" aria-label="Abrir terminal" hidden>
+            <i class="bi bi-terminal" aria-hidden="true"></i>
+            <span>terminal</span>
+        </button>
+
+        <p class="visually-hidden" id="terminal-status" aria-live="polite"></p>
 
         <!-- Scroll Indicator -->
         <a href="#nosotros" class="scroll-indicator-ghostty" aria-label="Bajar a la siguiente sección">
@@ -339,7 +355,15 @@
                 <div class="col-lg-3 col-md-4 col-6">
                     <article class="team-card team-card--lead">
                         <div class="team-image">
-                            <img src="assets/team/emanuel.jpg" alt="Ing. Emanuel Gutierrez, Coordinador" loading="lazy">
+                            <picture>
+                                <source type="image/webp"
+                                    srcset="assets/team/emanuel-400.webp 400w, assets/team/emanuel-640.webp 640w, assets/team/emanuel-800.webp 800w"
+                                    sizes="(max-width: 767px) 45vw, 300px">
+                                <img src="assets/team/emanuel-640.jpg"
+                                    srcset="assets/team/emanuel-400.jpg 400w, assets/team/emanuel-640.jpg 640w, assets/team/emanuel-800.jpg 800w"
+                                    sizes="(max-width: 767px) 45vw, 300px" alt="Ing. Emanuel Gutierrez, Coordinador"
+                                    loading="lazy" decoding="async" width="640" height="640">
+                            </picture>
                             <div class="team-overlay">
                                 <div class="team-social"><a href="https://www.linkedin.com/in/emanuel-elias-gutierrez-paez-1b4a411a9" aria-label="LinkedIn de Ing. Emanuel Gutierrez" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i></a>
                                 <a href="mailto:emanuelgutierrez@americana.edu.co" aria-label="Correo de Ing. Emanuel Gutierrez"><i class="bi bi-envelope"></i></a></div>
@@ -355,7 +379,15 @@
                 <div class="col-lg-3 col-md-4 col-6">
                     <article class="team-card team-card--lead">
                         <div class="team-image">
-                            <img src="assets/team/eduardo.jpg" alt="Ing. Eduardo Pimienta, Coordinador" loading="lazy">
+                            <picture>
+                                <source type="image/webp"
+                                    srcset="assets/team/eduardo-400.webp 400w, assets/team/eduardo-640.webp 640w, assets/team/eduardo-800.webp 800w"
+                                    sizes="(max-width: 767px) 45vw, 300px">
+                                <img src="assets/team/eduardo-640.jpg"
+                                    srcset="assets/team/eduardo-400.jpg 400w, assets/team/eduardo-640.jpg 640w, assets/team/eduardo-800.jpg 800w"
+                                    sizes="(max-width: 767px) 45vw, 300px" alt="Ing. Eduardo Pimienta, Coordinador"
+                                    loading="lazy" decoding="async" width="640" height="640">
+                            </picture>
                             <div class="team-overlay">
                                 <div class="team-social"><a href="https://www.linkedin.com/in/eduardo-pimienta-11494351/" aria-label="LinkedIn de Ing. Eduardo Pimienta" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i></a>
                                 <a href="https://github.com/epimient" aria-label="GitHub de Ing. Eduardo Pimienta" target="_blank" rel="noopener"><i class="bi bi-github"></i></a>
@@ -372,7 +404,15 @@
                 <div class="col-lg-3 col-md-4 col-6">
                     <article class="team-card">
                         <div class="team-image">
-                            <img src="assets/team/melissa.jpg" alt="Melissa Iriarte, Líder de Semillero" loading="lazy">
+                            <picture>
+                                <source type="image/webp"
+                                    srcset="assets/team/melissa-400.webp 400w, assets/team/melissa-640.webp 640w, assets/team/melissa-800.webp 800w"
+                                    sizes="(max-width: 767px) 45vw, 300px">
+                                <img src="assets/team/melissa-640.jpg"
+                                    srcset="assets/team/melissa-400.jpg 400w, assets/team/melissa-640.jpg 640w, assets/team/melissa-800.jpg 800w"
+                                    sizes="(max-width: 767px) 45vw, 300px" alt="Melissa Iriarte, Líder de Semillero"
+                                    loading="lazy" decoding="async" width="640" height="640">
+                            </picture>
                             <div class="team-overlay">
                                 <div class="team-social"><a href="https://www.linkedin.com/in/meliriarte" aria-label="LinkedIn de Melissa Iriarte" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i></a>
                                 <a href="https://github.com/Meliriarte" aria-label="GitHub de Melissa Iriarte" target="_blank" rel="noopener"><i class="bi bi-github"></i></a>
@@ -388,7 +428,15 @@
                 <div class="col-lg-3 col-md-4 col-6">
                     <article class="team-card">
                         <div class="team-image">
-                            <img src="assets/team/gerals.jpg" alt="Gerals Sarmiento, Desarrollador" loading="lazy">
+                            <picture>
+                                <source type="image/webp"
+                                    srcset="assets/team/gerals-400.webp 400w, assets/team/gerals-640.webp 640w, assets/team/gerals-800.webp 800w"
+                                    sizes="(max-width: 767px) 45vw, 300px">
+                                <img src="assets/team/gerals-640.jpg"
+                                    srcset="assets/team/gerals-400.jpg 400w, assets/team/gerals-640.jpg 640w, assets/team/gerals-800.jpg 800w"
+                                    sizes="(max-width: 767px) 45vw, 300px" alt="Gerals Sarmiento, Desarrollador"
+                                    loading="lazy" decoding="async" width="640" height="640">
+                            </picture>
                             <div class="team-overlay">
                                 <div class="team-social"><a href="https://www.linkedin.com/in/gerals-sarmiento-930868355?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" aria-label="LinkedIn de Gerals Sarmiento" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i></a>
                                 <a href="https://github.com/lkennenl" aria-label="GitHub de Gerals Sarmiento" target="_blank" rel="noopener"><i class="bi bi-github"></i></a>
@@ -404,7 +452,15 @@
                 <div class="col-lg-3 col-md-4 col-6">
                     <article class="team-card">
                         <div class="team-image">
-                            <img src="assets/team/luis.jpg" alt="Luis Barbosa, Desarrollador" loading="lazy">
+                            <picture>
+                                <source type="image/webp"
+                                    srcset="assets/team/luis-400.webp 400w, assets/team/luis-640.webp 640w, assets/team/luis-800.webp 800w"
+                                    sizes="(max-width: 767px) 45vw, 300px">
+                                <img src="assets/team/luis-640.jpg"
+                                    srcset="assets/team/luis-400.jpg 400w, assets/team/luis-640.jpg 640w, assets/team/luis-800.jpg 800w"
+                                    sizes="(max-width: 767px) 45vw, 300px" alt="Luis Barbosa, Desarrollador"
+                                    loading="lazy" decoding="async" width="640" height="640">
+                            </picture>
                             <div class="team-overlay">
                                 <div class="team-social"><a href="https://www.linkedin.com/in/luis-camilo-barbosa-lopez-05123531b?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" aria-label="LinkedIn de Luis Barbosa" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i></a>
                                 <a href="https://github.com/Enryuuh" aria-label="GitHub de Luis Barbosa" target="_blank" rel="noopener"><i class="bi bi-github"></i></a>
@@ -420,7 +476,15 @@
                 <div class="col-lg-3 col-md-4 col-6">
                     <article class="team-card">
                         <div class="team-image">
-                            <img src="assets/team/johan.jpg" alt="Johan Borrero, Desarrollador" loading="lazy">
+                            <picture>
+                                <source type="image/webp"
+                                    srcset="assets/team/johan-400.webp 400w, assets/team/johan-640.webp 640w, assets/team/johan-800.webp 800w"
+                                    sizes="(max-width: 767px) 45vw, 300px">
+                                <img src="assets/team/johan-640.jpg"
+                                    srcset="assets/team/johan-400.jpg 400w, assets/team/johan-640.jpg 640w, assets/team/johan-800.jpg 800w"
+                                    sizes="(max-width: 767px) 45vw, 300px" alt="Johan Borrero, Desarrollador"
+                                    loading="lazy" decoding="async" width="640" height="640">
+                            </picture>
                             <div class="team-overlay">
                                 <div class="team-social"><a href="https://www.linkedin.com/in/johan-borrero-6342173ba?utm_source=share&amp;utm_campaign=share_via&amp;utm_content=profile&amp;utm_medium=android_app" aria-label="LinkedIn de Johan Borrero" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i></a>
                                 <a href="https://github.com/jab16jy" aria-label="GitHub de Johan Borrero" target="_blank" rel="noopener"><i class="bi bi-github"></i></a>
@@ -436,7 +500,15 @@
                 <div class="col-lg-3 col-md-4 col-6">
                     <article class="team-card">
                         <div class="team-image">
-                            <img src="assets/team/fredi.jpg" alt="Fredi Diaz, Desarrollador" loading="lazy">
+                            <picture>
+                                <source type="image/webp"
+                                    srcset="assets/team/fredi-400.webp 400w, assets/team/fredi-640.webp 640w, assets/team/fredi-800.webp 800w"
+                                    sizes="(max-width: 767px) 45vw, 300px">
+                                <img src="assets/team/fredi-640.jpg"
+                                    srcset="assets/team/fredi-400.jpg 400w, assets/team/fredi-640.jpg 640w, assets/team/fredi-800.jpg 800w"
+                                    sizes="(max-width: 767px) 45vw, 300px" alt="Fredi Diaz, Desarrollador"
+                                    loading="lazy" decoding="async" width="640" height="640">
+                            </picture>
                             <div class="team-overlay">
                                 <div class="team-social"><a href="https://www.linkedin.com/in/fredi-díaz-cardona-a98177373" aria-label="LinkedIn de Fredi Diaz" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i></a>
                                 <a href="https://github.com/fredidiaz17" aria-label="GitHub de Fredi Diaz" target="_blank" rel="noopener"><i class="bi bi-github"></i></a>
@@ -452,7 +524,15 @@
                 <div class="col-lg-3 col-md-4 col-6">
                     <article class="team-card">
                         <div class="team-image">
-                            <img src="assets/team/daniela.jpg" alt="Daniela Meriño, Robótica" loading="lazy">
+                            <picture>
+                                <source type="image/webp"
+                                    srcset="assets/team/daniela-400.webp 400w, assets/team/daniela-640.webp 640w, assets/team/daniela-800.webp 800w"
+                                    sizes="(max-width: 767px) 45vw, 300px">
+                                <img src="assets/team/daniela-640.jpg"
+                                    srcset="assets/team/daniela-400.jpg 400w, assets/team/daniela-640.jpg 640w, assets/team/daniela-800.jpg 800w"
+                                    sizes="(max-width: 767px) 45vw, 300px" alt="Daniela Meriño, Robótica"
+                                    loading="lazy" decoding="async" width="640" height="640">
+                            </picture>
                             <div class="team-overlay">
                                 <div class="team-social"><a href="https://www.linkedin.com/in/daniela-undefined-53756a285/" aria-label="LinkedIn de Daniela Meriño" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i></a>
                                 <a href="https://github.com/danmei14" aria-label="GitHub de Daniela Meriño" target="_blank" rel="noopener"><i class="bi bi-github"></i></a>
@@ -735,11 +815,11 @@
                         <div class="contact-social mt-4">
                             <h4 class="mb-3">Síguenos</h4>
                             <div class="social-links">
-                                <a href="#" class="social-link"><i class="bi bi-facebook"></i></a>
-                                <a href="#" class="social-link"><i class="bi bi-instagram"></i></a>
-                                <a href="#" class="social-link"><i class="bi bi-twitter-x"></i></a>
-                                <a href="#" class="social-link"><i class="bi bi-linkedin"></i></a>
-                                <a href="#" class="social-link"><i class="bi bi-youtube"></i></a>
+                                <a href="#" class="social-link" aria-label="Facebook de INGENIATEC"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+                                <a href="#" class="social-link" aria-label="Instagram de INGENIATEC"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+                                <a href="#" class="social-link" aria-label="X (Twitter) de INGENIATEC"><i class="bi bi-twitter-x" aria-hidden="true"></i></a>
+                                <a href="#" class="social-link" aria-label="LinkedIn de INGENIATEC"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
+                                <a href="#" class="social-link" aria-label="YouTube de INGENIATEC"><i class="bi bi-youtube" aria-hidden="true"></i></a>
                             </div>
                         </div>
                     </div>
@@ -890,7 +970,8 @@
     <script src="js/main.js?v=17"></script>
     <!-- Script Terminal Interactiva -->
     <script src="js/terminal.js"></script>
-    <script src="js/orbital-hero.js"></script>
+    <script src="js/hero-terminal-dock.js?v=1"></script>
+    <script src="js/orbital-hero.js?v=1"></script>
     <script src="js/site-particles.js"></script>
     <!-- Galería fotográfica en profundidad -->
     <script src="js/gallery.js?v=19"></script>

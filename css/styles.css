@@ -336,31 +336,60 @@ a {
 
 .terminal-buttons {
     display: flex;
-    gap: 10px;
+    gap: 0;
 }
 
+/* La caja de click mide 24px (mínimo táctil); el punto visible sigue en 14px. */
 .terminal-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    transition: opacity 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.terminal-btn::before {
+    content: '';
     width: 14px;
     height: 14px;
     border-radius: 50%;
-    cursor: pointer;
-    transition: opacity 0.2s;
+    background: var(--terminal-dot, #c2c7cf);
 }
 
 .terminal-btn:hover {
-    opacity: 0.8;
+    opacity: 0.85;
+    transform: scale(1.08);
+}
+
+.terminal-btn:active {
+    transform: scale(0.94);
+}
+
+.terminal-btn:focus-visible {
+    outline: 2px solid #f2f3f5;
+    outline-offset: 3px;
 }
 
 .terminal-btn-close {
-    background: #9ba2ad;
+    --terminal-dot: #9ba2ad;
 }
 
 .terminal-btn-minimize {
-    background: #c2c7cf;
+    --terminal-dot: #c2c7cf;
 }
 
 .terminal-btn-maximize {
-    background: #f2f3f5;
+    --terminal-dot: #f2f3f5;
 }
 
 .terminal-title {
@@ -1367,6 +1396,10 @@ section {
     overflow: hidden;
 }
 
+.team-image picture {
+    display: contents;
+}
+
 .team-image img {
     width: 100%;
     height: 100%;
@@ -2097,6 +2130,7 @@ section {
     transition: all 0.3s ease;
     display: inline-flex;
     align-items: center;
+    min-height: 24px;
     gap: 0.5rem;
 }
 

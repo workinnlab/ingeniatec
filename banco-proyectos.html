@@ -45,9 +45,13 @@
             border-bottom: 1px solid var(--border-color);
             padding: 0.8rem 0;
         }
+        .bp-header-logo { display: inline-flex; align-items: center; }
         .bp-header-logo img { height: 38px; width: auto; }
         .bp-header-nav { display: flex; align-items: center; gap: 1.5rem; }
         .bp-header-nav a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 24px;
             color: var(--text-secondary);
             text-decoration: none;
             font-size: 0.9rem;
@@ -262,7 +266,7 @@
         .bp-footer { background: var(--bg-tertiary); border-top: 1px solid var(--border-color); padding: 2rem 0; margin-top: 2rem; }
         .bp-footer-content { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
         .bp-footer-left { color: var(--text-secondary); font-size: 0.88rem; }
-        .bp-footer-left a { color: var(--primary); text-decoration: none; }
+        .bp-footer-left a { display: inline-flex; align-items: center; min-height: 24px; color: var(--primary); text-decoration: none; }
         .bp-footer-left a:hover { text-decoration: underline; }
         .bp-footer-right { color: var(--text-muted); font-size: 0.82rem; }
         .bp-legend { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.82rem; color: var(--text-muted); }

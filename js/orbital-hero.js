@@ -7,7 +7,15 @@
     const ctx = canvas.getContext('2d', { alpha: false });
     if (!ctx) return;
 
-    const labels = ['Impresión 3D', 'Electrónica', 'Robótica', 'Software', 'WorkInnLab'];
+    const labels = [
+        'Agrotecnología e IoT',
+        'IA y visión artificial',
+        'Software y grafos',
+        'XR y patrimonio',
+        'Robótica y fabricación',
+        'Movilidad inteligente',
+        'Sostenibilidad y economía circular',
+    ];
     const shades = ['#fff', '#f2f3f5', '#d5d9df', '#bfc5ce', '#a8b0ba', '#e2e2e6'];
     const bodies = Array.from({ length: 20 }, (_, i) => ({
         label: labels[i] || '',

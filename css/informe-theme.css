@@ -167,6 +167,237 @@ body :is(.alert-danger,.alert-success) {
 .page-home .hero-terminal :is(.terminal-text,.terminal-output) { color: var(--ink-secondary); }
 .page-home .hero-terminal .terminal-input { color: var(--ink-pure); }
 .page-home .hero-terminal .terminal-bg-logo { opacity: .04; }
+
+/* --- Controles de ventana del hero: minimizar, ocultar y maximizar --- */
+.page-home .hero-terminal {
+    --terminal-card-width: 360px;
+    --terminal-card-height: 58px;
+    position: relative;
+}
+
+.page-home .hero-terminal .immersive-window {
+    position: relative;
+    z-index: 2;
+    visibility: visible;
+    transform-origin: right center;
+    transition:
+        width .45s cubic-bezier(.22, .8, .25, 1),
+        height .45s cubic-bezier(.22, .8, .25, 1),
+        transform .45s cubic-bezier(.22, .8, .25, 1),
+        opacity .22s ease,
+        border-color .2s ease,
+        box-shadow .25s ease;
+}
+
+.page-home .hero-terminal .immersive-body {
+    transition: opacity .18s ease;
+}
+
+/* Tarjeta minimizada */
+.immersive-terminal-hero[data-terminal-state="minimized"] .hero-terminal .immersive-window {
+    --terminal-base-y: clamp(46px, 16vh, 150px);
+    width: var(--terminal-card-width) !important;
+    max-width: calc(100% - 24px) !important;
+    height: var(--terminal-card-height) !important;
+    min-height: 0 !important;
+    margin-left: auto;
+    margin-right: 0;
+    transform: translate3d(
+        var(--terminal-dx, 0px),
+        calc(var(--terminal-base-y, 0px) + var(--terminal-dy, 0px)),
+        0
+    );
+    cursor: grab;
+    box-shadow:
+        0 22px 55px rgba(0, 0, 0, .55),
+        0 0 0 1px rgba(255, 255, 255, .12),
+        0 0 34px rgba(255, 255, 255, .10) !important;
+}
+
+.immersive-terminal-hero[data-terminal-state="minimized"] .hero-terminal .immersive-header {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    height: var(--terminal-card-height);
+    padding: 0 16px;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+}
+
+.immersive-terminal-hero[data-terminal-state="minimized"] .hero-terminal .immersive-body {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.immersive-terminal-hero[data-terminal-state="minimized"] .hero-terminal .terminal-hints,
+.immersive-terminal-hero[data-terminal-state="hidden"] .hero-terminal .terminal-hints,
+.immersive-terminal-hero[data-terminal-state="maximized"] .hero-terminal .terminal-hints {
+    display: none;
+}
+
+.immersive-terminal-hero[data-terminal-state="minimized"] .hero-terminal .terminal-header-right {
+    position: static;
+    transform: none;
+    justify-self: end;
+}
+
+.immersive-terminal-hero[data-terminal-state="minimized"] .hero-terminal .terminal-header-logo {
+    height: 22px;
+    max-width: 96px;
+}
+
+.terminal-mini-hint {
+    display: none;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--ink-muted);
+    font: 500 .56rem/1.2 var(--font-mono);
+    letter-spacing: .04em;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.immersive-terminal-hero[data-terminal-state="minimized"] .terminal-mini-hint {
+    display: block;
+}
+
+.immersive-terminal-hero .hero-terminal .immersive-window.is-dragging {
+    transition: none;
+}
+
+.immersive-terminal-hero .hero-terminal .immersive-window.is-dragging .immersive-header {
+    cursor: grabbing;
+}
+
+/* Terminal oculta: queda solo el chip para reabrirla */
+.immersive-terminal-hero[data-terminal-state="hidden"] .hero-terminal .immersive-window {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px) scale(.97);
+    pointer-events: none;
+    transition:
+        opacity .22s ease,
+        transform .22s ease,
+        visibility 0s linear .22s,
+        width .45s cubic-bezier(.22, .8, .25, 1),
+        height .45s cubic-bezier(.22, .8, .25, 1);
+}
+
+.terminal-restore-chip {
+    position: absolute;
+    right: clamp(18px, 4vw, 48px);
+    bottom: clamp(78px, 12vh, 128px);
+    z-index: 5;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 16px;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    background: rgba(37, 40, 44, .92);
+    color: var(--ink-secondary);
+    font: 600 .68rem/1 var(--font-mono);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .35);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    transition: color .2s ease, border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+
+.terminal-restore-chip[hidden] {
+    display: none;
+}
+
+.terminal-restore-chip i {
+    font-size: .9rem;
+    color: var(--ink-pure);
+}
+
+.terminal-restore-chip:hover {
+    color: var(--ink-pure);
+    border-color: var(--ink-secondary);
+    transform: translateY(-1px);
+    box-shadow: 0 16px 34px rgba(0, 0, 0, .42);
+}
+
+.terminal-restore-chip:focus-visible {
+    outline: 2px solid var(--ink-pure);
+    outline-offset: 3px;
+}
+
+/* Evita que el botón global de subir tape la tarjeta o el chip. */
+body.terminal-window-active #scrollTop {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+/* Terminal maximizada: overlay centrado con fondo atenuado */
+.terminal-max-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    background: rgba(18, 20, 22, .72);
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+    transition: opacity .25s ease, visibility 0s linear .25s;
+}
+
+.immersive-terminal-hero[data-terminal-state="maximized"] .terminal-max-backdrop {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition-delay: 0s;
+}
+
+/* El contenedor de la terminal crea su propio contexto de apilado
+   (z-index: 2 en styles.css); hay que subirlo por encima del backdrop. */
+.immersive-terminal-hero[data-terminal-state="maximized"] .hero-terminal {
+    z-index: 42;
+}
+
+.immersive-terminal-hero[data-terminal-state="maximized"] .hero-terminal .immersive-window {
+    position: fixed;
+    top: clamp(78px, 10vh, 102px);
+    right: clamp(14px, 4vw, 56px);
+    bottom: clamp(14px, 4vh, 48px);
+    left: clamp(14px, 4vw, 56px);
+    z-index: 41;
+    width: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-width: none !important;
+    max-height: none !important;
+    border-radius: 6px !important;
+    transform: none;
+    animation: terminal-overlay-in .28s cubic-bezier(.22, .8, .25, 1) both;
+}
+
+.immersive-terminal-hero[data-terminal-state="maximized"] .scroll-indicator-ghostty {
+    opacity: 0;
+    pointer-events: none;
+}
+
+@keyframes terminal-overlay-in {
+    from {
+        opacity: 0;
+        transform: scale(.985);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
 .page-home :is(.about-section,.team-section,.lines-section,.gallery-section,.workinnlab-section,.cta-section,.contact-section) {
     background: transparent !important;
     border-top: 1px solid var(--border-hairline);
@@ -395,10 +626,18 @@ body :is(.alert-danger,.alert-success) {
 .page-projects :is(.bp-footer a,.bp-link-list a) { color: var(--ink-primary) !important; }
 
 /* Rincón IA: navegación, lectura técnica, búsqueda y acordeones. */
-.page-ai .site-header { background: rgba(29,31,34,.8) !important; border-color: var(--border-hairline) !important; }
-.page-ai .header-hero { background: transparent; border-bottom: 1px solid var(--border-hairline); }
+.page-ai .site-header { background: rgba(29,31,34,.8) !important; border-color: var(--border-hairline) !important; margin-bottom: 0; }
+.page-ai .header-nav a { color: var(--ink-secondary); font: 500 .72rem/1.2 var(--font-mono); letter-spacing: .08em; }
+.page-ai .header-hero { background: transparent; border-bottom: 1px solid var(--border-hairline); padding: clamp(3rem, 5vw, 4.5rem) 0; }
 .page-ai .site-footer { background: rgba(37,40,44,.8) !important; }
-.page-ai .header-hero h1 { font-size: clamp(2.25rem,4.4vw,4.25rem); }
+.page-ai .header-hero h1 { font-size: clamp(2.25rem,4.4vw,4.25rem) !important; }
+.page-ai .header-hero p { color: var(--ink-secondary) !important; font: 400 1rem/1.6 var(--font-body); }
+.page-ai :is(.section-title,.card h5,.warning-box h6) { color: var(--ink-primary) !important; }
+.page-ai :is(.card,.accordion-item,.warning-box,.code-block) { max-width: 100%; }
+.page-ai .accordion-body { min-width: 0; overflow-wrap: anywhere; }
+.page-ai .code-block { overflow-x: auto; box-sizing: border-box; }
+.page-ai .info-table { display: block; max-width: 100%; overflow-x: auto; }
+.page-ai .info-table :is(th,td) { overflow-wrap: anywhere; }
 .page-ai :is(.header-search input,.search-results,.code-block,.warning-box,.info-table th,.info-table td,.accordion-button,.accordion-body,.accordion-item,.card,.site-footer) {
     background: var(--surface-slate) !important;
     border-color: var(--border-hairline) !important;
@@ -544,7 +783,13 @@ body :is(.alert-danger,.alert-success) {
     .page-home .hero-orbital-scrim { background: linear-gradient(180deg, rgba(29,31,34,.92), rgba(29,31,34,.7)); }
     .page-home .mobile-menu-overlay { background: var(--canvas-graphite) !important; }
     .page-home .mobile-nav-link { color: var(--ink-primary) !important; border-color: var(--border-hairline) !important; }
-    .page-ai .header-nav { flex-wrap: wrap; }
+    .page-ai .site-header .row { gap: .75rem 0; }
+    .page-ai .site-header .row > .col-auto:first-child { flex: 0 0 100%; }
+    .page-ai .site-header .row > .col { flex: 0 0 100%; min-width: 0; order: 2; }
+    .page-ai .site-header .row > .col-auto:last-child { flex: 0 0 100%; order: 3; }
+    .page-ai .header-search { margin: 0 !important; }
+    .page-ai .header-nav { justify-content: flex-start; flex-wrap: wrap; gap: .75rem 1.25rem; }
+    .page-ai .header-hero { padding: 2.5rem 0; }
 }
 
 @media (max-width: 1099.98px) {
@@ -561,7 +806,49 @@ body :is(.alert-danger,.alert-success) {
     .page-ai > .container > .row.g-4 > .col-md-2:last-child { width: 25%; }
 }
 
+@media (max-width: 991.98px) {
+    /* Mantiene la altura del hero para que la página no salte al plegar. */
+    .immersive-terminal-hero:is([data-terminal-state="minimized"], [data-terminal-state="hidden"], [data-terminal-state="maximized"]) .hero-terminal {
+        min-height: calc(clamp(420px, 70vh, 640px) + 68px);
+    }
+
+    .immersive-terminal-hero[data-terminal-state="minimized"] .hero-terminal {
+        justify-content: flex-end;
+    }
+
+    .immersive-terminal-hero[data-terminal-state="minimized"] .hero-terminal .immersive-window {
+        --terminal-base-y: 0px;
+    }
+}
+
+@media (max-width: 420px) {
+    .immersive-terminal-hero[data-terminal-state="minimized"] .hero-terminal .immersive-header {
+        gap: 8px;
+        padding: 0 12px;
+    }
+
+    .immersive-terminal-hero[data-terminal-state="minimized"] .hero-terminal .terminal-header-logo {
+        height: 19px;
+        max-width: 82px;
+    }
+
+    .terminal-mini-hint {
+        font-size: .52rem;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .page-home .hero-terminal .terminal-idle-cursor { animation: none; }
     body.page-home *, body.page-projects *, body.page-ai * { scroll-behavior: auto !important; }
+
+    .page-home .hero-terminal .immersive-window,
+    .page-home .hero-terminal .immersive-body,
+    .terminal-restore-chip,
+    .terminal-max-backdrop {
+        transition: none !important;
+    }
+
+    .immersive-terminal-hero[data-terminal-state="maximized"] .hero-terminal .immersive-window {
+        animation: none !important;
+    }
 }
